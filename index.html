@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06231f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Israel Interview">
+<link rel="icon" href="data:,">
+<title>Israel Interview Practice</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#041815;--bg2:#072a25;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.11);--line:rgba(255,255,255,.14);--txt:#f4fbf8;--mut:#a9c8bf;--em:#19c37d;--em2:#0e9f6e;--gold:#f5b84c;--gold2:#ffcf7a;--red:#ff6b6b;--radius:22px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans Sinhala",sans-serif;background:radial-gradient(900px 520px at 85% -10%,#14594a 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#0b3d34 0,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--txt);min-height:100dvh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 44px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.flag{width:44px;height:44px;border-radius:14px;background:linear-gradient(180deg,#fff 0 18%,#2456a6 18% 34%,#fff 34% 66%,#2456a6 66% 82%,#fff 82%);display:grid;place-items:center;color:#2456a6;font-size:19px;flex:none;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.brand b{font-size:17px;letter-spacing:-.02em;display:block;white-space:nowrap}
+.brand span{font-size:12.5px;color:var(--mut)}
+.pill{flex:none;background:rgba(25,195,125,.16);color:#7ee8b8;border:1px solid rgba(25,195,125,.35);padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.heroCopy{padding:28px 26px}
+.kicker{color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.04;letter-spacing:-.035em;margin:10px 0 12px}
+h1 em{font-style:normal;color:#5eeaa9}
+.lead{color:var(--mut);font-size:16.5px;line-height:1.55;margin:0 0 20px}
+.lead .si{color:#d8efe6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;padding:15px 20px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btnPrimary{background:linear-gradient(135deg,#22d68c,#0e9f6e);color:#03251a;box-shadow:0 14px 30px rgba(25,195,125,.32)}
+.btnGold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2403}
+.btnGhost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btnSmall{padding:11px 15px;font-size:14.5px;border-radius:13px;min-height:44px}
+.heroBtns{display:flex;flex-wrap:wrap;gap:11px}
+.heroBtns .btnPrimary{flex:1 1 230px;font-size:17.5px;padding:18px}
+.miniStats{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.miniStats div{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:15px;padding:10px 14px;min-width:96px;flex:1}
+.miniStats b{font-size:20px;display:block}
+.miniStats span{font-size:12px;color:var(--mut)}
+/* Interviewer stage */
+.stage{position:relative;overflow:hidden;border-radius:var(--radius);background:radial-gradient(520px 300px at 18% 0%,rgba(255,244,214,.85),transparent 60%),radial-gradient(460px 320px at 88% 12%,rgba(190,230,214,.7),transparent 62%),linear-gradient(180deg,#cfe8dc 0%,#93c3ae 44%,#5d9780 100%);min-height:380px;border:1px solid rgba(255,255,255,.25);box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.34) 0%,transparent 34%),radial-gradient(420px 260px at 50% 18%,rgba(255,255,255,.5),transparent 65%);z-index:1;pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(4,38,30,.34) 100%),linear-gradient(180deg,transparent 68%,rgba(4,38,30,.28));z-index:2;pointer-events:none}
+.shelves{position:absolute;inset:30px 10px auto;display:grid;gap:20px;opacity:.52;filter:blur(1.7px);transform:scale(1.04)}
+.shelf{height:54px;border-bottom:7px solid rgba(6,60,48,.45);display:flex;align-items:flex-end;gap:7px;padding:0 6px}
+.shelf i{display:block;width:24px;border-radius:5px 5px 2px 2px;background:#e8f4ee}
+.shelf i:nth-child(2n){background:#f5b84c}.shelf i:nth-child(3n){background:#2f8f6e}.shelf i:nth-child(4n){background:#d96c4f}
+.person{position:absolute;inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 18px 24px rgba(3,40,30,.38))}
+.headG{transform-origin:200px 272px;animation:sway 6.4s ease-in-out infinite}
+.torsoG{transform-origin:200px 470px;animation:breathe 3.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(0deg) translateY(0)}28%{transform:rotate(1deg) translateY(1.5px)}55%{transform:rotate(-.7deg) translateY(0)}78%{transform:rotate(.5deg) translateY(2px)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.011) translateY(-2.5px)}}
+.lid{transform-origin:center;transform-box:fill-box;transform:scaleY(0);animation:blink 4.8s infinite}
+@keyframes blink{0%,91%,100%{transform:scaleY(0)}94.5%{transform:scaleY(1)}97%{transform:scaleY(0)}}
+.pupils{animation:eyes 7.5s ease-in-out infinite}
+@keyframes eyes{0%,100%{transform:translate(0,0)}20%{transform:translate(2.4px,.4px)}44%{transform:translate(-2.2px,0)}68%{transform:translate(0,1.1px)}84%{transform:translate(1.4px,-.4px)}}
+.brows{transition:transform .35s ease}
+.mouthG{transform-origin:center;transform-box:fill-box;transition:transform .3s ease}
+.stage.speaking .mouthG{animation:talk .54s ease-in-out infinite}
+@keyframes talk{0%{transform:scale(1,.52)}22%{transform:scale(.93,1.28)}45%{transform:scale(1.05,.78)}68%{transform:scale(.87,1.5)}86%{transform:scale(.97,.95)}100%{transform:scale(1,.52)}}
+.stage.speaking .headG{animation:askTilt 3.1s ease-in-out infinite}
+@keyframes askTilt{0%,100%{transform:rotate(-1.3deg) translateY(0)}45%{transform:rotate(-.4deg) translateY(2px)}72%{transform:rotate(-1.8deg) translateY(0)}}
+.stage.listening .headG{animation:listenNod 2s ease-in-out infinite}
+@keyframes listenNod{0%,100%{transform:rotate(2.3deg) translateY(0)}50%{transform:rotate(2.3deg) translateY(5px)}}
+.stage.listening .brows{transform:translateY(-2.5px)}
+.stage.happy .mouthG{transform:scale(1.16,1.1) translateY(-1px)}
+.stage.happy .brows{transform:translateY(-4.5px)}
+.stage.happy .headG{animation:happyNod 1.6s ease-in-out infinite}
+@keyframes happyNod{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(.8deg) translateY(3px)}}
+.stage.thinking .headG{animation:think 2.8s ease-in-out infinite}
+.stage.thinking .brows{transform:translateY(2px)}
+@keyframes think{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(-2.6deg) translateY(-3px)}}
+.hairSide{transform-origin:200px 90px;animation:hairSway 5.6s ease-in-out infinite}
+@keyframes hairSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(.45deg)}}
+.namePlate{position:absolute;left:14px;bottom:14px;background:rgba(4,32,26,.82);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:14px;padding:9px 13px;backdrop-filter:blur(8px);z-index:3}
+.namePlate b{display:block;font-size:15px}.namePlate span{font-size:12px;color:#bfe6d6}
+.statusPill{position:absolute;top:14px;left:14px;z-index:3;background:rgba(4,32,26,.82);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--em);box-shadow:0 0 0 0 rgba(25,195,125,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(25,195,125,0)}100%{box-shadow:0 0 0 0 rgba(25,195,125,0)}}
+.pip{position:absolute;right:14px;bottom:14px;width:104px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.75);background:#123c33;z-index:3;display:none;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.pip.on{display:block}
+.pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.pip span{position:absolute;left:7px;bottom:6px;font-size:11px;font-weight:800;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:99px}
+section{margin-top:26px}
+.secHead{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 2px 13px}
+.secHead h2{margin:0;font-size:23px;letter-spacing:-.02em}
+.secHead p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.cat{padding:19px;text-align:left;color:var(--txt);width:100%}
+.cat .ic{font-size:27px}
+.cat b{display:block;font-size:16.5px;margin:9px 0 3px;line-height:1.3}
+.cat span{color:var(--mut);font-size:13.5px;line-height:1.45;display:block}
+.cat .bar{height:7px;background:rgba(255,255,255,.13);border-radius:99px;margin-top:14px;overflow:hidden}
+.cat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:99px;width:0;transition:width .5s}
+.dash{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:22px;align-items:center}
+.ringWrap{position:relative;width:158px;height:158px;margin:auto}
+.ringWrap svg{transform:rotate(-90deg)}
+.ringTxt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringTxt b{font-size:34px}.ringTxt span{color:var(--mut);font-size:12.5px}
+.catBars{display:grid;gap:11px}
+.catBars label{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);margin-bottom:5px}
+.catBars .bar{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.catBars .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),#5eeaa9);width:0;transition:width .5s}
+.install{padding:20px 22px}
+.install ol{margin:10px 0 0;padding-left:22px;color:var(--mut);line-height:1.75;font-size:15px}
+.install b{color:var(--txt)}
+.hidden{display:none!important}
+/* Room */
+.roomGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.roomStage{min-height:470px}
+.qCard{padding:22px}
+.qMeta{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:13px;font-weight:700;flex-wrap:wrap}
+.progress{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:12px 0 18px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));width:0;transition:width .4s}
+.qText{font-size:clamp(23px,4vw,31px);line-height:1.28;font-weight:850;letter-spacing:-.02em;margin:0}
+.qSi{color:var(--gold2);font-size:17px;line-height:1.55;margin:11px 0 0}
+.hint{background:rgba(245,184,76,.13);border:1px solid rgba(245,184,76,.35);color:#ffe2ae;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row .btn{flex:1 1 auto}
+.answerBox{margin-top:18px}
+.answerBox label{font-size:13.5px;font-weight:800;color:var(--mut);display:block;margin-bottom:8px}
+textarea{width:100%;min-height:104px;resize:vertical;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:16px;color:var(--txt);padding:14px;font-size:16.5px;line-height:1.55;outline:none}
+textarea:focus{border-color:var(--em)}
+.micRow{display:flex;align-items:center;gap:15px;margin-top:16px}
+.micBtn{width:82px;height:82px;flex:none;border-radius:50%;background:linear-gradient(145deg,#ffcf7a,#f0932b);color:#3a1e02;font-size:34px;box-shadow:0 16px 34px rgba(240,147,43,.4);display:grid;place-items:center;position:relative}
+.micBtn.live{background:linear-gradient(145deg,#ff7a7a,#e83a3a);color:#fff;animation:micPulse 1.3s infinite}
+@keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(232,58,58,.55)}70%{box-shadow:0 0 0 20px rgba(232,58,58,0)}100%{box-shadow:0 0 0 0 rgba(232,58,58,0)}}
+.micTxt b{display:block;font-size:16.5px}.micTxt span{color:var(--mut);font-size:13.5px;line-height:1.45;display:block;margin-top:2px}
+.alert{border-radius:15px;padding:14px 16px;font-size:14.5px;line-height:1.65;margin-top:14px}
+.alert.err{background:rgba(255,107,107,.13);border:1px solid rgba(255,107,107,.4);color:#ffd7d7}
+.alert.info{background:rgba(25,195,125,.12);border:1px solid rgba(25,195,125,.35);color:#c9f5df}
+.feedback{margin-top:18px;padding:20px;border-radius:18px;background:rgba(0,0,0,.26);border:1px solid var(--line)}
+.scoreRow{display:flex;align-items:center;gap:16px}
+.scoreNum{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.scoreRow p{margin:3px 0 0;color:var(--mut);line-height:1.5;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{font-size:13px;font-weight:750;padding:7px 11px;border-radius:999px}
+.chip.ok{background:rgba(25,195,125,.18);color:#7ee8b8;border:1px solid rgba(25,195,125,.4)}
+.chip.miss{background:rgba(255,107,107,.13);color:#ffb3b3;border:1px solid rgba(255,107,107,.35)}
+.chipLbl{font-size:12.5px;font-weight:850;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:15px}
+.model{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:15px;padding:15px;font-size:16px;line-height:1.65;margin-top:9px}
+/* Cards */
+.searchRow{display:flex;gap:10px;flex-wrap:wrap}
+.searchRow input{flex:1 1 240px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:15px;color:var(--txt);padding:14px 16px;font-size:16px;outline:none;min-height:50px}
+.filterChips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.fchip{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-weight:750;font-size:14px}
+.fchip.on{background:var(--em);color:#03251a;border-color:var(--em)}
+.qaList{display:grid;gap:12px}
+.qa{padding:18px 19px}
+.qaTop{display:flex;gap:12px;align-items:flex-start}
+.qNum{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(25,195,125,.18);color:#7ee8b8;display:grid;place-items:center;font-weight:900}
+.qa h3{margin:2px 0 4px;font-size:17.5px;line-height:1.4}
+.qa .si{color:var(--mut);font-size:14.5px;line-height:1.55}
+.qa .best{margin-left:auto;flex:none;font-size:12.5px;font-weight:850;color:var(--gold2);background:rgba(245,184,76,.14);padding:6px 10px;border-radius:99px}
+.report{padding:24px}
+.reportList{display:grid;gap:10px;margin-top:16px}
+.reportItem{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
+.reportItem p{margin:0;flex:1;font-size:15px;line-height:1.45}
+.reportItem b{font-size:18px}
+.backBtn{background:none;color:#7ee8b8;font-weight:850;padding:10px 4px;font-size:15px}
+.soundStatus{margin-top:12px;font-size:14.5px;line-height:1.55;color:#c9f5df;background:rgba(25,195,125,.1);border:1px solid rgba(25,195,125,.3);border-radius:13px;padding:11px 14px;display:none}
+.soundStatus.show{display:block}
+.soundStatus.warn{color:#ffe2ae;background:rgba(245,184,76,.12);border-color:rgba(245,184,76,.4)}
+.silentHint{margin-top:10px;font-size:13.5px;line-height:1.55;color:var(--mut)}
+.silentHint b{color:var(--gold2)}
+.helpBox{padding:20px 22px}
+.helpBox h2{margin:0 0 6px;font-size:20px}
+.helpBox p,.helpBox li{color:var(--mut);line-height:1.65;font-size:15px}
+.helpBox ol{margin:8px 0;padding-left:22px}
+.helpBox b{color:var(--txt)}
+details.helpDetails{margin-top:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
+details.helpDetails summary{cursor:pointer;font-weight:800;font-size:15px;min-height:28px}
+details.helpDetails p,details.helpDetails li{color:var(--mut);line-height:1.65;font-size:14.5px}
+details.helpDetails ol{padding-left:21px;margin:8px 0}
+details.helpDetails b{color:var(--txt)}
+.meter{height:16px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),var(--gold),var(--red));border-radius:99px;transition:width .08s linear}
+.micTestStatus{font-size:14px;line-height:1.55;color:#c9f5df;margin-top:9px}
+.diagLine{margin-top:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;color:#ffe2ae;background:rgba(0,0,0,.35);border:1px dashed rgba(245,184,76,.45);border-radius:12px;padding:11px 13px;word-break:break-word}
+.micFixSteps{background:rgba(0,0,0,.28);border:1px solid rgba(245,184,76,.45);border-radius:15px;padding:15px 17px;margin-top:13px;text-align:left}
+.micFixSteps h3{margin:0 0 8px;font-size:16.5px;color:#ffe2ae}
+.micFixSteps p{margin:0 0 10px;color:#ffd7d7;line-height:1.6;font-size:14.5px}
+.micFixSteps ol{margin:0;padding-left:23px;line-height:1.75;font-size:15px;color:var(--txt)}
+.micFixSteps .also{margin:11px 0 0;color:var(--mut);font-size:13.5px;line-height:1.65}
+.micFixSteps.highlight{outline:3px solid var(--gold);outline-offset:2px}
+.fixMicBtn{width:100%;margin-top:13px;font-size:16.5px;padding:16px}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;line-height:1.6}
+@media(max-width:820px){
+ .hero,.roomGrid{grid-template-columns:1fr}
+ .heroCopy{padding:24px 20px}
+ .stage{min-height:360px}.roomStage{min-height:420px}
+ .dash{grid-template-columns:1fr}
+ .brand span{display:none}
+ .brand b{font-size:16px}
+ .pill{display:none}
+ .micBtn{width:76px;height:76px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div class="brand"><div class="flag" aria-hidden="true">✡</div><div><b>Israel Interview Practice</b><span>SLBFE Supermarket · වාණිජ්‍ය හා සේවා</span></div></div>
+  <div class="pill">● Safari Ready · No Login</div>
+ </header>
+
+ <!-- HOME -->
+ <main id="viewHome">
+  <div class="hero">
+   <div class="glass heroCopy">
+    <div class="kicker">🇮🇱 Supermarket Interview · Q&amp;A 50</div>
+    <h1>Real interview එකක් වගේ <em>practice</em> කරන්න.</h1>
+    <p class="lead">Ms. Nimala asks you questions out loud. You answer with your voice — mic එක ඔබලා English වලින් උත්තර දෙන්න. <span class="si">එයා score එකයි, හරි උත්තරෙයි පෙන්නනවා.</span></p>
+    <div class="heroBtns">
+     <button class="btn btnPrimary" id="startReal">🎤 Start Real Interview</button>
+     <button class="btn btnGold" id="openCards">📚 All 50 Q&amp;A</button>
+     <button class="btn btnGhost testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
+    </div>
+    <div class="soundStatus" role="status" aria-live="polite"></div>
+    <p class="silentHint">🔇 සද්දේ ඇහෙන්නේ නැත්නම්: iPhone එකේ පැත්තේ <b>silent switch</b> එක off කරන්න (තැඹිලි පාට පේන්න බෑ), <b>volume</b> එක වැඩි කරන්න. · No sound? Turn off the side silent switch and turn the volume up.</p>
+    <div class="miniStats">
+     <div><b id="statDone">0/50</b><span>Questions done · කරපු ප්‍රශ්න</span></div>
+     <div><b id="statAvg">—</b><span>Best average · සාමාන්‍ය ලකුණු</span></div>
+     <div><b id="statWeak">0</b><span>Weak to retry · ආයෙ කරන්න</span></div>
+    </div>
+    <div class="row" id="continueRow"></div>
+   </div>
+   <div class="stage" id="homeStage" aria-label="Animated interviewer Ms. Nimala"></div>
+  </div>
+
+  <section>
+   <div class="secHead"><div><h2>Practice by Category</h2><p>කැටගරි එකක් තෝරලා hints එක්ක practice කරන්න</p></div></div>
+   <div class="cats" id="catGrid"></div>
+  </section>
+
+  <section>
+   <div class="secHead"><div><h2>Your Progress</h2><p>ඔයාගේ ප්‍රගතිය — මේ phone එකේම save වෙනවා</p></div>
+   <button class="btn btnGhost btnSmall" id="resetProgress">Reset</button></div>
+   <div class="glass dash">
+    <div class="ringWrap">
+     <svg width="158" height="158" viewBox="0 0 158 158"><circle cx="79" cy="79" r="68" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="13"/><circle id="ring" cx="79" cy="79" r="68" fill="none" stroke="#19c37d" stroke-width="13" stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="427"/></svg>
+     <div class="ringTxt"><b id="ringPct">0%</b><span>completed<br>අවසන් කරලා</span></div>
+    </div>
+    <div class="catBars" id="catBars"></div>
+   </div>
+  </section>
+
+  <section class="glass install">
+   <h2 style="margin:0;font-size:20px">📱 iPhone Safari — Home Screen එකට දාගන්න</h2>
+   <ol>
+    <li>Safari එකෙන් මේ link එක open කරන්න. <b>Login ඕනේ නෑ.</b></li>
+    <li>යට තියෙන <b>Share</b> button එක (⬆️) ඔබන්න.</li>
+    <li><b>Add to Home Screen</b> තෝරලා <b>Add</b> ඔබන්න.</li>
+    <li>දැන් app එකක් වගේ Home Screen එකෙන් open කරන්න පුළුවන්. Mic එකට <b>Allow</b> දෙන්න.</li>
+   </ol>
+  </section>
+
+  <section class="glass helpBox" id="helpHome">
+   <h2>🔊🎤 Sound &amp; Mic Help · සද්දේ / Mic උදව්</h2>
+   <p>මුලින් <b>Test Sound</b> ඔබලා Ms. Nimala ගේ සද්දේ ඇහෙනවද බලන්න. ඊට පස්සේ <b>Mic Test</b> ඔබලා කතා කරද්දි bar එක යනවද බලන්න.</p>
+   <div class="row">
+    <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
+    <button class="btn btnGhost btnSmall micTestBtn" type="button" data-fix-target="micFixHome">🎤 Mic Test · Mic එක test කරන්න</button>
+   </div>
+   <div class="soundStatus" role="status" aria-live="polite"></div>
+   <div class="micTestBox hidden">
+    <div class="meter" aria-hidden="true"><i class="meterFill"></i></div>
+    <div class="micTestStatus" role="status" aria-live="polite"></div>
+   </div>
+   <p>සද්දේ නැත්නම් iPhone <b>silent switch</b> එක off කරලා <b>volume</b> වැඩි කරන්න. Camera එක ඕනේම නෑ — mic එක camera එක නැතුව වැඩ කරනවා.</p>
+   <div class="micFixSlot" id="micFixHome"></div>
+   <div class="diagLine">Diagnostics loading…</div>
+   <p style="font-size:13px">තවමත් වැඩ නැත්නම් මේ Diagnostics පේළිය screenshot කරලා එවන්න. · If it still fails, screenshot the Diagnostics line above and send it.</p>
+  </section>
+ </main>
+
+ <!-- ROOM -->
+ <main id="viewRoom" class="hidden">
+  <button class="backBtn" data-home>← Back · ආපසු</button>
+  <div class="roomGrid">
+   <div>
+    <div class="stage roomStage" id="roomStage"></div>
+    <div class="row">
+     <button class="btn btnGhost btnSmall" id="camBtn">📷 My Camera · මගේ කැමරාව</button>
+     <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
+     <button class="btn btnGhost btnSmall" id="endBtn">End Interview</button>
+    </div>
+    <div id="camMsg"></div>
+   </div>
+   <div class="glass qCard">
+    <div class="qMeta"><span id="qMetaLeft">Question 1 of 10</span><span id="timer">⏱ 0:00</span><span id="qCat"></span></div>
+    <div class="progress"><i id="qProgress"></i></div>
+    <p class="qText" id="qText"></p>
+    <p class="qSi hidden" id="qSi"></p>
+    <div class="hint hidden" id="hintBox"></div>
+    <div class="row">
+     <button class="btn btnGhost btnSmall" id="replayBtn">🔊 Listen Again</button>
+     <button class="btn btnGhost btnSmall" id="slowBtn">🐢 Slow</button>
+     <button class="btn btnGhost btnSmall" id="siBtn">සිංහල අර්ථය</button>
+     <button class="btn btnGhost btnSmall hidden" id="hintBtn">💡 Hint</button>
+    </div>
+    <div class="soundStatus" role="status" aria-live="polite"></div>
+    <p class="silentHint">🔇 සද්දේ නැත්නම් <b>silent switch</b> එක off කරලා <b>volume</b> වැඩි කරලා <b>🔊 Listen Again</b> ඔබන්න. · No sound? Silent switch off, volume up, then tap Listen Again.</p>
+
+    <div class="micRow">
+     <button class="micBtn" id="micBtn" aria-label="Start speaking">🎤</button>
+     <div class="micTxt"><b id="micTitle">Tap the mic &amp; speak</b><span id="micSub">Mic එක ඔබලා English වලින් උත්තර දෙන්න. ඉවර වුනාම ආයෙ ඔබන්න.</span></div>
+    </div>
+    <div id="micMsg"></div>
+    <div class="row hidden" id="recRow">
+     <button class="btn btnGhost btnSmall" id="recBtn">⏺ Record my voice</button>
+     <button class="btn btnGhost btnSmall hidden" id="playRecBtn">▶ Play recording</button>
+    </div>
+    <details class="helpDetails">
+     <summary>🔊🎤 Sound / Mic වැඩ නැත්නම් මෙතන ඔබන්න · Help</summary>
+     <div class="row">
+      <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Sound</button>
+      <button class="btn btnGhost btnSmall micTestBtn" type="button" data-fix-target="micFixRoom">🎤 Mic Test · Mic එක test කරන්න</button>
+     </div>
+     <div class="micTestBox hidden">
+      <div class="meter" aria-hidden="true"><i class="meterFill"></i></div>
+      <div class="micTestStatus" role="status" aria-live="polite"></div>
+     </div>
+     <p>සද්දේ නැත්නම් iPhone <b>silent switch</b> off + <b>volume</b> වැඩි කරලා Test Sound ඔබන්න. Camera එක ඕනේ නෑ — mic එක වෙනම වැඩ කරනවා.</p>
+     <div class="micFixSlot" id="micFixRoom"></div>
+     <div class="diagLine">Diagnostics loading…</div>
+     <p style="font-size:13px">තවමත් බැරිනම් Diagnostics පේළිය screenshot කරලා එවන්න.</p>
+    </details>
+
+    <div class="answerBox">
+     <label for="answer">Your answer · ඔයාගේ උත්තරය (voice එක මෙතන type වෙනවා — ඕනෙනම් type කරන්නත් පුළුවන්)</label>
+     <textarea id="answer" placeholder="Tap the mic and speak… or type your answer here."></textarea>
+    </div>
+    <div class="row">
+     <button class="btn btnPrimary" id="submitBtn" style="flex:2 1 200px">✓ Check My Answer</button>
+     <button class="btn btnGhost" id="skipBtn">Skip →</button>
+    </div>
+    <div id="feedbackBox"></div>
+   </div>
+  </div>
+ </main>
+
+ <!-- CARDS -->
+ <main id="viewCards" class="hidden">
+  <button class="backBtn" data-home>← Back · ආපසු</button>
+  <div class="secHead"><div><h2>All 50 Questions &amp; Answers</h2><p>ප්‍රශ්න 50ම — search කරන්න, උත්තරය බලන්න, අහන්න, practice කරන්න</p></div></div>
+  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search question… උදා: FIFO, cashier, customer"></div>
+  <div class="filterChips" id="filterChips"></div>
+  <div class="qaList" id="qaList"></div>
+  <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found · ප්‍රශ්න හම්බවුනේ නෑ</p>
+ </main>
+
+ <!-- REPORT -->
+ <main id="viewReport" class="hidden">
+  <button class="backBtn" data-home>← Back · ආපසු</button>
+  <div class="glass report">
+   <div class="kicker">Interview Report · වාර්තාව</div>
+   <h2 style="font-size:30px;margin:8px 0 4px" id="reportTitle"></h2>
+   <p style="color:var(--mut);line-height:1.6;margin:0" id="reportSub"></p>
+   <div class="miniStats">
+    <div><b id="repAvg">—</b><span>Average score</span></div>
+    <div><b id="repBest">—</b><span>Best answer</span></div>
+    <div><b id="repTime">—</b><span>Total time</span></div>
+   </div>
+   <div class="reportList" id="reportList"></div>
+   <div class="row">
+    <button class="btn btnGold" id="retryWeak">🔁 Retry Weak Questions</button>
+    <button class="btn btnPrimary" id="againReal">🎤 New Real Interview</button>
+    <button class="btn btnGhost" data-home>Home</button>
+   </div>
+  </div>
+ </main>
+
+ <footer>Israel SLBFE Supermarket Interview Practice · බය වෙන්න එපා — practice කරන තරමට ලේසියි 💪<br>Progress saves on this phone only · ප්‍රගතිය මේ දුරකථනයේම save වෙනවා</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- DATA: [id, cat, question, sinhala, model, keywords|] ---------- */
+var CATS={
+ general:{name:"General Questions",si:"සාමාන්‍ය ප්‍රශ්න",icon:"👋"},
+ customer:{name:"Customer Service",si:"පාරිභෝගික සේවය",icon:"🛒"},
+ cashier:{name:"Cashier & Billing",si:"කැෂියර් සහ බිල්පත්",icon:"💰"},
+ stocking:{name:"Stocking & Inventory",si:"භාණ්ඩ ගබඩා කිරීම",icon:"📦"},
+ teamwork:{name:"Teamwork & Problem Solving",si:"කණ්ඩායම් හැඟීම",icon:"🤝"}
+};
+var Q=[
+[1,"general","Tell me about yourself.","ඔයා ගැන කියන්න.","My name is [Your Name]. I am from Sri Lanka. I am a hardworking and honest person, and I have experience working with customers. I am ready to work in a supermarket in Israel.","my name|Sri Lanka|hardworking|honest|experience|customers"],
+[2,"general","Why do you want to work in Israel?","ඇයි Israel වල වැඩ කරන්න ඕනේ?","I want to work in Israel because it is a good opportunity to earn a better income, support my family, and gain international work experience. I will work hard and follow the rules.","opportunity|income|support my family|experience|work hard|follow the rules"],
+[3,"general","Why do you want a supermarket job?","ඇයි Supermarket job එකක් ඕනේ?","I like working with people and helping customers. A supermarket job suits me because I am active, friendly, and I can work as part of a team.","working with people|helping customers|active|friendly|team"],
+[4,"general","Do you have supermarket or retail experience?","Supermarket / retail අත්දැකීම් තියෙනවද?","Yes, I have experience in retail work, including helping customers, handling cash, and arranging products on shelves. I learn new systems quickly.","experience|helping customers|handling cash|shelves|learn quickly"],
+[5,"general","What are your strengths?","ඔයාගේ ශක්තීන් මොනවද?","My strengths are that I am honest, punctual, hardworking, and friendly with customers. I stay calm under pressure and I work well in a team.","honest|punctual|hardworking|friendly|calm|team"],
+[6,"general","What is your weakness?","ඔයාගේ දුර්වලතාවය මොකක්ද?","Sometimes I am a little shy at first, but I am improving my English every day and I become confident quickly when I start working.","shy|improving|English|confident"],
+[7,"general","Can you work shifts, nights and weekends?","Shifts, රෑ සහ සති අන්තයේ වැඩ කරන්න පුළුවන්ද?","Yes, I am flexible. I can work morning, evening, and night shifts, including weekends and holidays, as the company requires.","yes|flexible|shifts|weekends|holidays"],
+[8,"general","Are you physically fit to stand long hours and lift boxes?","දිගු වේලාවක් හිටගෙන ඉන්න, බර උස්සන්න පුළුවන්ද?","Yes, I am physically fit and healthy. I can stand for long hours and lift boxes safely, up to 20 to 25 kilograms.","physically fit|healthy|stand|long hours|lift boxes"],
+[9,"general","How is your English?","ඔයාගේ English කොහොමද?","I can speak and understand basic English for daily work. I am practicing every day, and I will also learn some Hebrew words to help customers.","speak|understand|basic English|practicing|Hebrew"],
+[10,"general","How long will you stay? Will you complete the contract?","කොච්චර කල් ඉන්නවද? Contract එක ඉවර කරනවද?","Yes, I will complete my full contract. I am committed to my work and I will stay for the whole contract period.","complete|contract|committed|stay"],
+[11,"customer","What does good customer service mean to you?","හොඳ පාරිභෝගික සේවයක් කියන්නේ මොකක්ද?","It means welcoming customers with a smile, helping them find what they need quickly, and ensuring they leave the store happy and satisfied.","welcoming|smile|helping|find|quickly|happy|satisfied"],
+[12,"customer","How would you handle an angry or rude customer?","තර්හ වෙලා ඉන්න Customer කෙනෙක්ව කොහොමද හසුරුවන්නේ?","I will stay calm, listen to their complaint without interrupting, apologize for the inconvenience, and try to solve the problem or call a manager if necessary.","stay calm|listen|complaint|apologize|solve|manager"],
+[13,"customer","A customer asks for a product you don't have. What do you do?","නැති බඩුවක් ඉල්ලුවොත් මොකද කරන්නේ?","I will check the inventory system or ask a colleague. If it's out of stock, I will apologize and suggest a similar alternative product.","check|inventory|colleague|out of stock|apologize|alternative"],
+[14,"customer","How do you greet a customer entering the store or your aisle?","Customer කෙනෙක්ව කොහොමද පිළිගන්නේ?","I always greet them with a warm smile and say, 'Hello, welcome! How can I help you today?'","greet|warm smile|welcome|help you"],
+[15,"customer","What would you do if a customer drops a glass jar and breaks it?","Customer කෙනෙක් වීදුරු බෝතලයක් බිම දාලා කැඩුවොත්?","First, I'll make sure the customer is safe and not hurt. Then, I will block the area to prevent accidents and immediately clean it up or call the cleaning staff.","safe|not hurt|block the area|accidents|clean|cleaning staff"],
+[16,"customer","How do you handle a long queue at your counter?","Counter එකේ ලොකු පෝලිමක් තිබ්බොත්?","I will work as quickly and accurately as possible, acknowledge the waiting customers with a smile, and thank them for their patience.","quickly|accurately|waiting|smile|thank|patience"],
+[17,"customer","If a customer asks for a discount that is not available, what do you say?","නැති Discount එකක් ඉල්ලුවොත්?","I will politely explain that the price is fixed by the system, but I can show them current promotional or discounted items in the store.","politely|explain|price is fixed|system|promotional|discounted"],
+[18,"customer","What if a customer accuses you of giving the wrong change?","වැරදි ඉතුරු මුදලක් දුන්නා කියලා කිව්වොත්?","I will remain calm, recount the change in front of them, and check the register log. If there is a dispute, I will ask the supervisor to check the CCTV or register log.","remain calm|recount|change|register log|supervisor|CCTV"],
+[19,"customer","How do you handle a customer who wants to return a product without a receipt?","Receipt නැතුව බඩුවක් ආපහු දෙන්න ආවොත්?","I will politely inform them of our store's return policy and call the manager to see if an exception can be made for a replacement or store credit.","politely|return policy|manager|replacement|store credit"],
+[20,"customer","Why is a smile important in a supermarket job?","Supermarket Job එකේදි Smile එක ඇයි වැදගත්?","A smile creates a welcoming environment, makes customers feel valued, and encourages them to come back to our store.","smile|welcoming|valued|come back"],
+[21,"cashier","Do you have experience operating a POS system?","POS Machine එකක් operate කරලා තියෙනවද?","Yes, I am familiar with scanning items, processing card/cash payments, and handling loyalty points on POS systems.","familiar|scanning|card|cash|payments|loyalty|POS"],
+[22,"cashier","How do you ensure accuracy when handling cash?","සල්ලි හසුරවද්දි නිවැරදිව කරන්නේ කොහොමද?","I count the money carefully when receiving it and count the change aloud to the customer before I hand it over.","count|carefully|change aloud|customer"],
+[23,"cashier","What would you do if your cash register is short at the end of the day?","දවස අවසානේ සල්ලි අඩු වුනොත්?","I would inform my supervisor immediately so we can recount and check the transaction history to find the error.","inform|supervisor|immediately|recount|transaction history|error"],
+[24,"cashier","How do you identify counterfeit (fake) money?","ව්‍යාජ මුදල් කොහොමද අඳුනගන්නේ?","I check the watermark, the texture of the note, and use a UV counterfeit detector pen if available.","watermark|texture|UV|detector pen"],
+[25,"cashier","What do you do if a customer's credit card is declined?","Card එක Decline වුනොත්?","I will quietly and politely inform the customer, 'Sir/Madam, the card was not accepted. Would you like to try another card or pay with cash?'","quietly|politely|not accepted|another card|pay with cash"],
+[26,"cashier","How do you handle a high-pressure situation when the checkout line is very long?","පෝලිම ගොඩක් දිග වෙලා Pressure ආවොත්?","I stay focused, keep a steady speed, avoid panic, and call for backup assistance if the line gets too long.","stay focused|steady speed|avoid panic|backup|assistance"],
+[27,"cashier","What is the most important rule for a cashier?","Cashier කෙනෙක්ගේ වැදගත්ම රීතිය මොකක්ද?","Accuracy and honesty. Handling the store's money and customer transactions correctly is the top priority.","accuracy|honesty|money|transactions|correctly|priority"],
+[28,"cashier","How do you handle scanning items that do not have a barcode?","Barcode නැති බඩුවක් ආවොත්?","I will look up the product code (PLU) in the system or call a floor assistant to bring an item with a clear barcode.","product code|PLU|system|floor assistant|barcode"],
+[29,"cashier","Are you comfortable handling large sums of money?","ලොකු මුදල් ප්‍රමාණයක් හසුරවන්න පුළුවන්ද?","Yes, I am highly responsible and have experience handling daily cash flows safely.","responsible|experience|daily cash|safely"],
+[30,"cashier","How do you balance speed and accuracy at the cash register?","වේගයයි නිවැරදි බවයි දෙකම කොහොමද සමබර කරන්නේ?","I maintain a smooth rhythm while scanning and always double-check the cash amounts before completing the transaction.","smooth rhythm|scanning|double-check|cash|transaction"],
+[31,"stocking","What is the FIFO method, and why is it important?","FIFO ක්‍රමය කියන්නේ මොකක්ද?","FIFO stands for First In, First Out. It means placing older stock at the front and new stock at the back to prevent product expiration.","first in|first out|older stock|front|new stock|back|expiration"],
+[32,"stocking","How do you handle expired or damaged items on the shelf?","කල් ඉකුත් වුනු / කැඩුනු බඩු Shelf එකේ තිබ්බොත්?","I remove them from the shelf immediately, record it in the damaged goods log, and report it to the supervisor.","remove|immediately|record|damaged goods log|report|supervisor"],
+[33,"stocking","How do you ensure the shelves look attractive to customers?","Shelf එක ලස්සනට තියාගන්නේ කොහොමද?","By keeping items clean, neatly aligned, and facing forward (labels pointing out), and ensuring there are no empty gaps.","clean|neatly aligned|facing forward|labels|no empty gaps"],
+[34,"stocking","Are you able to lift heavy boxes?","බර පෙට්ටි උස්සන්න පුළුවන්ද?","Yes, I am physically strong and capable of lifting and moving boxes weighing up to 20-25kg safely.","physically strong|lifting|moving boxes|safely"],
+[35,"stocking","What would you do if you notice a price tag is incorrect?","මිල ටැග් එක වැරදියි කියලා දැක්කොත්?","I will remove the incorrect tag, check the correct price in the system, and replace it with the updated price tag immediately.","remove|incorrect tag|correct price|system|replace|immediately"],
+[36,"stocking","How often should shelves be restocked?","Shelf කොච්චර වෙලාවකට වරක් පුරවන්න ඕනේද?","Shelves should be monitored constantly and restocked as soon as items run low, especially during peak shopping hours.","monitored constantly|restocked|run low|peak"],
+[37,"stocking","What do you do if you find a chilled or frozen item left on a dry shelf?","Fridge බඩුවක් එළියේ තියලා ගිහින් තිබ්බොත්?","I will check if it is still cold. If it's spoiled or defrosted, I discard it as it's not safe. I return it to the freezer immediately.","still cold|spoiled|defrosted|discard|not safe|freezer"],
+[38,"stocking","How do you manage warehouse space safely?","Warehouse එකේ ඉඩ ආරක්ෂිතව කළමනාකරණය කරන්නේ කොහොමද?","By stacking boxes neatly, keeping walkways clear of obstructions, and placing heavier items at the bottom.","stacking|neatly|walkways clear|heavier items|bottom"],
+[39,"stocking","What is 'facing' in retail?","Retail වල 'Facing' කියන්නේ මොකක්ද?","Facing is pulling products to the front of the shelf so the display looks full and neat.","pulling products|front of the shelf|full|neat"],
+[40,"stocking","How do you handle delivery trucks arriving with new stock?","නව බඩු අරන් Delivery Truck එකක් ආවොත්?","I check the delivery note against the actual items received, check for damages, and stack them safely in the storeroom.","delivery note|items received|damages|stack|safely|storeroom"],
+[41,"teamwork","Do you prefer working alone or in a team?","තනියමද Team එකක් එක්කද වැඩ කරන්න කැමති?","I enjoy both, but in a supermarket, teamwork is essential to keep operations smooth and efficient.","both|teamwork|essential|smooth|efficient"],
+[42,"teamwork","How do you handle a disagreement with a co-worker?","සහෝදර සේවකයෙක් එක්ක මතභේදයක් ආවොත්?","I will talk to them privately and professionally to resolve the misunderstanding. If it continues, I will speak to the manager.","privately|professionally|resolve|misunderstanding|manager"],
+[43,"teamwork","What would you do if a colleague is not doing their job properly?","යාළුවෙක් හරියට වැඩ කරන්නේ නැත්තම්?","I will offer to help them if they are struggling. If it affects the store's performance repeatedly, I will inform my supervisor.","offer to help|struggling|performance|inform|supervisor"],
+[44,"teamwork","Describe a time you helped a team member.","Team Member කෙනෙක්ට උදව් කරපු වෙලාවක් කියන්න?","Once my colleague's billing machine failed during a rush. I quickly guided customers to my counter and helped clear their queue.","colleague|billing machine failed|rush|guided customers|my counter|clear|queue"],
+[45,"teamwork","What do you do if your supervisor gives you a task you don't know how to do?","දන්නේ නැති වැඩක් Boss දුන්නොත්?","I will honestly tell them I haven't done it before and ask for a quick demonstration or guidance so I can do it correctly.","honestly|haven't done|demonstration|guidance|correctly"],
+[46,"teamwork","How do you prioritize your tasks when the store is busy?","කඩේ කාර්යබහුල වෙලාවේ වැඩ Priority කරන්නේ කොහොමද?","Customer needs always come first. Next, I focus on safety issues (like spills), and then stocking and cleaning.","customer needs|first|safety|spills|stocking|cleaning"],
+[47,"teamwork","What would you do if you see a co-worker stealing from the store?","යාළුවෙක් හොරකම් කරනවා දැක්කොත්?","I will report it directly and confidentially to the store manager or security immediately, as theft hurts the company.","report|confidentially|manager|security|immediately|theft"],
+[48,"teamwork","How do you handle stress during peak festival seasons?","Festival කාලේ Stress එක කොහොමද හසුරුවන්නේ?","I stay calm, take deep breaths, focus on one customer at a time, and maintain a positive attitude.","stay calm|deep breaths|one customer at a time|positive attitude"],
+[49,"teamwork","Are you willing to help other departments if needed?","වෙන Department එකකට උදව් කරන්න කැමතිද?","Yes, I am a team player. If the bakery or cleaning department needs help and my section is clear, I am happy to assist.","team player|department|needs help|happy to assist"],
+[50,"teamwork","What makes a good team leader in a supermarket?","හොඳ Team Leader කෙනෙක් කියන්නේ කවුද?","A good leader communicates clearly, treats everyone fairly, and supports the team during busy hours.","communicates clearly|fairly|supports the team|busy hours"]
+].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|")};});
+function byId(id){return Q.filter(function(x){return x.id===id;})[0];}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ---------- Interviewer: layered, lifelike Sri Lankan character (animated SVG) ---------- */
+function personSVG(uid){
+ var shelf='<div class="shelves" aria-hidden="true">';
+ for(var s=0;s<3;s++){shelf+='<div class="shelf">';for(var i=0;i<14;i++){var h=26+((i*13+s*7)%24);shelf+='<i style="height:'+h+'px"></i>';}shelf+='</div>';}
+ shelf+='</div>';
+ var g=function(n){return 'url(#'+n+'-'+uid+')';};
+ return shelf+
+ '<svg class="person" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ms. Nimala, your interviewer">'+
+ '<defs>'+
+  '<radialGradient id="skin-'+uid+'" cx="50%" cy="38%" r="72%"><stop offset="0%" stop-color="#c98d63"/><stop offset="55%" stop-color="#b57a55"/><stop offset="100%" stop-color="#96603f"/></radialGradient>'+
+  '<linearGradient id="neck-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8a5636"/><stop offset="45%" stop-color="#a06c49"/><stop offset="100%" stop-color="#b57a55"/></linearGradient>'+
+  '<linearGradient id="hair-'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3a2a20"/><stop offset="45%" stop-color="#211712"/><stop offset="100%" stop-color="#120c09"/></linearGradient>'+
+  '<linearGradient id="blazer-'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b4f6e"/><stop offset="55%" stop-color="#123f5c"/><stop offset="100%" stop-color="#0a2c42"/></linearGradient>'+
+  '<linearGradient id="lapel-'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0d3249"/><stop offset="100%" stop-color="#17506f"/></linearGradient>'+
+  '<linearGradient id="blouse-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff8ec"/><stop offset="100%" stop-color="#ecdcc4"/></linearGradient>'+
+  '<linearGradient id="lip-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a34a52"/><stop offset="100%" stop-color="#7e323d"/></linearGradient>'+
+  '<radialGradient id="iris-'+uid+'" cx="42%" cy="38%" r="70%"><stop offset="0%" stop-color="#6b4429"/><stop offset="60%" stop-color="#3a2415"/><stop offset="100%" stop-color="#180d07"/></radialGradient>'+
+  '<filter id="soft-'+uid+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>'+
+  '<filter id="soft2-'+uid+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>'+
+ '</defs>'+
+ /* hair mass behind shoulders */
+ '<path d="M112 156 C104 74 148 34 200 34 C252 34 296 74 288 156 C293 236 283 302 262 344 L138 344 C117 302 107 236 112 156Z" fill="'+g('hair')+'"/>'+
+ /* torso: blazer, blouse, lapels */
+ '<g class="torsoG">'+
+  '<path d="M176 246 L176 318 C176 340 224 340 224 318 L224 246 C213 261 187 261 176 246Z" fill="'+g('neck')+'"/>'+
+  '<ellipse cx="200" cy="270" rx="27" ry="15" fill="#5f3820" opacity=".38" filter="'+g('soft')+'"/>'+
+  '<path d="M50 480 C56 396 92 346 140 327 L172 315 C186 331 214 331 228 315 L260 327 C308 346 344 396 350 480Z" fill="'+g('blazer')+'"/>'+
+  '<path d="M160 318 C176 334 224 334 240 318 L224 372 C212 384 188 384 176 372Z" fill="'+g('skin')+'"/>'+
+  '<path d="M164 330 Q182 344 196 346" fill="none" stroke="#8a5636" stroke-width="3" opacity=".45" stroke-linecap="round"/>'+
+  '<path d="M236 330 Q218 344 204 346" fill="none" stroke="#8a5636" stroke-width="3" opacity=".45" stroke-linecap="round"/>'+
+  '<path d="M168 352 L200 388 L232 352 L224 480 L176 480Z" fill="'+g('blouse')+'"/>'+
+  '<path d="M188 392 L186 480 M212 392 L214 480" stroke="#d9c6a8" stroke-width="3" opacity=".7"/>'+
+  '<circle cx="200" cy="404" r="3.4" fill="#c9a86a"/><circle cx="200" cy="428" r="3.4" fill="#c9a86a"/><circle cx="200" cy="452" r="3.4" fill="#c9a86a"/>'+
+  '<path d="M140 327 L174 314 L200 390 L180 480 L122 480 C126 416 132 364 140 327Z" fill="'+g('lapel')+'"/>'+
+  '<path d="M260 327 L226 314 L200 390 L220 480 L278 480 C274 416 268 364 260 327Z" fill="'+g('lapel')+'"/>'+
+  '<path d="M174 314 L200 390 L180 480" fill="none" stroke="#2a6a8f" stroke-width="3" opacity=".65"/>'+
+  '<path d="M226 314 L200 390 L220 480" fill="none" stroke="#2a6a8f" stroke-width="3" opacity=".65"/>'+
+  '<path d="M104 372 C118 410 124 444 126 480 M296 372 C282 410 276 444 274 480" fill="none" stroke="#081f30" stroke-width="5" opacity=".5" stroke-linecap="round"/>'+
+  '<path d="M84 398 C96 366 116 342 140 330 M316 398 C304 366 284 342 260 330" fill="none" stroke="#3d7ea6" stroke-width="4" opacity=".4" stroke-linecap="round"/>'+
+  '<path d="M174 322 Q200 352 226 322" fill="none" stroke="#e8c37a" stroke-width="3.4" stroke-linecap="round"/>'+
+  '<circle cx="200" cy="347" r="5.5" fill="#f5b84c"/><circle cx="198.4" cy="345.4" r="1.8" fill="#ffe9bd"/>'+
+  '<g><rect x="256" y="402" width="50" height="29" rx="5" fill="#ffffff" opacity=".94"/><rect x="263" y="409" width="36" height="5.5" rx="2.5" fill="#0e9f6e"/><rect x="263" y="419" width="25" height="4.5" rx="2" fill="#9db8ae"/></g>'+
+ '</g>'+
+ /* head */
+ '<g class="headG">'+
+  '<ellipse cx="200" cy="40" rx="47" ry="35" fill="'+g('hair')+'"/>'+
+  '<path d="M166 30 Q200 12 234 30 M160 46 Q200 26 240 46" fill="none" stroke="#5a4030" stroke-width="3.4" opacity=".65" stroke-linecap="round"/>'+
+  '<ellipse cx="117" cy="190" rx="15" ry="25" fill="'+g('skin')+'"/><ellipse cx="283" cy="190" rx="15" ry="25" fill="'+g('skin')+'"/>'+
+  '<path d="M113 180 Q121 190 114 202 M287 180 Q279 190 286 202" fill="none" stroke="#7c4a2d" stroke-width="3" opacity=".6" stroke-linecap="round"/>'+
+  '<circle cx="117" cy="220" r="4" fill="#f5b84c"/><circle cx="283" cy="220" r="4" fill="#f5b84c"/>'+
+  '<circle cx="117" cy="232" r="7.5" fill="none" stroke="#e8c37a" stroke-width="3.2"/><circle cx="283" cy="232" r="7.5" fill="none" stroke="#e8c37a" stroke-width="3.2"/>'+
+  '<path d="M200 56 C253 56 283 95 282 152 C281 197 269 237 245 263 C231 278 216 287 200 287 C184 287 169 278 155 263 C131 237 119 197 118 152 C117 95 147 56 200 56Z" fill="'+g('skin')+'"/>'+
+  '<ellipse cx="133" cy="184" rx="17" ry="58" fill="#7c4a2d" opacity=".17" filter="'+g('soft')+'"/>'+
+  '<ellipse cx="267" cy="184" rx="17" ry="58" fill="#7c4a2d" opacity=".13" filter="'+g('soft')+'"/>'+
+  '<ellipse cx="200" cy="104" rx="45" ry="27" fill="#ffffff" opacity=".16" filter="'+g('soft')+'"/>'+
+  '<ellipse cx="150" cy="210" rx="25" ry="14" fill="#eebd97" opacity=".34" filter="'+g('soft')+'"/>'+
+  '<ellipse cx="250" cy="210" rx="25" ry="14" fill="#eebd97" opacity=".3" filter="'+g('soft')+'"/>'+
+  '<ellipse cx="146" cy="222" rx="19" ry="10" fill="#b4654a" opacity=".2" filter="'+g('soft')+'"/>'+
+  '<ellipse cx="254" cy="222" rx="19" ry="10" fill="#b4654a" opacity=".18" filter="'+g('soft')+'"/>'+
+  '<path d="M158 262 Q200 290 242 262" fill="none" stroke="#7c4a2d" stroke-width="4" opacity=".28" stroke-linecap="round" filter="'+g('soft2')+'"/>'+
+  /* front hair with strand detail */
+  '<g class="hairSide">'+
+   '<path d="M115 172 C106 80 147 40 200 40 C253 40 294 80 285 172 C281 118 259 87 224 77 C247 95 257 112 261 134 C245 97 221 82 190 84 C152 86 127 117 121 172Z" fill="'+g('hair')+'"/>'+
+   '<path d="M117 138 C111 212 119 276 140 316 L159 302 C143 252 137 196 139 144Z" fill="'+g('hair')+'"/>'+
+   '<path d="M283 138 C289 212 281 276 260 316 L241 302 C257 252 263 196 261 144Z" fill="'+g('hair')+'"/>'+
+   '<path d="M138 96 C160 66 196 56 228 68 M128 126 C146 88 180 70 216 74 M262 104 C244 76 214 62 184 66" fill="none" stroke="#5a4030" stroke-width="3.2" opacity=".55" stroke-linecap="round"/>'+
+   '<path d="M126 160 C124 214 130 262 144 300 M274 160 C276 214 270 262 256 300" fill="none" stroke="#5a4030" stroke-width="3" opacity=".5" stroke-linecap="round"/>'+
+   '<path d="M152 88 Q146 116 150 140 M248 88 Q254 116 250 140" fill="none" stroke="#2b1d15" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>'+
+  '</g>'+
+  /* brows */
+  '<g class="brows">'+
+   '<path d="M141 154 C154 142 178 140 191 149 C178 146 157 149 145 159Z" fill="#2a1a12"/>'+
+   '<path d="M259 154 C246 142 222 140 209 149 C222 146 243 149 255 159Z" fill="#2a1a12"/>'+
+  '</g>'+
+  /* eyes */
+  '<path d="M143 175 C153 162 179 162 189 175 C179 186 153 186 143 175Z" fill="#fff8f2"/>'+
+  '<path d="M211 175 C221 162 247 162 257 175 C247 186 221 186 211 175Z" fill="#fff8f2"/>'+
+  '<g class="pupils">'+
+   '<circle cx="166" cy="174" r="9.5" fill="'+g('iris')+'"/><circle cx="234" cy="174" r="9.5" fill="'+g('iris')+'"/>'+
+   '<circle cx="166" cy="174" r="4.3" fill="#0d0704"/><circle cx="234" cy="174" r="4.3" fill="#0d0704"/>'+
+   '<circle cx="169.2" cy="170.6" r="2.5" fill="#fff"/><circle cx="237.2" cy="170.6" r="2.5" fill="#fff"/>'+
+   '<circle cx="163" cy="177.6" r="1.3" fill="#fff" opacity=".8"/><circle cx="231" cy="177.6" r="1.3" fill="#fff" opacity=".8"/>'+
+  '</g>'+
+  '<path d="M142 175 C152 160 180 160 190 175" fill="none" stroke="#24150f" stroke-width="5.2" stroke-linecap="round"/>'+
+  '<path d="M210 175 C220 160 248 160 258 175" fill="none" stroke="#24150f" stroke-width="5.2" stroke-linecap="round"/>'+
+  '<path d="M148 183 C158 189 174 189 184 183 M216 183 C226 189 242 189 252 183" fill="none" stroke="#7c4a2d" stroke-width="2.4" opacity=".55" stroke-linecap="round"/>'+
+  '<path d="M149 163 C159 154 175 154 183 162 M217 162 C225 154 241 154 251 163" fill="none" stroke="#7c4a2d" stroke-width="2.6" opacity=".45" stroke-linecap="round"/>'+
+  '<path class="lid" d="M141 177 C151 159 181 159 191 177 C181 188 151 188 141 177Z" fill="#b57a55"/>'+
+  '<path class="lid" d="M209 177 C219 159 249 159 259 177 C249 188 219 188 209 177Z" fill="#b57a55"/>'+
+  /* nose */
+  '<path d="M200 178 C196 197 193 211 189 221 C195 229 205 229 211 221 C207 211 204 197 200 178Z" fill="#96603f" opacity=".34"/>'+
+  '<path d="M200 182 L200 214" stroke="#eebd97" stroke-width="5" opacity=".4" stroke-linecap="round" filter="'+g('soft2')+'"/>'+
+  '<ellipse cx="200" cy="219" rx="7.5" ry="5" fill="#ffffff" opacity=".22" filter="'+g('soft2')+'"/>'+
+  '<path d="M183 225 C189 235 211 235 217 225" fill="none" stroke="#7c4a2d" stroke-width="3.4" opacity=".65" stroke-linecap="round"/>'+
+  '<ellipse cx="188" cy="227" rx="5" ry="3.2" fill="#5f3820"/><ellipse cx="212" cy="227" rx="5" ry="3.2" fill="#5f3820"/>'+
+  /* mouth: lips, teeth hint, inner mouth — viseme-like talk animation */
+  '<g class="mouthG">'+
+   '<ellipse cx="200" cy="251" rx="21" ry="9.5" fill="#5e2229"/>'+
+   '<path d="M182 245 Q200 251 218 245 L215.5 252.5 Q200 256.5 184.5 252.5Z" fill="#fff6ea"/>'+
+   '<ellipse cx="200" cy="258" rx="11" ry="4.2" fill="#a94a55"/>'+
+   '<path d="M175 249 C185 238.5 195.5 240.5 200 245.5 C204.5 240.5 215 238.5 225 249 C214 253.5 186 253.5 175 249Z" fill="'+g('lip')+'"/>'+
+   '<path d="M179 253 C189 266 211 266 221 253 C210 259.5 190 259.5 179 253Z" fill="#b85c62"/>'+
+   '<path d="M189 260.5 Q200 264 211 260.5" fill="none" stroke="#e59aa0" stroke-width="2.6" opacity=".8" stroke-linecap="round"/>'+
+   '<path d="M175 249 Q200 256 225 249" fill="none" stroke="#6e2a33" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>'+
+  '</g>'+
+  '<ellipse cx="200" cy="274" rx="13" ry="6" fill="#ffffff" opacity=".14" filter="'+g('soft')+'"/>'+
+ '</g></svg>'+
+ '<div class="statusPill"><span class="dot"></span><span class="statusTxt">Ready · සූදානම්</span></div>'+
+ '<div class="namePlate"><b>Ms. Nimala</b><span>Interviewer · සම්මුඛ පරීක්ෂක</span></div>'+
+ '<div class="pip" id="pip-'+uid+'"><video autoplay playsinline muted></video><span>You · ඔයා</span></div>';
+}
+$("homeStage").innerHTML=personSVG("home");
+$("roomStage").innerHTML=personSVG("room");
+function setStage(state,label){
+ ["homeStage","roomStage"].forEach(function(id){
+  var el=$(id);el.classList.remove("speaking","listening","thinking","happy");
+  if(state)el.classList.add(state);
+  var t=el.querySelector(".statusTxt");if(t&&label)t.textContent=label;
+ });
+}
+
+/* ---------- Progress (this phone only) ---------- */
+var store={best:{},attempts:{}};
+try{var saved=localStorage.getItem("israelInterviewV1");if(saved)store=JSON.parse(saved);}catch(e){}
+function saveStore(){try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
+function weakIds(){return Q.filter(function(q){return store.best[q.id]!=null&&store.best[q.id]<60;}).map(function(q){return q.id;});}
+function renderHome(){
+ var done=Q.filter(function(q){return store.best[q.id]!=null;}).length;
+ var vals=Q.map(function(q){return store.best[q.id];}).filter(function(v){return v!=null;});
+ var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length):null;
+ $("statDone").textContent=done+"/50";
+ $("statAvg").textContent=avg==null?"—":avg+"%";
+ $("statWeak").textContent=weakIds().length;
+ var pct=Math.round(done/50*100);
+ $("ringPct").textContent=pct+"%";
+ $("ring").style.strokeDashoffset=String(427-(427*pct/100));
+ $("catGrid").innerHTML=Object.keys(CATS).map(function(k){
+  var qs=Q.filter(function(q){return q.cat===k;});
+  var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
+  return '<button class="glass cat" data-cat="'+k+'"><span class="ic">'+CATS[k].icon+'</span><b>'+CATS[k].name+'</b><span>'+CATS[k].si+' · '+qs.length+' questions · '+d+' done</span><span class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></span></button>';
+ }).join("");
+ $("catBars").innerHTML=Object.keys(CATS).map(function(k){
+  var qs=Q.filter(function(q){return q.cat===k;});
+  var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
+  return '<div><label><span>'+CATS[k].icon+' '+CATS[k].name+'</span><span>'+d+'/'+qs.length+'</span></label><div class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></div></div>';
+ }).join("");
+ var weak=weakIds();
+ $("continueRow").innerHTML=weak.length?'<button class="btn btnGold btnSmall" id="continueWeak">🔁 Continue: retry '+weak.length+' weak question'+(weak.length>1?"s":"")+' · දුර්වල ප්‍රශ්න ආයෙ කරන්න</button>':"";
+ var cw=$("continueWeak");if(cw)cw.onclick=function(){startSession(weak.slice(),"practice","Weak Questions");};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){
+  b.onclick=function(){startSession(Q.filter(function(q){return q.cat===b.dataset.cat;}).map(function(q){return q.id;}),"practice",CATS[b.dataset.cat].name);};
+ });
+}
+
+/* ---------- Views ---------- */
+function show(view){
+ ["viewHome","viewRoom","viewCards","viewReport"].forEach(function(v){$(v).classList.toggle("hidden",v!==view);});
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(view==="viewHome"){renderHome();setStage("","Ready · සූදානම්");}
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){stopAll();show("viewHome");};});
+
+/* ---------- Speech out (iOS Safari hardened) ----------
+   iOS rules followed here:
+   - speak() is called synchronously inside tap handlers (no setTimeout /
+     async gap before the first utterance of a tap).
+   - cancel()+resume() before speaking, but cancel only when something is
+     actually speaking/pending, and then a short delay before queueing:
+     cancel() immediately followed by speak() in the same tick is itself a
+     known iOS bug that silently swallows the new utterance.
+   - Long text is chunked into short sentences queued one by one.
+   - A keep-alive resume() interval runs while speaking (iOS pauses long
+     utterances), and utterance objects are kept referenced (iOS GC bug).
+   - A voice is only set if it really exists; otherwise the default voice
+     is used and lang is left alone. */
+var voices=[],audioCtx=null,speechUnlocked=false,keepAliveInt=null,speakToken=0;
+var liveUtterances=[],lastMicError="none",lastTtsStatus="not tested yet";
+function loadVoices(){
+ try{voices=window.speechSynthesis?speechSynthesis.getVoices():[];}catch(e){voices=[];}
+ updateDiag();
+}
+function setSoundStatus(msg,warn){
+ lastTtsStatus=msg;
+ Array.prototype.forEach.call(document.querySelectorAll(".soundStatus"),function(el){
+  el.textContent=msg;el.classList.add("show");el.classList.toggle("warn",!!warn);
+ });
+ updateDiag();
+}
+function unlockAudioContext(){
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(AC&&!audioCtx)audioCtx=new AC();
+  if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+  if(audioCtx){ /* silent buffer: opens the iOS audio session in-gesture */
+   var buf=audioCtx.createBuffer(1,1,22050),src=audioCtx.createBufferSource();
+   src.buffer=buf;src.connect(audioCtx.destination);src.start(0);
+  }
+ }catch(e){}
+}
+/* First tap anywhere unlocks audio. A tap on a button that is about to
+   speak unlocks via that speak() itself, so the quiet utterance is only
+   used for non-button taps (it would otherwise fight the real utterance). */
+document.addEventListener("pointerdown",function(ev){
+ unlockAudioContext();
+ if(speechUnlocked||!window.speechSynthesis)return;
+ var t=ev.target;
+ if(t&&t.closest&&t.closest("button,a,input,textarea,select,summary"))return;
+ try{
+  var u=new SpeechSynthesisUtterance("Hello");
+  u.volume=0;u.rate=1;liveUtterances=[u];
+  u.onend=u.onerror=function(){speechUnlocked=true;};
+  speechSynthesis.resume();speechSynthesis.speak(u);
+  speechUnlocked=true;
+ }catch(e){}
+},true);
+function chunkText(text){
+ var clean=text.replace(/\[Your Name\]/g,"your name").replace(/\s+/g," ").trim();
+ var parts=clean.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[clean],out=[];
+ parts.forEach(function(p){
+  p=p.trim();if(!p)return;
+  while(p.length>150){ /* split very long sentences at a comma/space */
+   var cut=p.lastIndexOf(",",150);if(cut<60)cut=p.lastIndexOf(" ",150);if(cut<60)cut=150;
+   out.push(p.slice(0,cut+1).trim());p=p.slice(cut+1).trim();
+  }
+  if(p)out.push(p);
+ });
+ return out.length?out:[clean];
+}
+var FEMALE_VOICES=/serena|kate|stephanie|fiona|moira|tessa|veena|samantha|allison|ava|susan|zira|aria|jenny|sonia|libby|mia|emma|joanna|salli|kendra|amy|nicole|female/i;
+var MALE_VOICES=/daniel|arthur|george|oliver|thomas|alex|fred|david|mark|guy|christopher|eric|brian|matthew|justin|male/i;
+function chosenVoice(){
+ if(!voices.length)return null;
+ var en=voices.filter(function(x){return /^en/i.test(x.lang);});
+ function find(list){return list[0]||null;}
+ return find(en.filter(function(x){return /^en[-_]GB/i.test(x.lang)&&FEMALE_VOICES.test(x.name);}))
+     || find(en.filter(function(x){return /^en[-_]GB/i.test(x.lang)&&!MALE_VOICES.test(x.name);}))
+     || find(en.filter(function(x){return FEMALE_VOICES.test(x.name);}))
+     || find(en.filter(function(x){return /^en[-_]GB/i.test(x.lang);}))
+     || find(en.filter(function(x){return /^en[-_]US/i.test(x.lang);}))
+     || find(en)
+     || null; /* null = leave default voice + lang untouched */
+}
+function pickVoice(){
+ if(!voices.length)loadVoices();
+ return chosenVoice();
+}
+function stopKeepAlive(){if(keepAliveInt){clearInterval(keepAliveInt);keepAliveInt=null;}}
+function speak(text,rate,done){
+ if(!window.speechSynthesis){
+  setSoundStatus("🔇 Sound is not supported in this browser. මේ browser එකේ සද්දේ නෑ — Safari එකෙන් open කරන්න.",true);
+  if(done)done();return;
+ }
+ unlockAudioContext();
+ var token=++speakToken;
+ var chunks=chunkText(text),voice=pickVoice(),started=false,finished=false;
+ function fin(ok){
+  if(finished||token!==speakToken)return;finished=true;stopKeepAlive();
+  setStage("","Ready · සූදානම්");
+  if(ok)setSoundStatus("✓ Sound played · සද්දේ ඇහුනා. ආයෙ අහන්න 🔊 Listen Again ඔබන්න.");
+  if(done)done();
+ }
+ function queue(){
+  if(token!==speakToken)return;
+  liveUtterances=chunks.map(function(chunk,i){
+   var u=new SpeechSynthesisUtterance(chunk);
+   u.volume=1;u.rate=rate||0.95;u.pitch=1.05;
+   if(voice){u.voice=voice;u.lang=voice.lang;}
+   u.onstart=function(){
+    if(token!==speakToken)return;started=true;speechUnlocked=true;
+    setStage("speaking","Speaking · කතා කරනවා");
+    setSoundStatus("🔊 Speaking… Ms. Nimala කතා කරනවා. සද්දේ නැත්නම් silent switch එකයි volume එකයි බලන්න.");
+    stopKeepAlive();
+    keepAliveInt=setInterval(function(){
+     try{if(speechSynthesis.speaking)speechSynthesis.resume();}catch(e){}
+    },1000);
+   };
+   u.onend=function(){if(i===chunks.length-1)fin(true);};
+   u.onerror=function(ev){
+    var err=(ev&&ev.error)||"unknown";
+    if(err==="canceled"||err==="interrupted")return; /* we replaced it */
+    if(token!==speakToken)return;
+    setSoundStatus("🔇 Sound blocked ("+err+") — tap 🔊 Test Sound. සද්දේ block වෙලා: silent switch off කරලා, volume වැඩි කරලා Test Sound ඔබන්න.",true);
+    fin(false);
+   };
+   return u;
+  });
+  try{
+   speechSynthesis.resume();
+   liveUtterances.forEach(function(u){speechSynthesis.speak(u);});
+  }catch(e){
+   setSoundStatus("🔇 Sound blocked ("+(e.name||"error")+": "+(e.message||e)+") — tap 🔊 Test Sound.",true);
+   fin(false);return;
+  }
+  /* iOS sometimes accepts speak() and then never starts: say so plainly. */
+  setTimeout(function(){
+   if(token===speakToken&&!started&&!finished){
+    setSoundStatus("🔇 Sound did not start — tap 🔊 Test Sound. සද්දේ පටන් ගත්තේ නෑ: silent switch off, volume up, ඊට පස්සේ Test Sound ඔබන්න.",true);
+   }
+  },1600);
+  /* Safety net if onend never fires. */
+  setTimeout(function(){fin(started);},Math.max(6000,text.length*160));
+ }
+ try{
+  var busy=speechSynthesis.speaking||speechSynthesis.pending;
+  if(busy)speechSynthesis.cancel();
+  speechSynthesis.resume();
+  if(busy)setTimeout(queue,90);else queue(); /* first utterance: synchronous in the tap */
+ }catch(e){queue();}
+}
+function cancelSpeech(){
+ speakToken++;stopKeepAlive();
+ if(window.speechSynthesis){try{speechSynthesis.cancel();}catch(e){}}
+}
+/* Test Sound buttons (home hero, home help, interview room) */
+Array.prototype.forEach.call(document.querySelectorAll(".testSoundBtn"),function(b){
+ b.onclick=function(){
+  setSoundStatus("🔊 Playing test sound… සද්දේ ඇහෙනවද බලන්න.");
+  speak("Hello, I am Nimala. Can you hear me? I will ask you questions, and you answer with your voice.",0.95);
+ };
+});
+if(window.speechSynthesis){
+ loadVoices();
+ try{speechSynthesis.addEventListener("voiceschanged",loadVoices);}catch(e){speechSynthesis.onvoiceschanged=loadVoices;}
+}
+
+/* ---------- Session ---------- */
+var session=null,timerInt=null,sessionStart=0,qStart=0;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmtTime(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function startSession(ids,mode,title){
+ session={ids:ids,idx:0,mode:mode,title:title,results:[],answered:false};
+ sessionStart=Date.now();
+ show("viewRoom");
+ $("hintBtn").classList.toggle("hidden",mode!=="practice");
+ if(mode==="real"){
+  /* Greeting + first question are queued in ONE speak() call, synchronously
+     inside the Start tap. (Previously the question was spoken from the
+     greeting's onend callback — iOS Safari silently drops that.) */
+  loadQuestion(false);
+  speak("Hello! Welcome to your supermarket interview. I am Miss Nimala. Let us begin. "+curQ().q,0.95);
+ }else{loadQuestion(true);}
+ startTimer();
+}
+function startTimer(){
+ clearInterval(timerInt);qStart=Date.now();
+ timerInt=setInterval(function(){$("timer").textContent="⏱ "+fmtTime(Math.floor((Date.now()-sessionStart)/1000));},500);
+}
+function curQ(){return byId(session.ids[session.idx]);}
+function loadQuestion(speakIt){
+ var q=curQ();if(!q)return finishSession();
+ session.answered=false;qStart=Date.now();
+ $("qMetaLeft").textContent=(session.mode==="real"?"Real Interview · ":"")+session.title+" — Question "+(session.idx+1)+" of "+session.ids.length+"  (Q"+q.id+")";
+ $("qCat").textContent=CATS[q.cat].icon+" "+CATS[q.cat].name;
+ $("qProgress").style.width=(session.idx/session.ids.length*100)+"%";
+ $("qText").textContent=q.q;
+ $("qSi").textContent=q.si;
+ $("qSi").classList.add("hidden");
+ $("hintBox").classList.add("hidden");
+ $("hintBox").innerHTML="💡 <b>Hint:</b> use words like — "+esc(q.keys.slice(0,4).join(", "))+" …<br>මේ වචන උත්තරේට දාන්න උත්සාහ කරන්න.";
+ $("answer").value="";$("feedbackBox").innerHTML="";$("micMsg").innerHTML="";
+ $("submitBtn").disabled=false;$("submitBtn").style.opacity="1";
+ setMicUI(false);
+ if(speakIt)speak(q.q,0.95);
+}
+$("replayBtn").onclick=function(){if(session)speak(curQ().q,0.95);};
+$("slowBtn").onclick=function(){if(session)speak(curQ().q,0.65);};
+$("siBtn").onclick=function(){$("qSi").classList.toggle("hidden");};
+$("hintBtn").onclick=function(){$("hintBox").classList.toggle("hidden");};
+$("skipBtn").onclick=function(){
+ if(!session)return;
+ if(!session.answered)session.results.push({id:curQ().id,score:0,skipped:true});
+ nextQ();
+};
+$("endBtn").onclick=function(){stopAll();if(session&&session.results.length)finishSession();else show("viewHome");};
+function nextQ(){
+ stopRecognition();
+ if(session.idx+1>=session.ids.length)return finishSession();
+ session.idx++;loadQuestion(true);
+}
+function norm(s){return " "+String(s).toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ")+" ";}
+var SYN={"smile":["smiling"],"calm":["calmly"],"quickly":["quick","fast"],"helping":["help"],"welcoming":["welcome"],"apologize":["apologise","sorry"],"check":["checking"],"listen":["listening"],"thank":["thanks","thank you"],"yes":["yes"],"team":["teamwork"],"honest":["honesty"],"accuracy":["accurate","accurately"],"safely":["safe"],"remove":["take out","take off"],"report":["tell"],"inform":["tell"],"manager":["supervisor"],"supervisor":["manager"]};
+function keyHit(text,key){
+ var t=norm(text),k=key.toLowerCase();
+ if(t.indexOf(" "+k+" ")>-1||t.indexOf(" "+k)>-1)return true;
+ var words=k.split(" ");
+ if(words.length===1&&SYN[k])return SYN[k].some(function(s){return t.indexOf(" "+s)>-1;});
+ /* multi-word: most words present counts */
+ var hit=words.filter(function(w){return w.length>2&&t.indexOf(" "+w)>-1;}).length;
+ return words.length>1&&hit>=Math.ceil(words.filter(function(w){return w.length>2;}).length*0.7);
+}
+$("submitBtn").onclick=function(){
+ if(!session||session.answered)return;
+ var ans=$("answer").value.trim();
+ if(ans.length<3){
+  $("micMsg").innerHTML='<div class="alert info">🎤 First speak or type your answer.<br>මුලින් mic එකෙන් කියන්න, නැත්නම් type කරන්න.</div>';
+  return;
+ }
+ stopRecognition();
+ session.answered=true;
+ var q=curQ();
+ var covered=q.keys.filter(function(k){return keyHit(ans,k);});
+ var missed=q.keys.filter(function(k){return covered.indexOf(k)<0;});
+ var score=Math.round(covered.length/q.keys.length*100);
+ if(ans.split(/\s+/).length>=6&&score<20)score=20;
+ /* No setTimeout before speaking: feedback is rendered and spoken
+    synchronously inside this tap, or iOS Safari may stay silent. */
+  store.attempts[q.id]=(store.attempts[q.id]||0)+1;
+  if(store.best[q.id]==null||score>store.best[q.id])store.best[q.id]=score;
+  saveStore();
+  session.results.push({id:q.id,score:score});
+  var praise,si,react;
+  if(score>=80){praise="Excellent! Very good answer.";si="නියමයි! හරිම හොඳ උත්තරයක්.";react="happy";}
+  else if(score>=60){praise="Good answer! Add a little more detail.";si="හොඳයි! තව ටිකක් විස්තර එකතු කරන්න.";react="happy";}
+  else if(score>=40){praise="Good try. Use the missed words below and try again.";si="හොඳ උත්සාහයක්. අඩු වචන දාලා ආයෙ කියන්න.";react="";}
+  else{praise="Don't worry — listen to the model answer, then try again.";si="බය වෙන්න එපා. හරි උත්තරය අහලා ආයෙ උත්සාහ කරන්න.";react="";}
+  setStage(react,"Feedback · ප්‍රතිචාරය");
+  var color=score>=60?"#5eeaa9":score>=40?"var(--gold2)":"#ff9b9b";
+  $("feedbackBox").innerHTML='<div class="feedback">'+
+   '<div class="scoreRow"><div class="scoreNum" style="color:'+color+'">'+score+'%</div><div><b>'+praise+'</b><p>'+si+'</p></div></div>'+
+   (covered.length?'<div class="chipLbl">✓ You said · ඔයා කිව්වා</div><div class="chips">'+covered.map(function(k){return '<span class="chip ok">✓ '+esc(k)+'</span>';}).join("")+'</div>':"")+
+   (missed.length?'<div class="chipLbl">＋ Add these · මේවා එකතු කරන්න</div><div class="chips">'+missed.map(function(k){return '<span class="chip miss">＋ '+esc(k)+'</span>';}).join("")+'</div>':"")+
+   '<div class="chipLbl">Model answer · හරි උත්තරය</div><div class="model">'+esc(q.model)+'</div>'+
+   '<div class="row"><button class="btn btnGold btnSmall" id="listenModel">🔊 Listen to Model Answer</button>'+
+   '<button class="btn btnGhost btnSmall" id="tryAgain">🔁 Try Again</button>'+
+   '<button class="btn btnPrimary btnSmall" id="nextBtn">'+(session.idx+1>=session.ids.length?"Finish ✓":"Next Question →")+'</button></div></div>';
+  $("listenModel").onclick=function(){speak(q.model,0.88);};
+  $("tryAgain").onclick=function(){
+   session.results.pop();session.answered=false;
+   $("feedbackBox").innerHTML="";$("answer").value="";
+   setStage("","Your turn · ඔයාගේ වාරය");$("answer").focus();
+  };
+  $("nextBtn").onclick=nextQ;
+  speak(praise,0.95);
+  $("feedbackBox").scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+function finishSession(){
+ stopAll();clearInterval(timerInt);
+ var res=session.results;
+ var avg=res.length?Math.round(res.reduce(function(a,r){return a+r.score;},0)/res.length):0;
+ var best=res.length?Math.max.apply(null,res.map(function(r){return r.score;})):0;
+ $("reportTitle").textContent=avg>=70?"🎉 Great job! You are interview-ready.":avg>=50?"💪 Good progress — keep practicing!":"🌱 Good start — practice makes it easy!";
+ $("reportSub").textContent=(avg>=70?"නියමයි! ඔයා interview එකට සූදානම්.":avg>=50?"හොඳ ප්‍රගතියක්. තව practice කරන්න.":"හොඳ ආරම්භයක්. දුර්වල ප්‍රශ්න ආයෙ practice කරන්න.")+"  ·  "+session.title+" — "+res.length+" questions";
+ $("repAvg").textContent=avg+"%";$("repBest").textContent=best+"%";
+ $("repTime").textContent=fmtTime(Math.floor((Date.now()-sessionStart)/1000));
+ $("reportList").innerHTML=res.map(function(r){
+  var q=byId(r.id);
+  var c=r.score>=60?"#5eeaa9":r.score>=40?"var(--gold2)":"#ff9b9b";
+  return '<div class="reportItem"><span class="qNum">'+q.id+'</span><p>'+esc(q.q)+(r.skipped?' <span style="color:var(--mut)">(skipped)</span>':"")+'</p><b style="color:'+c+'">'+r.score+'%</b></div>';
+ }).join("");
+ var weak=res.filter(function(r){return r.score<60;}).map(function(r){return r.id;});
+ $("retryWeak").classList.toggle("hidden",!weak.length);
+ $("retryWeak").onclick=function(){startSession(weak,"practice","Weak Questions");};
+ show("viewReport");
+ speak(avg>=70?"Great job! You are interview ready.":"Good work. Keep practicing, you can do it.",0.95);
+}
+
+/* ---------- Mic / Speech recognition (iOS Safari hardened) ----------
+   Order on mic tap: SpeechRecognition FIRST, started synchronously inside
+   the tap — in some iOS shared-page contexts recognition is allowed where
+   getUserMedia is frame-blocked (NotAllowedError even when Safari site
+   settings show Microphone = Allow, because the shared page's own
+   "Device permissions" sheet can still say Blocked). Only if recognition
+   is unavailable or errors do we try getUserMedia / MediaRecorder.
+   iOS stops recognition quickly on silence, so it auto-restarts
+   (transcript preserved) until the user taps stop. Every failure shows
+   its exact error, and a blocked mic shows the exact unblock steps. */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var recog=null,listening=false,wantListening=false,restartCount=0,baseText="",finalText="";
+var recogLang="en-IN",recogFailed=false,pendingLangRestart=false;
+var mediaRec=null,recChunks=[],recUrl=null,recording=false,recStream=null,fallbackReason="",micChecking=false,suppressRecMsg=false;
+function micFixStepsHTML(){
+ return '<div class="micFixSteps"><h3>🔧 Mic permission hadanna me steps karanna · Fix mic permission</h3>'+
+ '<p><b>Safari eke Microphone = Allow thibbath</b>, uda <b>"..."</b> eke <b>Device permissions</b> wala Microphone = <b>Blocked</b> nam mic wada karanne na — <b>eka reset karanna ona.</b><br>'+
+ 'Even if Safari shows Microphone = Allow, if Device permissions shows Blocked, the mic will not work — you must reset it.</p>'+
+ '<ol>'+
+ '<li>Uda dakune thiyena <b>"..."</b> (three dots) obanna. <span style="color:var(--mut)">Tap the "..." at the top right.</span></li>'+
+ '<li><b>"Device permissions"</b> wala Microphone = <b>Blocked</b> nam, <b>"Reset permissions"</b> obanna. <span style="color:var(--mut)">If Microphone shows Blocked, tap "Reset permissions".</span></li>'+
+ '<li>Page eka <b>refresh</b> karanna. <span style="color:var(--mut)">Refresh the page.</span></li>'+
+ '<li>Mic eka obala, permission ahanakota <b>"Allow"</b> denna. <span style="color:var(--mut)">Tap the mic and tap "Allow" when asked.</span></li>'+
+ '</ol>'+
+ '<p class="also">Thawath balanna · Also check: Safari address bar menu → <b>Website Settings → Microphone → Allow</b>, saha iPhone <b>Settings → Apps → Safari → Microphone → Ask / Allow</b>.<br>'+
+ 'Eeta kalin <b>Record my voice</b> obala record karannath, nathnam yatin <b>type</b> karala uththara dennath puluwan. · Until then you can record your voice or type your answer below.</p></div>';
+}
+Array.prototype.forEach.call(document.querySelectorAll(".micFixSlot"),function(el){el.innerHTML=micFixStepsHTML();});
+document.addEventListener("click",function(ev){
+ var b=ev.target&&ev.target.closest?ev.target.closest("[data-mic-fix]"):null;
+ if(!b)return;
+ var target=$(b.getAttribute("data-mic-fix"));
+ if(!target)return;
+ var det=target.closest?target.closest("details"):null;
+ if(det)det.open=true;
+ target.scrollIntoView({behavior:"smooth",block:"center"});
+ var box=target.querySelector(".micFixSteps");
+ if(box){box.classList.add("highlight");setTimeout(function(){box.classList.remove("highlight");},2600);}
+});
+function updateDiag(){
+ var inFrame=false;try{inFrame=window.self!==window.top;}catch(e){inFrame=true;}
+ var gum=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+ var cv=(typeof chosenVoice==="function")?chosenVoice():null;
+ var txt="📋 Diagnostics · Speech recognition: "+((typeof SR!=="undefined"&&SR)?"Yes":"No")
+  +" · Voice: "+(cv?cv.name+" ("+cv.lang+")":"default")
+  +" · TTS voices: "+voices.length
+  +" · getUserMedia: "+(gum?"Yes":"No")
+  +" · In frame: "+(inFrame?"Yes":"No")
+  +" · Last mic error: "+lastMicError;
+ Array.prototype.forEach.call(document.querySelectorAll(".diagLine"),function(el){el.textContent=txt;});
+}
+function setMicUI(live,mode){
+ listening=live;
+ $("micBtn").classList.toggle("live",live);
+ $("micBtn").textContent=live?"⏹":"🎤";
+ if(mode==="checking"){
+  $("micTitle").textContent="Checking mic… permission බලනවා";
+  $("micSub").textContent="Permission අහුවොත් Allow ඔබන්න.";
+ }else if(mode==="recording"){
+  $("micTitle").textContent="Recording… speak now · දැන් කතා කරන්න";
+  $("micSub").textContent="ඉවර වුනාම ⏹ ඔබන්න. ඊට පස්සේ ▶ අහලා, උත්තරය type කරන්න.";
+ }else if(live){
+  $("micTitle").textContent="Listening… speak now · දැන් කතා කරන්න";
+  $("micSub").textContent="අහගෙන ඉන්නවා… English වලින් කියන්න. ඉවර වුනාම ⏹ ඔබන්න.";
+ }else{
+  $("micTitle").textContent="Tap the mic & speak";
+  $("micSub").textContent="Mic එක ඔබලා English වලින් උත්තර දෙන්න. ඉවර වුනාම ආයෙ ඔබන්න.";
+ }
+ if(live)setStage("listening","Listening · අහගෙන ඉන්නවා");
+}
+function isBlockedCode(code){
+ return code==="not-allowed"||code==="service-not-allowed"||code==="NotAllowedError"||code==="SecurityError";
+}
+function micErrorHTML(code,detail){
+ var exact=detail?'<br><span style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">Error: '+esc(detail)+'</span>':"";
+ if(isBlockedCode(code)){
+  return '<b>🎤 Mic permission is blocked.</b> Mic ekata permission na — pahala steps tika karanna.'+
+   '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="micFixRoom">🔧 Mic Permission Hadanna / Fix Mic Permission</button>'+
+   micFixStepsHTML()+exact;
+ }
+ if(code==="no-speech"){
+  return '<b>🔇 I could not hear you.</b> සද්දේ ඇහුනේ නෑ. Phone එක ලඟට අරන්, නිශ්ශබ්ද තැනක ආයෙ mic එක ඔබලා හයියෙන් කියන්න. කියපු දේ box එකේ තියෙනවා.'+exact;
+ }
+ if(code==="audio-capture"||code==="NotFoundError"||code==="NotReadableError"){
+  return '<b>🎤 Microphone could not be opened.</b> Mic එක open කරන්න බැරි වුනා. Headphones ගලවලා, වෙන app එකක් mic එක use කරනවනම් ඒක වහලා, ආයෙ mic එක ඔබන්න. නැත්නම් type කරන්න.'+
+   '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="micFixRoom">🔧 Mic Permission Hadanna / Fix Mic Permission</button>'+exact;
+ }
+ if(code==="network"){
+  return '<b>📶 Voice needs internet.</b> Voice එකට internet ඕනේ. Connection එක බලලා ආයෙ උත්සාහ කරන්න, නැත්නම් type කරන්න.'+exact;
+ }
+ return '<b>🎤 Voice stopped.</b> ආයෙ mic එක ඔබලා කියන්න, නැත්නම් type කරන්න. කියපු දේ box එකේ තියෙනවා.'+exact;
+}
+function showMicError(code,detail){
+ lastMicError=detail||code;updateDiag();
+ $("micMsg").innerHTML='<div class="alert err">'+micErrorHTML(code,detail)+'</div>';
+ $("recRow").classList.remove("hidden");
+}
+function stopRecognition(){
+ wantListening=false;
+ if(recog){try{recog.stop();}catch(e){}}
+ if(recording){suppressRecMsg=true;stopRecording();}
+ setMicUI(false);
+}
+function startRecognition(){
+ if(!wantListening)return;
+ recogFailed=false;
+ recog=new SR();
+ recog.lang=recogLang; /* en-IN hears Sri Lankan English well; falls back to en-US */
+ recog.interimResults=true;
+ recog.continuous=!isIOS; /* continuous=true is broken on iOS Safari */
+ recog.maxAlternatives=1;
+ recog.onstart=function(){
+  setMicUI(true);
+  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Listening… දැන් කතා කරන්න.</b> කියන දේ යට box එකේ type වෙනවා.</div>';
+ };
+ recog.onspeechstart=function(){restartCount=0;};
+ recog.onresult=function(ev){
+  var interim="";
+  for(var i=ev.resultIndex;i<ev.results.length;i++){
+   var t=ev.results[i][0].transcript;
+   if(ev.results[i].isFinal){finalText+=t+" ";restartCount=0;}
+   else interim+=t;
+  }
+  $("answer").value=((baseText?baseText+" ":"")+finalText+interim).trim();
+ };
+ recog.onerror=function(ev){
+  var code=ev.error||"unknown";
+  lastMicError=code;updateDiag();
+  if(code==="language-not-supported"&&recogLang!=="en-US"){
+   recogLang="en-US";pendingLangRestart=true;return;
+  }
+  if(isBlockedCode(code)||code==="audio-capture"){
+   /* Recognition blocked here: try recording via getUserMedia next.
+      If that is blocked too, the exact unblock steps are shown. */
+   recogFailed=true;wantListening=false;setMicUI(false);
+   startFallbackRecording(code);
+   return;
+  }
+  if(code==="network"){
+   recogFailed=true;wantListening=false;setMicUI(false);
+   showMicError("network","network (voice recognition needs internet)");
+  }
+  /* no-speech / aborted: onend decides whether to restart */
+ };
+ recog.onend=function(){
+  if(recording||recogFailed)return; /* fallback / error already took over */
+  if(pendingLangRestart){
+   pendingLangRestart=false;
+   if(wantListening)setTimeout(startRecognition,250);
+   return;
+  }
+  if(wantListening&&restartCount<6){
+   /* iOS stops on silence — restart, keeping everything said so far. */
+   restartCount++;
+   setMicUI(true);
+   $("micTitle").textContent="Still listening… තව කියන්න";
+   setTimeout(startRecognition,300);
+   return;
+  }
+  var wasWanted=wantListening;
+  wantListening=false;setMicUI(false);
+  if(wasWanted&&$("answer").value.trim()){
+   $("micMsg").innerHTML='<div class="alert info">✓ Got it! කියපු දේ save වුනා. තව කියන්න ඕනෙනම් mic එක ආයෙ ඔබන්න, නැත්නම් <b>Check My Answer</b> ඔබන්න.</div>';
+  }else if(wasWanted){
+   showMicError("no-speech","no-speech (recognition ended with no words)");
+  }
+ };
+ try{recog.start();}
+ catch(e){
+  recogFailed=true;wantListening=false;setMicUI(false);
+  lastMicError=(e.name||"Error")+": "+(e.message||e);updateDiag();
+  startFallbackRecording(lastMicError);
+ }
+}
+$("micBtn").onclick=function(){
+ if(recording){stopRecording();return;}
+ if(micChecking)return;
+ if(wantListening){ /* user pressed stop — different from an auto-stop */
+  wantListening=false;
+  if(recog){try{recog.stop();}catch(e){}}
+  setMicUI(false);
+  if($("answer").value.trim()){
+   $("micMsg").innerHTML='<div class="alert info">✓ Got it! කියපු දේ save වුනා. <b>Check My Answer</b> ඔබන්න.</div>';
+  }
+  return;
+ }
+ cancelSpeech();
+ unlockAudioContext();
+ $("micMsg").innerHTML="";
+ baseText=$("answer").value.trim();finalText="";restartCount=0;
+ if(SR){
+  /* Recognition FIRST, synchronously inside this tap — no getUserMedia
+     before it. Permission ahanakota Allow denna. */
+  wantListening=true;
+  setMicUI(true,"checking");
+  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Mic eka on karanawa…</b> Permission ahanakota <b>Allow</b> denna. Ita passe English walin kiyanna.</div>';
+  startRecognition();
+  return;
+ }
+ /* No live voice typing in this browser: record instead. */
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+  lastMicError="SpeechRecognition and recording not available";updateDiag();
+  showMicError("audio-capture","SpeechRecognition is not available in this browser, and recording is not available either. Type your answer below.");
+  return;
+ }
+ setMicUI(true,"checking");micChecking=true;
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  micChecking=false;
+  startRecording(stream,"SpeechRecognition is not available in this browser");
+ }).catch(function(err){
+  micChecking=false;setMicUI(false);
+  var detail=(err&&err.name?err.name:"Error")+": "+(err&&err.message?err.message:String(err));
+  showMicError(err&&err.name?err.name:"not-allowed",detail);
+ });
+};
+/* ---------- MediaRecorder fallback (record + playback + type) ---------- */
+function startFallbackRecording(reason){
+ fallbackReason=reason;
+ $("recRow").classList.remove("hidden");
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+  /* Recognition blocked and no recording route: show the exact steps. */
+  showMicError(isBlockedCode(reason)?reason:"not-allowed",reason+" — recording is not available either. Type your answer below.");
+  return;
+ }
+ $("micMsg").innerHTML='<div class="alert info">🎤 Voice typing block una wage ('+esc(reason)+'). <b>Record</b> karanna puluwanda balanawa… Permission ahanakota <b>Allow</b> denna.</div>';
+ setMicUI(true,"checking");
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  startRecording(stream,reason);
+  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Live voice typing is blocked in this page</b> ('+esc(reason)+'), so I switched to <b>recording</b> — speak now, tap ⏹ when done, then ▶ listen and type your answer.<br>මේ page එක ඇතුලේ voice typing block වෙලා, ඒ නිසා <b>record</b> කරනවා. දැන් කතා කරන්න, ඉවර වුනාම ⏹ ඔබලා, අහලා type කරන්න.</div>';
+ }).catch(function(err){
+  setMicUI(false);
+  var detail=(err&&err.name?err.name:"Error")+": "+(err&&err.message?err.message:String(err));
+  /* Recognition was blocked: keep the blocked-mic steps prominent even if
+     the recording attempt then fails with a different error name. */
+  showMicError(isBlockedCode(reason)?reason:(err&&err.name?err.name:"not-allowed"),reason+" / recording: "+detail);
+ });
+}
+function startRecording(stream,reason){
+ if(!window.MediaRecorder){
+  stream.getTracks().forEach(function(t){t.stop();});
+  showMicError("audio-capture",(reason||"")+" — MediaRecorder not available. Type your answer below.");
+  return;
+ }
+ recStream=stream;recChunks=[];suppressRecMsg=false;
+ try{mediaRec=new MediaRecorder(stream);}
+ catch(e){
+  stream.getTracks().forEach(function(t){t.stop();});
+  showMicError("audio-capture",(e.name||"Error")+": "+(e.message||e));
+  return;
+ }
+ mediaRec.ondataavailable=function(e){if(e.data&&e.data.size)recChunks.push(e.data);};
+ mediaRec.onstop=function(){
+  recording=false;
+  if(recStream)recStream.getTracks().forEach(function(t){t.stop();});
+  recStream=null;
+  if(recUrl)URL.revokeObjectURL(recUrl);
+  recUrl=URL.createObjectURL(new Blob(recChunks,{type:mediaRec.mimeType||"audio/mp4"}));
+  $("playRecBtn").classList.remove("hidden");
+  $("recBtn").textContent="⏺ Record my voice";
+  setMicUI(false);setStage("","Ready · සූදානම්");
+  if(!suppressRecMsg)$("micMsg").innerHTML='<div class="alert info">✓ Recorded! <b>▶ Play recording</b> ඔබලා ඔයාගේ සද්දේ අහන්න, ඊට පස්සේ උත්තරය type කරලා <b>Check My Answer</b> ඔබන්න.</div>';
+ };
+ mediaRec.start();
+ recording=true;
+ $("recRow").classList.remove("hidden");
+ $("recBtn").textContent="⏹ Stop recording";
+ setMicUI(true,"recording");
+}
+function stopRecording(){
+ if(mediaRec&&mediaRec.state==="recording"){try{mediaRec.stop();}catch(e){}}
+}
+if(!SR)$("recRow").classList.remove("hidden");
+$("recBtn").onclick=function(){
+ if(recording){stopRecording();return;}
+ cancelSpeech();unlockAudioContext();
+ if(!navigator.mediaDevices||!window.MediaRecorder){
+  showMicError("audio-capture","Recording is not available here. Type your answer below. · මෙතන record කරන්න බෑ, type කරන්න.");
+  return;
+ }
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  startRecording(stream,"manual recording");
+ }).catch(function(err){
+  var detail=(err&&err.name?err.name:"Error")+": "+(err&&err.message?err.message:String(err));
+  showMicError(err&&err.name?err.name:"not-allowed",detail);
+ });
+};
+$("playRecBtn").onclick=function(){
+ if(!recUrl)return;
+ var a=new Audio(recUrl);
+ a.play().catch(function(err){
+  $("micMsg").innerHTML='<div class="alert err">▶ Playback blocked ('+esc((err&&err.name)||"error")+'). Silent switch off කරලා volume වැඩි කරලා ආයෙ ඔබන්න.</div>';
+ });
+};
+/* ---------- Mic Test: live input level meter ---------- */
+var micTestStream=null,micTestRAF=null,micTestTimer=null,micTestBtnActive=null;
+function stopMicTest(){
+ if(micTestRAF)cancelAnimationFrame(micTestRAF);micTestRAF=null;
+ if(micTestTimer)clearTimeout(micTestTimer);micTestTimer=null;
+ if(micTestStream)micTestStream.getTracks().forEach(function(t){t.stop();});
+ micTestStream=null;
+ if(micTestBtnActive)micTestBtnActive.textContent="🎤 Mic Test · Mic එක test කරන්න";
+ micTestBtnActive=null;
+ Array.prototype.forEach.call(document.querySelectorAll(".meterFill"),function(el){el.style.width="0%";});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".micTestBtn"),function(btn){
+ btn.onclick=function(){
+  if(micTestStream){stopMicTest();return;}
+  unlockAudioContext();
+  var host=btn.closest("section,details");var box=host?host.querySelector(".micTestBox"):null
+       || document.querySelector(".micTestBox");
+  var fill=box?box.querySelector(".meterFill"):null;
+  var status=box?box.querySelector(".micTestStatus"):null;
+  if(box)box.classList.remove("hidden");
+  if(status)status.textContent="Checking mic… permission අහුවොත් Allow ඔබන්න.";
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   lastMicError="getUserMedia not available";updateDiag();
+   if(status)status.textContent="🎤 Mic test unavailable: getUserMedia is not available in this browser.";
+   return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   micTestStream=stream;micTestBtnActive=btn;
+   btn.textContent="⏹ Stop Mic Test";
+   if(status)status.innerHTML="✓ <b>Mic works!</b> දැන් කතා කරන්න — bar එක යන්න ඕනේ. Speak now and watch the bar move.";
+   try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    var ctx=audioCtx||new AC();audioCtx=ctx;
+    if(ctx.state==="suspended")ctx.resume();
+    var analyser=ctx.createAnalyser();analyser.fftSize=512;
+    ctx.createMediaStreamSource(stream).connect(analyser);
+    var data=new Uint8Array(analyser.fftSize);
+    (function draw(){
+     if(!micTestStream)return;
+     analyser.getByteTimeDomainData(data);
+     var sum=0;for(var i=0;i<data.length;i++){var v=(data[i]-128)/128;sum+=v*v;}
+     var level=Math.min(100,Math.round(Math.sqrt(sum/data.length)*320));
+     if(fill)fill.style.width=level+"%";
+     micTestRAF=requestAnimationFrame(draw);
+    })();
+   }catch(e){
+    if(status)status.textContent="✓ Mic permission OK, but the level meter failed ("+(e.name||"error")+"). Mic එක වැඩ, meter එක විතරයි බැරි.";
+   }
+   micTestTimer=setTimeout(stopMicTest,10000);
+  }).catch(function(err){
+   var detail=(err&&err.name?err.name:"Error")+": "+(err&&err.message?err.message:String(err));
+   lastMicError=detail;updateDiag();
+   if(status)status.innerHTML="🎤 <b>Mic test failed.</b> Mic eka block wela — pahala steps karanna."+
+    '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="'+(btn.getAttribute("data-fix-target")||"micFixHome")+'">🔧 Mic Permission Hadanna / Fix Mic Permission</button>'+
+    micFixStepsHTML()+
+    "<br><span style='font-family:ui-monospace,Menlo,monospace;font-size:12.5px'>Error: "+esc(detail)+"</span>";
+  });
+ };
+});
+updateDiag();
+
+/* ---------- Camera PiP ---------- */
+var camStream=null;
+$("camBtn").onclick=function(){
+ var pip=$("roomStage").querySelector(".pip");
+ if(camStream){
+  camStream.getTracks().forEach(function(t){t.stop();});camStream=null;
+  pip.classList.remove("on");$("camBtn").textContent="📷 My Camera · මගේ කැමරාව";return;
+ }
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  $("camMsg").innerHTML='<div class="alert info">Camera is not available in this browser — you can still practice. · කැමරාව නැතුවත් practice කරන්න පුළුවන්.</div>';return;
+ }
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(stream){
+  camStream=stream;
+  var v=$("roomStage").querySelector("video");v.srcObject=stream;
+  pip.classList.add("on");$("camMsg").innerHTML="";
+  $("camBtn").textContent="📷 Camera Off · කැමරාව වහන්න";
+ }).catch(function(){
+  $("camMsg").innerHTML='<div class="alert info">📷 Camera permission was not given — no problem, practice continues without it.<br>කැමරාවට permission දුන්නේ නෑ — කමක් නෑ, කැමරාව නැතුව practice කරන්න පුළුවන්. ඕනෙනම් Safari <b>AA → Website Settings → Camera → Allow</b>.</div>';
+ });
+};
+function stopAll(){
+ stopRecognition();stopMicTest();clearInterval(timerInt);
+ cancelSpeech();
+ setStage("","Ready · සූදානම්");
+}
+
+/* ---------- Flashcards ---------- */
+var activeFilter="all";
+function renderFilters(){
+ var items=[["all","All 50"]].concat(Object.keys(CATS).map(function(k){return[k,CATS[k].icon+" "+CATS[k].name];}));
+ $("filterChips").innerHTML=items.map(function(it){
+  return '<button class="fchip'+(activeFilter===it[0]?" on":"")+'" data-f="'+it[0]+'">'+it[1]+'</button>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){
+  b.onclick=function(){activeFilter=b.dataset.f;renderFilters();renderCards();};
+ });
+}
+function renderCards(){
+ var term=$("search").value.trim().toLowerCase();
+ var list=Q.filter(function(q){
+  if(activeFilter!=="all"&&q.cat!==activeFilter)return false;
+  if(!term)return true;
+  return (q.q+" "+q.si+" "+q.model+" "+CATS[q.cat].name).toLowerCase().indexOf(term)>-1;
+ });
+ $("noResults").classList.toggle("hidden",list.length>0);
+ $("qaList").innerHTML=list.map(function(q){
+  var best=store.best[q.id];
+  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+q.id+'</span><div><h3>'+esc(q.q)+'</h3><div class="si">'+esc(q.si)+' · '+CATS[q.cat].icon+' '+CATS[q.cat].name+'</div></div>'+
+  (best!=null?'<span class="best">Best '+best+'%</span>':"")+'</div>'+
+  '<div class="model hidden" id="model-'+q.id+'">'+esc(q.model)+'</div>'+
+  '<div class="row"><button class="btn btnGhost btnSmall" data-reveal="'+q.id+'">👁 Show Answer</button>'+
+  '<button class="btn btnGhost btnSmall" data-listenq="'+q.id+'">🔊 Question</button>'+
+  '<button class="btn btnGhost btnSmall" data-listena="'+q.id+'">🔊 Answer</button>'+
+  '<button class="btn btnPrimary btnSmall" data-practice="'+q.id+'">🎤 Practice This</button></div></article>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"),function(b){
+  b.onclick=function(){var m=$("model-"+b.dataset.reveal);m.classList.toggle("hidden");b.textContent=m.classList.contains("hidden")?"👁 Show Answer":"🙈 Hide Answer";};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-listenq]"),function(b){b.onclick=function(){speak(byId(+b.dataset.listenq).q,0.95);};});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-listena]"),function(b){b.onclick=function(){speak(byId(+b.dataset.listena).model,0.88);};});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-practice]"),function(b){
+  b.onclick=function(){startSession([+b.dataset.practice],"practice","Single Question");};
+ });
+}
+$("search").addEventListener("input",renderCards);
+
+/* ---------- Home actions ---------- */
+$("startReal").onclick=function(){startSession(shuffle(Q.map(function(q){return q.id;})).slice(0,10),"real","Real Interview");};
+$("againReal").onclick=function(){startSession(shuffle(Q.map(function(q){return q.id;})).slice(0,10),"real","Real Interview");};
+$("openCards").onclick=function(){renderFilters();renderCards();show("viewCards");};
+$("resetProgress").onclick=function(){
+ store={best:{},attempts:{}};saveStore();renderHome();
+};
+renderHome();
+</script>
+</body>
+</html>
