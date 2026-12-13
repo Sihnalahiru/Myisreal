@@ -108,6 +108,20 @@ section{margin-top:26px}
 .firstNoteCard p{margin:0 0 8px;color:#ffe9c4;line-height:1.65;font-size:15.5px}
 .firstNoteCard .en{color:var(--mut);font-size:14px}
 .firstNote{background:rgba(245,184,76,.14);border:1px solid rgba(245,184,76,.5);color:#ffe2ae;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.6;margin-top:14px}
+.letterFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.letterFacts div{background:rgba(0,0,0,.26);border:1px solid rgba(245,184,76,.4);border-radius:15px;padding:12px 14px}
+.letterFacts span{display:block;color:var(--mut);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.letterFacts b{font-size:15.5px;line-height:1.45}
+.strongAnswer{background:linear-gradient(135deg,rgba(25,195,125,.22),rgba(245,184,76,.18));border:1.5px solid rgba(94,234,169,.65);border-radius:18px;padding:17px 18px;margin-top:14px}
+.strongAnswer h3{margin:0 0 8px;font-size:18px}
+.strongAnswer .quote{font-size:17.5px;line-height:1.65;font-weight:750;color:#fff;margin:0}
+.strongAnswer .note{color:#ffe2ae;font-size:13.5px;line-height:1.55;margin:10px 0 0}
+.btnOneShot{background:linear-gradient(135deg,#ffcf7a,#f0932b);color:#3a1e02;box-shadow:0 16px 34px rgba(240,147,43,.38)}
+.roleGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.roleCard{background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.16);border-radius:15px;padding:12px 14px}
+.roleCard b{display:block;font-size:15px;line-height:1.4}
+.roleCard span{color:#c9f5df;font-size:14px;line-height:1.55;display:block;margin-top:3px}
+.roleCard .warn{color:#ffe2ae;font-size:12.5px;font-weight:800}
 @media(max-width:640px){.catFirst{grid-column:span 1}}
 .dash{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:22px;align-items:center}
 .ringWrap{position:relative;width:158px;height:158px;margin:auto}
@@ -257,11 +271,12 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <main id="viewHome">
   <div class="hero">
    <div class="glass heroCopy">
-    <div class="kicker">🇮🇱 First Interview · අනිවාර්ය 24 විතරයි · 🆕 Latest update එකත් ඇතුළත්</div>
-    <h1>Real interview එකක් වගේ <em>practice</em> කරන්න.</h1>
-    <p class="lead">බය වෙන්න එපා — මුලින්ම ඕනේ <b>ප්‍රශ්න 24 විතරයි</b>. Ms. Nimala ප්‍රශ්නය අහනවා, answer එක screen එකේ පේනවා, ඔයා mic එකෙන් ඒක බලගෙන කියලා practice කරනවා. <span class="si">Latest update එකේ වැදගත් ටිකත් — food safety, honesty, angry customer, closing — මේ 24 ඇතුළටම දාලා තියෙනවා. Answers ඔක්කොම කෙටියි: වාක්‍ය 1–3යි, දිගට කියවන්න එපා.</span></p>
+    <div class="kicker">🎯 One Shot · 📄 Service Letter එකේ විදියටම · First Interview 24</div>
+    <h1>Interview එක <em>one shot</em> ගොඩදාගමු.</h1>
+    <p class="lead">බය වෙන්න එපා — මුලින්ම <b>🎯 One Shot ප්‍රශ්න 12</b> විතරයි, interview එකේ එන්න පුළුවන් පිළිවෙලටම. Service letter answers ඔක්කොම <b>Lanka Super City · Store Assistant · 10 June 2024 – 15 November 2025</b> විදියටම හදලා තියෙනවා. <span class="si">Ms. Nimala ප්‍රශ්නය අහනවා, answer එක screen එකේ පේනවා, ඔයා mic එකෙන් ඒක බලගෙන කියන්න. පුරුදු වුනාම toggle එක OFF කරලා answer නැතුව real test එක කරන්න.</span></p>
     <div class="heroBtns">
-     <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ අනිවාර්ය 12 විතරක් practice කරන්න</button>
+     <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot Interview (12) · මුලින්ම මේක</button>
+     <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ අනිවාර්ය 12 practice කරන්න</button>
      <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 24 · Answer බලගෙන කියන්න</button>
      <button class="btn btnGhost" id="startReal">🎤 Real Interview Test (10) · Answer පේන්නේ නෑ</button>
      <button class="btn btnGhost" id="openCards">📚 First 24 Q&amp;A බලන්න</button>
@@ -280,10 +295,34 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
   </div>
 
   <section class="firstNoteCard">
-   <h2>⭐ First Interview · පළමු සම්මුඛ පරීක්ෂණය — මුලින්ම මේක practice කරන්න</h2>
-   <p><b>Service letter eke thiyena details hariyatama mathaka thiyaganna</b> — company name, years, duties. <b>Documents wala thiyena deta wenas answer denna epa.</b></p>
-   <p class="en">Your spoken answers must match your submitted service letter exactly — company name, years, and duties. Do not memorise ⚠️ unconfirmed answers until they are corrected. Confirm karapu nathi answers mathaka thiyagena kiyanna epa. Interview එක ඉවර වෙද්දි අහන්න පුළුවන්: “Thank you. When will I know the result?”</p>
+   <h2>📄 Service Letter eke widiyatama answer denna</h2>
+   <div class="letterFacts">
+    <div><span>Company</span><b>Lanka Super City<br>Grocery Outlet, Hettimulla, Beruwala</b></div>
+    <div><span>Job Title</span><b>Store Assistant</b></div>
+    <div><span>Period</span><b>10 June 2024 – 15 November 2025<br>About 1 year and 5 months</b></div>
+    <div><span>Signed By</span><b>Dilupa Yamasinghe<br>HR Manager</b></div>
+   </div>
+   <p><b>⚠️ Interview eke service letter eka gena ahanakota, me details walin pita yanna epa.</b> Company, title, dates, duties hariyatama me widiyata kiyanna. <b>Finance job eke dates mekata mix karanna epa.</b> Total experience gena wenama ahuoth witharak customer / money experience gena kiyanna — service letter answers clean, exact thiyaganna.</p>
+   <p class="en">Your spoken answers must match this service letter exactly. Do not memorise ⚠️ unconfirmed answers until you confirm them yourself.</p>
+   <div class="strongAnswer">
+    <h3>💪 Wena job role ekak karanna puluwanda? — Strong answer ⭐⭐⭐</h3>
+    <p class="quote">“Yes, definitely. I am willing to do any job in the commerce and service sector — shelf stocking, packing, kitchen helper, laundry, cleaning, gardening or recycling collection. I came to work, not to choose. I learn fast, I am physically fit, and I will accept the job given to me and do it well.”</p>
+    <p class="note">⚠️ Confirm karala witharak kiyanna — aththatama me jobs karanna kamathi nam witharak, confident widiyata kiyanna.</p>
+   </div>
+   <h3 style="margin:20px 0 4px;font-size:18px">🧑‍🏭 Job Roles · Role ekak gena ahuoth mehema kiyanna</h3>
+   <p class="en" style="margin:0">Ona role ekak gena ahuoth mulin kiyanna: <b style="color:#fff">“Yes, I can do this job. I learn fast.”</b> Eeta passe e role eke duty eka kiyanna:</p>
+   <div class="roleGrid">
+    <div class="roleCard"><b>🛒 Shelf Stocker / Merchandiser</b><span>“I arrange products and check expiry dates.”</span></div>
+    <div class="roleCard"><b>📦 Manual Packing Worker · Deli / Food Retail</b><span>“I pack and label products carefully.”</span></div>
+    <div class="roleCard"><b>👨‍🍳 Kitchen Assistant</b><span>“I help prepare food, and wash and clean.”</span></div>
+    <div class="roleCard"><b>🧺 Laundry Worker</b><span>“I wash, fold and iron clothes.”</span></div>
+    <div class="roleCard"><b>🧹 Cleaning Worker</b><span>“I keep areas clean and hygienic.”</span></div>
+    <div class="roleCard"><b>🌱 Gardening Worker</b><span>“I plant and maintain gardens.”</span></div>
+    <div class="roleCard"><b>♻️ Recycling Collection Worker</b><span>“I collect and sort recycling.”</span></div>
+    <div class="roleCard"><b>🥩🐟 Butcher / Fishmonger Helper</b><span>“Yes, I can help and learn fast.”</span><span class="warn">⚠️ Confirm karala witharak — aththatama kamathi nam witharak kiyanna.</span></div>
+   </div>
    <div class="row">
+    <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot (12) — interview order ekatama</button>
     <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ witharak practice karanna (12)</button>
     <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 24 — answer බලගෙන කියන්න</button>
    </div>
@@ -384,7 +423,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
     <p class="qText" id="qText"></p>
     <p class="qSi hidden" id="qSi"></p>
     <div class="hint hidden" id="hintBox"></div>
-    <div class="firstNote hidden" id="firstNote">📄 <b>Service letter eke thiyena details hariyatama mathaka thiyaganna</b> — company name, years, duties. <b>Documents wala thiyena deta wenas answer denna epa.</b><br>Your spoken answer must match your submitted service letter exactly. ⚠️ Confirm karapu nathi answer ekak mathaka thiyagena kiyanna epa — do not memorise unconfirmed answers until corrected.</div>
+    <div class="firstNote hidden" id="firstNote">📄 <b>Service letter eke widiyatama:</b> Lanka Super City, Beruwala · Store Assistant · 10 June 2024 – 15 November 2025. <b>Finance job eke dates mekata mix karanna epa.</b> Total experience gena wenama ahuoth witharak customer / money experience kiyanna.<br>⚠️ Confirm karapu nathi answer ekak mathaka thiyagena kiyanna epa.</div>
     <div class="row">
      <button class="btn btnGhost btnSmall" id="replayBtn">🔊 Listen Again</button>
      <button class="btn btnGhost btnSmall" id="slowBtn">🐢 Slow</button>
@@ -447,8 +486,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <!-- CARDS -->
  <main id="viewCards" class="hidden">
   <button class="backBtn" data-home>← Back · ආපසු</button>
-  <div class="secHead"><div><h2>Questions &amp; Answers</h2><p>⭐ First Interview 24 මුලින්ම (latest update එකත් එක්ක) · Extra Supermarket 50 optional විතරයි</p></div></div>
-  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… උදා: service letter, angry, expiry, FIFO, hire you"></div>
+  <div class="secHead"><div><h2>Questions &amp; Answers</h2><p>🎯 One Shot / ⭐ First Interview 24 මුලින්ම — service letter එකේ විදියටම · Extra Supermarket 50 optional විතරයි</p></div></div>
+  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… උදා: Lanka Super City, Store Assistant, another job, expiry, FIFO"></div>
   <div class="filterChips" id="filterChips"></div>
   <div class="qaList" id="qaList"></div>
   <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found · ප්‍රශ්න හම්බවුනේ නෑ</p>
@@ -468,6 +507,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
    </div>
    <div class="reportList" id="reportList"></div>
    <div class="row">
+    <button class="btn btnOneShot hidden" id="againOneShot">🎯 One Shot Aye — Answer Nathuwa</button>
     <button class="btn btnGold" id="retryWeak">🔁 Retry Weak Questions</button>
     <button class="btn btnPrimary" id="againReal">🎤 New Real Interview</button>
     <button class="btn btnGhost" data-home>Home</button>
@@ -540,23 +580,23 @@ var Q=[
 [48,"teamwork","How do you handle stress during peak festival seasons?","Festival කාලේ Stress එක කොහොමද හසුරුවන්නේ?","I stay calm, take deep breaths, focus on one customer at a time, and maintain a positive attitude.","stay calm|deep breaths|one customer at a time|positive attitude"],
 [49,"teamwork","Are you willing to help other departments if needed?","වෙන Department එකකට උදව් කරන්න කැමතිද?","Yes, I am a team player. If the bakery or cleaning department needs help and my section is clear, I am happy to assist.","team player|department|needs help|happy to assist"],
 [50,"teamwork","What makes a good team leader in a supermarket?","හොඳ Team Leader කෙනෙක් කියන්නේ කවුද?","A good leader communicates clearly, treats everyone fairly, and supports the team during busy hours.","communicates clearly|fairly|supports the team|busy hours"],
-[51, "first", "Where did you work before?", "📄 Service Letter · කලින් වැඩ කළේ කොහෙද? ⚠️ තාම එතන වැඩ කරනවද කියලා confirm කරන්න — තාම වැඩ කරනවා නම් 'I left' කියන්න එපා.", "I work at Commercial Credit and Finance PLC in Matara. Before that, I worked at CDB Finance in Matara.", "Commercial Credit and Finance|Matara|CDB Finance", "⚠️ Confirm karala witharak kiyanna — still employed or left, service letter eke widiyatama."],
-[52, "first", "How many years did you work there?", "📄 Service Letter · අවුරුදු කීයක් වැඩ කළාද? Letter එකේ dates එක්ක හරියටම ගැලපෙන්න ඕනේ.", "I have worked at Commercial Credit since November 2016. Before that, I worked at CDB Finance from 2013 to 2016 — more than 12 years in banking and finance.", "November 2016|CDB Finance|2013|2016|12 years|banking and finance", ""],
-[53, "first", "What was your job there? What were your daily duties?", "📄 Service Letter · Job එක මොකක්ද? දිනපතා කළ වැඩ මොනවද?", "I am an Executive of Recoveries. I follow up customer accounts, talk to customers, arrange payments, and keep records carefully.", "Executive of Recoveries|follow up|customer accounts|talk to customers|arrange payments|records carefully", ""],
-[54, "first", "Who was your supervisor or manager?", "📄 Service Letter · Supervisor / manager කවුද? නම confirm කරලා විතරක් කියන්න.", "My supervisor was [confirm supervisor name]. He was the [confirm his job title].", "supervisor|manager", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
-[55, "first", "Why did you leave that job?", "📄 Service Letter · ඇයි අයින් වුනේ? ⚠️ තාම වැඩ කරනවද, ඇත්ත හේතුව මොකක්ද කියලා confirm කරලා විතරක් හදාගන්න.", "[Confirm first: are you still employed, or have you left? Say only your exact true reason.]", "confirm|still employed|left|true reason", "⚠️ Confirm karala witharak kiyanna — exact reason/status confirm karanna."],
-[56, "first", "Is this service letter true? Can we call your company to check?", "📄 Service Letter · Letter එක ඇත්තද? Company එකට call කරලා check කරන්න පුළුවන්ද?", "Yes, it is true. You can call my company and check.", "yes|true|call|company|check", "⚠️ Aththa nam witharak kiyanna."],
+[51, "first", "Where did you work before? What was your job title?", "📄 Service Letter · කලින් වැඩ කළේ කොහෙද? Job title එක මොකක්ද? Letter එකේ විදියටම කියන්න.", "I worked as a Store Assistant at Lanka Super City, a grocery outlet in Hettimulla, Beruwala, Sri Lanka, from 10 June 2024 to 15 November 2025.", "Store Assistant|Lanka Super City|grocery outlet|Hettimulla|Beruwala|10 June 2024|15 November 2025", ""],
+[52, "first", "How long did you work there?", "📄 Service Letter · කොච්චර කාලයක් වැඩ කළාද? Dates හරියටම කියන්න.", "I worked there for about one year and five months, from 10 June 2024 to 15 November 2025.", "one year and five months|10 June 2024|15 November 2025", ""],
+[53, "first", "What were your daily duties there?", "📄 Service Letter · දිනපතා කළ වැඩ මොනවද? Letter එකේ duties ටික කෙටියෙන් කියන්න.", "I helped customers, restocked and arranged products on shelves and displays, checked expiry dates, prices and stock condition, helped with receiving, storing and stock counting, and kept the store clean and tidy.", "helped customers|restocked|arranged products|shelves|displays|expiry dates|prices|stock condition|receiving|storing|stock counting|clean and tidy", ""],
+[54, "first", "Who signed your service letter?", "📄 Service Letter · Letter එක sign කළේ කවුද?", "The letter was signed by Dilupa Yamasinghe, the HR Manager.", "Dilupa Yamasinghe|HR Manager", ""],
+[55, "first", "Why did you leave that job? Why Israel now?", "📄 Service Letter · ඇයි අයින් වුනේ? ඇයි දැන් Israel? ⚠️ ඇත්ත හේතුව confirm කරලා විතරක් කියන්න.", "I completed my service there in November 2025. Now I want to work in Israel to earn better, support my family, and build my future. I am ready to work hard.", "completed my service|November 2025|work in Israel|earn better|support my family|build my future|ready to work hard", "⚠️ Confirm karala witharak kiyanna — meka aththa hethuwa nam witharak."],
+[56, "first", "Is this service letter true? Can we call your company to check?", "📄 Service Letter · Letter එක ඇත්තද? Company එකට call කරලා check කරන්න පුළුවන්ද?", "Yes, it is true. You can call Lanka Super City and check. I worked there as a Store Assistant from 10 June 2024 to 15 November 2025.", "yes|true|call|Lanka Super City|check|Store Assistant|10 June 2024|15 November 2025", ""],
 [57, "first", "What is your education? Do you have your documents and a valid passport?", "📄 Documents · අධ්‍යාපනය මොකක්ද? Original documents + valid passport තියෙනවද? Passport expiry එක බලලා confirm කරන්න.", "I have a Postgraduate Diploma in Business Management and a Diploma in Fintech, both with Distinction in 2024. Yes, I have my original documents and a valid passport. It expires in [confirm month and year].", "Postgraduate Diploma|Business Management|Diploma in Fintech|Distinction|original documents|valid passport", "⚠️ Confirm karala witharak kiyanna — passport expiry eka balala kiyanna."],
-[58, "first", "Do you have retail, cashier or shelf-stocking experience?", "🛒 Experience · Retail / cashier / shelf stocking අත්දැකීම් තියෙනවද? Supermarket එකක වැඩ කරලා නැත්නම් ඇත්ත කියන්න.", "I have no supermarket retail experience yet. But I have more than 12 years of customer service and cash handling in finance, and I learn fast. I am happy to learn your system.", "no supermarket retail experience yet|12 years|customer service|cash handling|learn fast|learn your system", "⚠️ Confirm karala witharak kiyanna — supermarket experience nathnam witharak meka kiyanna."],
+[58, "first", "Do you have retail, cashier or shelf-stocking experience?", "🛒 Experience · Retail / shelf stocking අත්දැකීම් තියෙනවද? Service letter එකේ විදියට කියන්න.", "Yes. I worked as a Store Assistant at Lanka Super City in Beruwala. I helped customers, restocked shelves, checked expiry dates and prices, and helped with stock counting. I am happy to learn your system.", "yes|Store Assistant|Lanka Super City|Beruwala|helped customers|restocked shelves|expiry dates|prices|stock counting|learn your system", ""],
 [59, "first", "How is your Hebrew? How is your English?", "🗣️ Language · Hebrew කොහොමද? English කොහොමද? Hebrew දන්නේ නැත්නම් බොරු කියන්න එපා.", "I speak basic Hebrew, and I am improving every day. I can communicate well in English.", "basic Hebrew|improving every day|communicate well|English", "⚠️ Confirm karala witharak kiyanna — Hebrew aththatama basic nam witharak."],
 [60, "first", "What if you have a conflict with a co-worker, or your manager criticises you?", "🤝 Teamwork · සහෝදර සේවකයෙක් එක්ක ගැටුමක් / manager විවේචනය කළොත් මොකද කරන්නේ?", "I talk to them privately and respectfully. If it continues, I ask the manager to help. I listen to criticism, I don't take it personally, and I use it to improve. I work well alone, but I enjoy teamwork in a busy store.", "privately|respectfully|manager to help|listen|don't take it personally|use it to improve|teamwork", ""],
-[61, "first", "If you don't get a supermarket job, will you do another job? Which jobs, in any city?", "🔄 Flexibility · Supermarket job එක ලැබුනේ නැත්නම් වෙන job එකක් කරනවද? මොනවද? ඕනෑම city එකකද?", "Yes, I will do any suitable job — shelf stocking, packing, kitchen helper, laundry, cleaning, gardening, or recycling. I am willing to work in any city in Israel.", "yes|any suitable job|shelf stocking|packing|kitchen helper|laundry|cleaning|any city", "⚠️ Confirm karala witharak kiyanna — aththatama kamathi nam witharak."],
-[62, "first", "Can you stand long hours, lift heavy boxes, and work mornings, nights and weekends?", "💪 Physical + Shifts · දිගු වේලාවක් හිටගෙන ඉන්න, බර උස්සන්න, උදේ/රෑ/සති අන්තයේ වැඩ කරන්න පුළුවන්ද?", "Yes, no problem. I am used to being on my feet, and I can lift 15 to 25 kilograms safely. I am flexible with mornings, nights, weekends, and holidays.", "yes|on my feet|lift|safely|flexible|mornings|nights|weekends|holidays", "⚠️ Confirm karala witharak kiyanna — bara/shifts aththatama puluwan nam witharak."],
+[61, "first", "If you don't get a supermarket job, can you do another job role?", "💪 Strong Answer ⭐⭐⭐ · Supermarket job එක ලැබුනේ නැත්නම් වෙන job role එකක් කරන්න පුළුවන්ද? Confident විදියට කියන්න. Role එකක් ගැන ඇහුවොත්: “Yes, I can do this job. I learn fast.” — roles ටික home එකේ Job Roles card එකේ තියෙනවා.", "Yes, definitely. I am willing to do any job in the commerce and service sector — shelf stocking, packing, kitchen helper, laundry, cleaning, gardening or recycling collection. I came to work, not to choose. I learn fast, I am physically fit, and I will accept the job given to me and do it well.", "yes definitely|any job|commerce and service sector|shelf stocking|packing|kitchen helper|laundry|cleaning|gardening|recycling collection|came to work not to choose|learn fast|physically fit|accept the job|do it well", "⚠️ Confirm karala witharak kiyanna — aththatama me jobs karanna kamathi nam witharak."],
+[62, "first", "Can you work in any city in Israel, on night and weekend shifts, and do heavy physical work?", "💪 City + Shifts + Physical · ඕනෑම city එකක, රෑ/සති අන්ත shifts, බර වැඩ කරන්න පුළුවන්ද?", "Yes. I can work in any city in Israel. I am flexible with morning, night and weekend shifts, and I can stand long hours and lift boxes safely.", "yes|any city in Israel|flexible|morning|night|weekend shifts|stand long hours|lift boxes safely", "⚠️ Confirm karala witharak kiyanna — city/shifts/bara aththatama puluwan nam witharak."],
 [63, "first", "What would you do if a customer is angry?", "🛒 Customer Service · Customer කෙනෙක් තරහෙන් ඉන්නවා නම් මොකද කරන්නේ?", "I stay calm, listen, and apologise. I try to solve the problem, and if I can't, I call my manager.", "stay calm|listen|apologise|solve the problem|call my manager", ""],
 [64, "first", "How would you help a customer who can't find a product?", "🛒 Customer Service · බඩුවක් හොයාගන්න බැරි customer කෙනෙක්ට උදව් කරන්නේ කොහොමද?", "I walk with them to the shelf and show them the product. If we don't have it, I suggest an alternative.", "walk with them|shelf|show|don't have it|suggest an alternative", ""],
-[65, "first", "The queue is long and you are alone. What do you do?", "🛒 Customer Service · පෝලිම දිගයි, ඔයා තනියමයි — මොකද කරන්නේ?", "I serve quickly and politely. I call a colleague or my manager to open another register.", "serve quickly|politely|colleague|manager|open another register", ""],
-[66, "first", "Tell me about yourself.", "👤 Personal · ඔයා ගැන කෙටියෙන් — නම, රට/town, ගුණාංග. දිගට කියන්න එපා!", "I am Lahiru Madusanka, from Polhena, Matara, in Sri Lanka. I am hardworking, honest, and a quick learner, and I enjoy working with people. I have more than 12 years of experience with customers and handling money.", "Lahiru Madusanka|Polhena|Matara|Sri Lanka|hardworking|honest|quick learner|working with people|12 years|customers|handling money", ""],
-[67, "first", "Why do you want this job? Why Israel?", "👤 Personal · ඇයි මේ job එක ඕනේ? ඇයි Israel?", "I like working with customers, and I want a stable job in a busy, active place. I want to work in Israel to support my family and gain experience. I will work hard and follow the rules.", "working with customers|stable job|busy|active place|support my family|experience|work hard|follow the rules", ""],
+[65, "first", "Do you have any questions for us?", "🏁 Closing · ඔයාට අපෙන් අහන්න ප්‍රශ්න තියෙනවද? අන්තිමට මේක අහන්න.", "Yes, thank you. What does training look like for new employees? When will I know the result?", "yes thank you|training|new employees|when will I know the result", ""],
+[66, "first", "Tell me about yourself.", "👤 Personal · ඔයා ගැන කෙටියෙන් — සම්පූර්ණ නම, town, service letter job එක, ගුණාංග. දිගට කියන්න එපා!", "I am Pahala Gallage Lahiru Madusanka, from Polhena, Matara, in Sri Lanka. I worked as a Store Assistant at Lanka Super City in Beruwala. I am hardworking, honest and a quick learner, and I enjoy working with people.", "Pahala Gallage Lahiru Madusanka|Polhena|Matara|Sri Lanka|Store Assistant|Lanka Super City|Beruwala|hardworking|honest|quick learner|working with people", ""],
+[67, "first", "Why do you want this job? Why Israel?", "👤 Personal · ඇයි මේ job එක ඕනේ? ඇයි Israel?", "I like working with customers, and I want a stable job in a busy, active place. I want to work in Israel to earn better, support my family and build my future. I will work hard and follow the rules.", "working with customers|stable job|busy|active place|work in Israel|earn better|support my family|build my future|work hard|follow the rules", ""],
 [68, "first", "What would you do if there is a mistake in the cash register?", "🧾 Honesty · Cash register එකේ වැරදීමක් වුනොත් මොකද කරන්නේ?", "I report it to my manager immediately and honestly. Mistakes happen, but hiding them is worse.", "report|manager|immediately|honestly|mistakes happen|hiding them is worse", ""],
 [69, "first", "Did you pay anyone for this job?", "👤 Personal · මේ job එකට කාටහරි සල්ලි ගෙව්වාද?", "No. I applied through SLBFE only. I did not pay any agent.", "no|applied|SLBFE|did not pay|agent", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
 [70, "first", "Do you have any health problems or allergies?", "👤 Personal · සෞඛ්‍ය ප්‍රශ්න / allergies (කෑම, detergent) තියෙනවද? ඇත්තම කියන්න.", "No, I have no serious health problems and no food or detergent allergies. I am fit to work.", "no serious health problems|no food or detergent allergies|fit to work", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
@@ -565,8 +605,13 @@ var Q=[
 [73, "first", "How long will you stay in Israel? Will you complete the contract?", "👤 Personal · කොච්චර කල් ඉන්නවද? අවුරුදු ගණනින් කියන්න, දවස් ගණනින් නෙමෙයි. Contract කාලය confirm කරන්න.", "I will stay for the full contract period and return home after it finishes. If the contract allows five years, I am ready to stay five years.", "full contract|return home|finishes|five years", "⚠️ Confirm karala witharak kiyanna — contract period eka confirm karanna, 5/10 years aththa kiyala kiyanna epa."],
 [74, "first", "Why should we hire you?", "🏁 Closing · ඇයි අපි ඔයාව තෝරගන්න ඕනේ?", "I am reliable, honest, always on time, and hardworking. I learn fast and I enjoy working with customers.", "reliable|honest|always on time|hardworking|learn fast|working with customers", ""]
 ].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|"),confirm:r[6]||""};});
-var FIRST_ORDER=[66,67,51,52,53,61,63,72,68,62,69,74,56,54,55,57,58,64,65,71,59,60,70,73];
-var TOP_IDS=FIRST_ORDER.slice(0,12);
+/* One Shot order = likely interview order: greeting → service letter →
+   duties → expiry/FIFO → why Israel → other job role → city/shifts/physical
+   → angry customer → honesty → paid agent → why hire you → closing.
+   The ⭐⭐⭐ 12 are exactly these 12. */
+var ONESHOT_IDS=[66,51,53,72,67,61,62,63,68,69,74,65];
+var FIRST_ORDER=ONESHOT_IDS.concat([52,54,55,56,58,64,71,57,59,60,70,73]);
+var TOP_IDS=ONESHOT_IDS.slice();
 function stars(q){return q.cat!=="first"?"":(TOP_IDS.indexOf(q.id)>-1?"⭐⭐⭐":"⭐⭐");}
 function byId(id){return Q.filter(function(x){return x.id===id;})[0];}
 function displayId(q){return q.cat==="first"?"F"+(FIRST_ORDER.indexOf(q.id)+1):q.id;}
@@ -716,6 +761,9 @@ function setStage(state,label){
 var store={best:{},attempts:{}};
 try{var saved=localStorage.getItem("israelInterviewV1");if(saved)store=JSON.parse(saved);}catch(e){}
 if(!store.latestV2){[57,58,59,60,62,63,64,65,68,71,72,73,74].forEach(function(id){delete store.best[id];delete store.attempts[id];});store.latestV2=true;try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
+/* Service-letter answers were rewritten to match the actual letter —
+   clear old scores for those questions so progress is honest. */
+if(!store.serviceLetterV1){[51,52,53,54,55,56,58,61,62,65,66,67].forEach(function(id){delete store.best[id];delete store.attempts[id];});store.serviceLetterV1=true;try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
 function saveStore(){try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
 function weakIds(){return Q.filter(function(q){return q.cat==="first"&&store.best[q.id]!=null&&store.best[q.id]<60;}).map(function(q){return q.id;});}
 function firstQs(){return FIRST_ORDER.map(byId);}
@@ -731,8 +779,9 @@ function renderHome(){
  $("ring").style.strokeDashoffset=String(427-(427*pct/100));
  var topDone=TOP_IDS.filter(function(id){return store.best[id]!=null;}).length;
  $("catGrid").innerHTML=
-  '<button class="glass cat catFirst" data-top="1"><span class="startBadge">⭐⭐⭐ START HERE · මුලින්ම මේක</span><br><span class="ic">🎤</span><b>අනිවාර්ය 12 විතරක්</b><span>අනිවාර්යයෙන්ම වගේ අහන ප්‍රශ්න 12 · answer බලගෙන mic එකෙන් කියන්න · '+topDone+'/12 done</span><span class="bar"><i style="width:'+(topDone/12*100)+'%"></i></span></button>'+
-  '<button class="glass cat" data-cat="first"><span class="ic">⭐</span><b>First Interview සම්පූර්ණ 24</b><span>Service letter, food safety, honesty, closing ඇතුළුව · කෙටි answers · '+done+'/24 done</span><span class="bar"><i style="width:'+(done/24*100)+'%"></i></span></button>';
+  '<button class="glass cat catFirst" data-oneshot="1"><span class="startBadge">🎯 ONE SHOT · මුලින්ම මේක</span><br><span class="ic">🎯</span><b>One Shot Interview (12)</b><span>Interview order ekatama: service letter → duties → expiry/FIFO → wena job role strong answer → closing · answer බලගෙන mic එකෙන් කියන්න · '+topDone+'/12 done</span><span class="bar"><i style="width:'+(topDone/12*100)+'%"></i></span></button>'+
+  '<button class="glass cat" data-top="1"><span class="ic">⭐</span><b>⭐⭐⭐ අනිවාර්ය 12</b><span>One Shot ප්‍රශ්න 12ම practice විදියට · '+topDone+'/12 done</span><span class="bar"><i style="width:'+(topDone/12*100)+'%"></i></span></button>'+
+  '<button class="glass cat" data-cat="first"><span class="ic">📖</span><b>First Interview සම්පූර්ණ 24</b><span>Service letter exact, food safety, honesty, closing ඇතුළුව · කෙටි answers · '+done+'/24 done</span><span class="bar"><i style="width:'+(done/24*100)+'%"></i></span></button>';
  $("extraCatGrid").innerHTML=Object.keys(CATS).filter(function(k){return k!=="first";}).map(function(k){
   var qs=Q.filter(function(q){return q.cat===k;});
   var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
@@ -741,7 +790,7 @@ function renderHome(){
  var extraQs=Q.filter(function(q){return q.cat!=="first";});
  var extraDone=extraQs.filter(function(q){return store.best[q.id]!=null;}).length;
  $("catBars").innerHTML=
-  '<div><label><span>⭐⭐⭐ අනිවාර්ය 12</span><span>'+topDone+'/12</span></label><div class="bar"><i style="width:'+(topDone/12*100)+'%"></i></div></div>'+
+  '<div><label><span>🎯 One Shot / ⭐⭐⭐ අනිවාර්ය 12</span><span>'+topDone+'/12</span></label><div class="bar"><i style="width:'+(topDone/12*100)+'%"></i></div></div>'+
   '<div><label><span>⭐ First Interview 24</span><span>'+done+'/24</span></label><div class="bar"><i style="width:'+(done/24*100)+'%"></i></div></div>'+
   '<div><label><span>Extra Supermarket 50 (optional)</span><span>'+extraDone+'/50</span></label><div class="bar"><i style="width:'+(extraDone/50*100)+'%"></i></div></div>';
  var weak=weakIds();
@@ -755,6 +804,9 @@ function renderHome(){
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-top]"),function(b){
   b.onclick=function(){startSession(TOP_IDS.slice(),"practice","⭐⭐⭐ අනිවාර්ය 12");};
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-oneshot]"),function(b){
+  b.onclick=function(){startOneShot(true);};
  });
 }
 
@@ -1017,20 +1069,24 @@ $("answer").addEventListener("input",function(){if(readAlong)updateReadHighlight
 var session=null,timerInt=null,sessionStart=0,qStart=0;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function fmtTime(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
-function startSession(ids,mode,title){
- session={ids:ids,idx:0,mode:mode,title:title,results:[],answered:false};
- readAlong=(mode!=="real");
+function startSession(ids,mode,title,opts){
+ opts=opts||{};
+ session={ids:ids,idx:0,mode:mode,title:title,results:[],answered:false,readStart:opts.readStart!==false};
+ readAlong=(mode!=="real"&&session.readStart);
  sessionStart=Date.now();
  show("viewRoom");
  $("hintBtn").classList.toggle("hidden",mode!=="practice");
- if(mode==="real"){
+ if(mode==="real"||mode==="oneshot"){
   /* Greeting + first question are queued in ONE speak() call, synchronously
      inside the Start tap. (Previously the question was spoken from the
      greeting's onend callback — iOS Safari silently drops that.) */
   loadQuestion(false);
-  speak("Hello! Welcome to your first interview. I am Miss Nimala. Let us begin. "+curQ().q,0.95);
+  speak("Hello! Welcome to your interview. I am Miss Nimala. Let us begin. "+curQ().q,0.95);
  }else{loadQuestion(true);}
  startTimer();
+}
+function startOneShot(readFirst){
+ startSession(ONESHOT_IDS.slice(),"oneshot","🎯 One Shot",{readStart:readFirst!==false});
 }
 function startTimer(){
  clearInterval(timerInt);qStart=Date.now();
@@ -1041,7 +1097,7 @@ function loadQuestion(speakIt){
  var q=curQ();if(!q)return finishSession();
  session.answered=false;qStart=Date.now();
  $("qMetaLeft").textContent=(session.mode==="real"?"Real Interview · ":"")+session.title+" — Question "+(session.idx+1)+" of "+session.ids.length+"  ("+(q.cat==="first"?"":"Q")+displayId(q)+")";
- $("qCat").textContent=(stars(q)?stars(q)+" ":"")+CATS[q.cat].icon+" "+CATS[q.cat].name;
+ $("qCat").textContent=(stars(q)?stars(q)+" ":"")+(q.cat==="first"?"":CATS[q.cat].icon+" ")+CATS[q.cat].name;
  $("qProgress").style.width=(session.idx/session.ids.length*100)+"%";
  $("qText").textContent=q.q;
  $("qSi").textContent=q.si;
@@ -1139,8 +1195,15 @@ function finishSession(){
  var res=session.results;
  var avg=res.length?Math.round(res.reduce(function(a,r){return a+r.score;},0)/res.length):0;
  var best=res.length?Math.max.apply(null,res.map(function(r){return r.score;})):0;
- $("reportTitle").textContent=avg>=70?"🎉 Great job! You are interview-ready.":avg>=50?"💪 Good progress — keep practicing!":"🌱 Good start — practice makes it easy!";
- $("reportSub").textContent=(avg>=70?"නියමයි! ඔයා interview එකට සූදානම්.":avg>=50?"හොඳ ප්‍රගතියක්. තව practice කරන්න.":"හොඳ ආරම්භයක්. දුර්වල ප්‍රශ්න ආයෙ practice කරන්න.")+"  ·  "+session.title+" — "+res.length+" questions";
+ var isOneShot=session.mode==="oneshot";
+ $("reportTitle").textContent=isOneShot
+  ?(avg>=70?"🎯 One Shot Ready!":avg>=50?"🎯 One Shot — ලඟටම ඇවිත්!":"🎯 One Shot — තව පාරක් practice කරමු!")
+  :(avg>=70?"🎉 Great job! You are interview-ready.":avg>=50?"💪 Good progress — keep practicing!":"🌱 Good start — practice makes it easy!");
+ $("reportSub").textContent=(isOneShot
+  ?(avg>=70?"නියමයි machan! Service letter answers exact, strong answer එකත් ready. ":avg>=50?"හොඳයි! Weak ප්‍රශ්න ටික ආයෙ practice කරන්න. ":"බය වෙන්න එපා — answer බලගෙන තව පාරක් කියන්න. ")
+    +(session.readStart?"Dan toggle OFF karala, answer nathuwa One Shot eka aye karanna — real interview eka wage.":"Answer nathuwa kala eka niyamai! Interview ekedi me widiyatama, confident widiyata kiyanna.")
+  :(avg>=70?"නියමයි! ඔයා interview එකට සූදානම්.":avg>=50?"හොඳ ප්‍රගතියක්. තව practice කරන්න.":"හොඳ ආරම්භයක්. දුර්වල ප්‍රශ්න ආයෙ practice කරන්න."))
+  +"  ·  "+session.title+" — "+res.length+" questions";
  $("repAvg").textContent=avg+"%";$("repBest").textContent=best+"%";
  $("repTime").textContent=fmtTime(Math.floor((Date.now()-sessionStart)/1000));
  $("reportList").innerHTML=res.map(function(r){
@@ -1151,8 +1214,14 @@ function finishSession(){
  var weak=res.filter(function(r){return r.score<60;}).map(function(r){return r.id;});
  $("retryWeak").classList.toggle("hidden",!weak.length);
  $("retryWeak").onclick=function(){startSession(weak,"practice","Weak Questions");};
+ var ao=$("againOneShot");
+ ao.classList.toggle("hidden",!isOneShot);
+ if(isOneShot){
+  ao.textContent=session.readStart?"🎯 One Shot Aye — Answer Nathuwa (Toggle OFF)":"🎯 One Shot Aye Practice Karanna";
+  ao.onclick=function(){startOneShot(!session.readStart);};
+ }
  show("viewReport");
- speak(avg>=70?"Great job! You are interview ready.":"Good work. Keep practicing, you can do it.",0.95);
+ speak(isOneShot?(avg>=70?"One Shot ready! Great job.":"Good work. Practice once more, you can do it."):(avg>=70?"Great job! You are interview ready.":"Good work. Keep practicing, you can do it."),0.95);
 }
 
 /* ---------- Mic / Speech recognition (iOS Safari hardened) ----------
@@ -1596,10 +1665,13 @@ Array.prototype.forEach.call(document.querySelectorAll(".startFirstBtn"),functio
 Array.prototype.forEach.call(document.querySelectorAll(".startTopBtn"),function(b){
  b.onclick=function(){startSession(TOP_IDS.slice(),"practice","⭐⭐⭐ අනිවාර්ය 12");};
 });
+Array.prototype.forEach.call(document.querySelectorAll(".startOneShotBtn"),function(b){
+ b.onclick=function(){startOneShot(true);};
+});
 $("openCards").onclick=function(){activeFilter="first";renderFilters();renderCards();show("viewCards");};
 $("openExtraCards").onclick=function(){activeFilter="extra";renderFilters();renderCards();show("viewCards");};
 $("resetProgress").onclick=function(){
- store={best:{},attempts:{}};saveStore();renderHome();
+ store={best:{},attempts:{},latestV2:true,serviceLetterV1:true};saveStore();renderHome();
 };
 renderHome();
 </script>
