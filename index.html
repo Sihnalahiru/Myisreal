@@ -100,6 +100,15 @@ section{margin-top:26px}
 .cat span{color:var(--mut);font-size:13.5px;line-height:1.45;display:block}
 .cat .bar{height:7px;background:rgba(255,255,255,.13);border-radius:99px;margin-top:14px;overflow:hidden}
 .cat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:99px;width:0;transition:width .5s}
+.catFirst{grid-column:span 2;background:linear-gradient(135deg,rgba(245,184,76,.22),rgba(25,195,125,.16));border:1.5px solid rgba(245,184,76,.65)}
+.catFirst b{font-size:19px}
+.cat .startBadge{display:inline-block;background:var(--gold);color:#3a2403;font-weight:900;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.firstNoteCard{padding:20px 22px;margin-top:18px;background:linear-gradient(135deg,rgba(245,184,76,.16),rgba(25,195,125,.1));border:1.5px solid rgba(245,184,76,.55);border-radius:var(--radius)}
+.firstNoteCard h2{margin:0 0 8px;font-size:20px}
+.firstNoteCard p{margin:0 0 8px;color:#ffe9c4;line-height:1.65;font-size:15.5px}
+.firstNoteCard .en{color:var(--mut);font-size:14px}
+.firstNote{background:rgba(245,184,76,.14);border:1px solid rgba(245,184,76,.5);color:#ffe2ae;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.6;margin-top:14px}
+@media(max-width:640px){.catFirst{grid-column:span 1}}
 .dash{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:22px;align-items:center}
 .ringWrap{position:relative;width:158px;height:158px;margin:auto}
 .ringWrap svg{transform:rotate(-90deg)}
@@ -217,18 +226,19 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <main id="viewHome">
   <div class="hero">
    <div class="glass heroCopy">
-    <div class="kicker">🇮🇱 Supermarket Interview · Q&amp;A 50</div>
+    <div class="kicker">🇮🇱 First Interview 24 + Supermarket Q&amp;A 50</div>
     <h1>Real interview එකක් වගේ <em>practice</em> කරන්න.</h1>
-    <p class="lead">Ms. Nimala asks you questions out loud. You answer with your voice — mic එක ඔබලා English වලින් උත්තර දෙන්න. <span class="si">එයා score එකයි, හරි උත්තරෙයි පෙන්නනවා.</span></p>
+    <p class="lead">Ms. Nimala asks you questions out loud. You answer with your voice — mic එක ඔබලා English වලින් උත්තර දෙන්න. <span class="si">පළමු interview එකේ service letter එක ගැන, වෙන job එකක් කරනවද කියලා අහන ප්‍රශ්නත් දැන් තියෙනවා.</span></p>
     <div class="heroBtns">
-     <button class="btn btnPrimary" id="startReal">🎤 Start Real Interview</button>
-     <button class="btn btnGold" id="openCards">📚 All 50 Q&amp;A</button>
+     <button class="btn btnPrimary" id="startReal">🎤 Start Real Interview · පළමු interview විදියට</button>
+     <button class="btn btnGold startFirstBtn" type="button">⭐ First Interview · පළමු සම්මුඛ පරීක්ෂණය (24)</button>
+     <button class="btn btnGhost" id="openCards">📚 All 74 Q&amp;A</button>
      <button class="btn btnGhost testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
     </div>
     <div class="soundStatus" role="status" aria-live="polite"></div>
     <p class="silentHint">🔇 සද්දේ ඇහෙන්නේ නැත්නම්: iPhone එකේ පැත්තේ <b>silent switch</b> එක off කරන්න (තැඹිලි පාට පේන්න බෑ), <b>volume</b> එක වැඩි කරන්න. · No sound? Turn off the side silent switch and turn the volume up.</p>
     <div class="miniStats">
-     <div><b id="statDone">0/50</b><span>Questions done · කරපු ප්‍රශ්න</span></div>
+     <div><b id="statDone">0/74</b><span>Questions done · කරපු ප්‍රශ්න</span></div>
      <div><b id="statAvg">—</b><span>Best average · සාමාන්‍ය ලකුණු</span></div>
      <div><b id="statWeak">0</b><span>Weak to retry · ආයෙ කරන්න</span></div>
     </div>
@@ -237,8 +247,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
    <div class="stage" id="homeStage" aria-label="Animated interviewer Ms. Nimala"></div>
   </div>
 
+  <section class="firstNoteCard">
+   <h2>⭐ First Interview · පළමු සම්මුඛ පරීක්ෂණය — මුලින්ම මේක practice කරන්න</h2>
+   <p><b>Service letter eke thiyena details hariyatama mathaka thiyaganna</b> — company name, years, duties. <b>Documents wala thiyena deta wenas answer denna epa.</b></p>
+   <p class="en">Your answers must match your documents exactly — company name, years, and duties from your service letter. Interview එක ඉවර වෙද්දි අහන්න පුළුවන්: “Thank you. When will I know the result?”</p>
+   <button class="btn btnGold startFirstBtn" type="button">⭐ Start First Interview (24 questions)</button>
+  </section>
+
   <section>
-   <div class="secHead"><div><h2>Practice by Category</h2><p>කැටගරි එකක් තෝරලා hints එක්ක practice කරන්න</p></div></div>
+   <div class="secHead"><div><h2>Practice by Category</h2><p>⭐ First Interview එක මුලින්ම — ඊට පස්සේ අනිත් කැටගරි hints එක්ක practice කරන්න</p></div></div>
    <div class="cats" id="catGrid"></div>
   </section>
 
@@ -302,6 +319,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
     <p class="qText" id="qText"></p>
     <p class="qSi hidden" id="qSi"></p>
     <div class="hint hidden" id="hintBox"></div>
+    <div class="firstNote hidden" id="firstNote">📄 <b>Service letter eke thiyena details hariyatama mathaka thiyaganna</b> — company name, years, duties. <b>Documents wala thiyena deta wenas answer denna epa.</b><br>Your answer must match your documents exactly.</div>
     <div class="row">
      <button class="btn btnGhost btnSmall" id="replayBtn">🔊 Listen Again</button>
      <button class="btn btnGhost btnSmall" id="slowBtn">🐢 Slow</button>
@@ -352,8 +370,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <!-- CARDS -->
  <main id="viewCards" class="hidden">
   <button class="backBtn" data-home>← Back · ආපසු</button>
-  <div class="secHead"><div><h2>All 50 Questions &amp; Answers</h2><p>ප්‍රශ්න 50ම — search කරන්න, උත්තරය බලන්න, අහන්න, practice කරන්න</p></div></div>
-  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search question… උදා: FIFO, cashier, customer"></div>
+  <div class="secHead"><div><h2>All 74 Questions &amp; Answers</h2><p>First Interview 24 + Supermarket Q&amp;A 50 — search කරන්න, උත්තරය බලන්න, අහන්න, practice කරන්න</p></div></div>
+  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search question… උදා: service letter, passport, Shabbat, FIFO"></div>
   <div class="filterChips" id="filterChips"></div>
   <div class="qaList" id="qaList"></div>
   <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found · ප්‍රශ්න හම්බවුනේ නෑ</p>
@@ -387,6 +405,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
 "use strict";
 /* ---------- DATA: [id, cat, question, sinhala, model, keywords|] ---------- */
 var CATS={
+ first:{name:"First Interview",si:"පළමු සම්මුඛ පරීක්ෂණය · Service Letter + General",icon:"⭐"},
  general:{name:"General Questions",si:"සාමාන්‍ය ප්‍රශ්න",icon:"👋"},
  customer:{name:"Customer Service",si:"පාරිභෝගික සේවය",icon:"🛒"},
  cashier:{name:"Cashier & Billing",si:"කැෂියර් සහ බිල්පත්",icon:"💰"},
@@ -443,9 +462,34 @@ var Q=[
 [47,"teamwork","What would you do if you see a co-worker stealing from the store?","යාළුවෙක් හොරකම් කරනවා දැක්කොත්?","I will report it directly and confidentially to the store manager or security immediately, as theft hurts the company.","report|confidentially|manager|security|immediately|theft"],
 [48,"teamwork","How do you handle stress during peak festival seasons?","Festival කාලේ Stress එක කොහොමද හසුරුවන්නේ?","I stay calm, take deep breaths, focus on one customer at a time, and maintain a positive attitude.","stay calm|deep breaths|one customer at a time|positive attitude"],
 [49,"teamwork","Are you willing to help other departments if needed?","වෙන Department එකකට උදව් කරන්න කැමතිද?","Yes, I am a team player. If the bakery or cleaning department needs help and my section is clear, I am happy to assist.","team player|department|needs help|happy to assist"],
-[50,"teamwork","What makes a good team leader in a supermarket?","හොඳ Team Leader කෙනෙක් කියන්නේ කවුද?","A good leader communicates clearly, treats everyone fairly, and supports the team during busy hours.","communicates clearly|fairly|supports the team|busy hours"]
+[50,"teamwork","What makes a good team leader in a supermarket?","හොඳ Team Leader කෙනෙක් කියන්නේ කවුද?","A good leader communicates clearly, treats everyone fairly, and supports the team during busy hours.","communicates clearly|fairly|supports the team|busy hours"],
+[51,"first","Where did you work before?","📄 Service Letter · කලින් වැඩ කළේ කොහෙද? Company එකේ නමයි town එකයි, service letter එකේ තියෙන විදියටම කියන්න.","Before this, I worked at [company name] in [town].","before|worked|in"],
+[52,"first","How many years did you work there?","📄 Service Letter · එතන අවුරුදු කීයක් වැඩ කළාද? Service letter එකේ years ගාණම කියන්න.","I worked there for [number] years, from [year] to [year].","worked|years|from|to"],
+[53,"first","What was your job there? What were your daily duties?","📄 Service Letter · එතන ඔයාගේ job එක මොකක්ද? දිනපතා කළ වැඩ මොනවද?","My job was [job title]. Every day I [helped customers / handled cash / arranged products / did office work].","my job|every day|work"],
+[54,"first","Who was your supervisor or manager?","📄 Service Letter · ඔයාගේ supervisor / manager කවුද? නම කියන්න.","My supervisor was [name]. He was the [branch manager / supervisor].","supervisor|manager"],
+[55,"first","Why did you leave that job?","📄 Service Letter · ඇයි ඒ job එකෙන් අයින් වුනේ?","I left because I want a better opportunity and a better income for my family. I left in a good way.","left|better opportunity|income|family"],
+[56,"first","Is this service letter true? Can we call your company to check?","📄 Service Letter · මේ service letter එක ඇත්තද? Company එකට call කරලා check කරන්න පුළුවන්ද?","Yes, it is true. You can call my company and check.","yes|true|call|company|check"],
+[57,"first","Do you have your original documents with you today?","📄 Documents · අද original documents අරන් ඇවිත් තියෙනවද?","Yes, I have all my original documents with me today.","yes|original documents|with me|today"],
+[58,"first","What is your education level? Which school did you attend?","📄 Documents · ඔයාගේ අධ්‍යාපන මට්ටම මොකක්ද? ගිය school එක මොකක්ද?","I studied up to [O/L / A/L / diploma]. I attended [school name] in [town].","studied|attended|school"],
+[59,"first","Do you have an English certificate? Where did you learn English?","📄 Documents · English certificate එකක් තියෙනවද? English ඉගෙන ගත්තේ කොහෙන්ද? Certificate එකක් නැත්නම් ඇත්ත කියන්න.","I learned English at [school / institute name]. I can speak and understand basic English for daily work.","learned English|basic English|speak|understand"],
+[60,"first","Do you have a valid passport? When does it expire?","📄 Documents · Valid passport එකක් තියෙනවද? Expire වෙන්නේ කවදාද?","Yes, I have a valid passport. It expires in [month and year].","yes|valid passport|expires"],
+[61,"first","If you don't get a supermarket job, will you do another job?","🔄 Job Flexibility · Supermarket job එක ලැබුනේ නැත්නම්, වෙන job එකක් කරනවද?","Yes, I am willing to do any suitable job in the commerce and service sector. I came to work hard, so I will accept the job given to me.","yes|willing|any suitable job|commerce and service|work hard|accept"],
+[62,"first","Which other jobs can you do?","🔄 Job Flexibility · වෙන මොන job ද කරන්න පුළුවන්? (shelf stocking, packing, kitchen helper, laundry, cleaning, gardening, recycling)","I can do shelf stocking, packing, kitchen helper work, laundry, cleaning, gardening, and recycling work.","shelf stocking|packing|kitchen helper|laundry|cleaning|gardening|recycling"],
+[63,"first","Are you willing to work in any city in Israel?","🔄 Job Flexibility · Israel වල ඕනෑම city එකක වැඩ කරන්න කැමතිද?","Yes, I am willing to work in any city in Israel.","yes|willing|any city|Israel"],
+[64,"first","Can you work night shifts, weekends and holidays?","🔄 Job Flexibility · Night shifts, සති අන්තය සහ නිවාඩු දිනවල වැඩ කරන්න පුළුවන්ද?","Yes, I can work night shifts, weekends, and holidays. I am flexible.","yes|night shifts|weekends|holidays|flexible"],
+[65,"first","Can you stand and walk for long hours and lift heavy boxes?","🔄 Job Flexibility · දිගු වේලාවක් හිටගෙන / ඇවිදලා ඉන්න, බර පෙට්ටි (20-25kg) උස්සන්න පුළුවන්ද?","Yes, I can stand and walk for long hours, and I can lift heavy boxes of 20 to 25 kilograms safely.","yes|stand|walk|long hours|lift|heavy boxes|safely"],
+[66,"first","Tell me about yourself.","👤 Personal · ඔයා ගැන කියන්න — නම, town එක, වයස, පවුල, කලින් වැඩ.","My name is [your name]. I am from [town] in Sri Lanka. I am [age] years old. I worked as a [job title], and I am hardworking and honest.","my name|from|Sri Lanka|years old|worked|hardworking|honest"],
+[67,"first","Why do you want to work in Israel?","👤 Personal · ඇයි Israel වල වැඩ කරන්න ඕනේ?","I want to work in Israel for a better income to support my family and to gain work experience. I will work hard and follow the rules.","Israel|better income|support my family|experience|work hard|follow the rules"],
+[68,"first","What do you know about Israel? What is Shabbat?","👤 Personal · Israel ගැන මොනවද දන්නේ? Shabbat කියන්නේ මොකක්ද?","Israel is a country in the Middle East, and Jerusalem is an important city. Shabbat is the Jewish day of rest, from Friday evening to Saturday evening. Many shops close during Shabbat.","Middle East|Jerusalem|Shabbat|day of rest|Friday evening|Saturday evening"],
+[69,"first","Did you pay anyone for this job?","👤 Personal · මේ job එකට කාටහරි සල්ලි ගෙව්වාද?","No. I applied through SLBFE only. I did not pay any agent.","no|applied|SLBFE|did not pay|agent"],
+[70,"first","Do you have any health problems or allergies?","👤 Personal · සෞඛ්‍ය ප්‍රශ්න හෝ allergies (කෑම / detergent) තියෙනවද? ඇත්තම කියන්න — තියෙනවා නම් ඒක කියන්න.","No, I do not have any serious health problems. I have no food or detergent allergies. I am fit to work.","health problems|allergies|fit to work"],
+[71,"first","Have you worked in Israel or another country before?","👤 Personal · කලින් Israel වල හරි වෙන රටක හරි වැඩ කරලා තියෙනවද? කරලා තියෙනවා නම් රටයි අවුරුදු ගාණයි කියන්න.","No, I have not worked in Israel or another country before. This is my first time.","not worked|Israel|another country|first time"],
+[72,"first","Does your family agree to you going to Israel?","👤 Personal · Israel යන එකට පවුලේ අය කැමතිද?","Yes, my family agrees. They support me to work in Israel.","yes|family agrees|support|Israel"],
+[73,"first","How long will you stay? Will you complete the full contract and return home after?","👤 Personal · කොච්චර කල් ඉන්නවද? Full contract එක ඉවර කරලා ගෙදර එනවද?","I will stay for the full contract period. I will complete my contract and return home after it finishes.","full contract|complete|return home|finishes"],
+[74,"first","What salary do you expect?","👤 Personal · බලාපොරොත්තු වෙන salary එක කීයද? (ඉවර වෙද්දි: Thank you. When will I know the result? කියලා අහන්නත් පුළුවන්)","I expect the salary given by the company according to the contract and Israeli law. I am ready to work hard.","salary|company|contract|law|work hard"]
 ].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|")};});
 function byId(id){return Q.filter(function(x){return x.id===id;})[0];}
+function displayId(q){return q.cat==="first"?"F"+(q.id-50):q.id;}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 
@@ -579,16 +623,17 @@ function renderHome(){
  var done=Q.filter(function(q){return store.best[q.id]!=null;}).length;
  var vals=Q.map(function(q){return store.best[q.id];}).filter(function(v){return v!=null;});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length):null;
- $("statDone").textContent=done+"/50";
+ $("statDone").textContent=done+"/"+Q.length;
  $("statAvg").textContent=avg==null?"—":avg+"%";
  $("statWeak").textContent=weakIds().length;
- var pct=Math.round(done/50*100);
+ var pct=Math.round(done/Q.length*100);
  $("ringPct").textContent=pct+"%";
  $("ring").style.strokeDashoffset=String(427-(427*pct/100));
  $("catGrid").innerHTML=Object.keys(CATS).map(function(k){
   var qs=Q.filter(function(q){return q.cat===k;});
   var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
-  return '<button class="glass cat" data-cat="'+k+'"><span class="ic">'+CATS[k].icon+'</span><b>'+CATS[k].name+'</b><span>'+CATS[k].si+' · '+qs.length+' questions · '+d+' done</span><span class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></span></button>';
+  var first=k==="first";
+  return '<button class="glass cat'+(first?" catFirst":"")+'" data-cat="'+k+'">'+(first?'<span class="startBadge">⭐ START HERE · මුලින්ම මේක</span><br>':"")+'<span class="ic">'+CATS[k].icon+'</span><b>'+CATS[k].name+'</b><span>'+CATS[k].si+' · '+qs.length+' questions · '+d+' done'+(first?" · Service letter, වෙන job එකක්, personal ප්‍රශ්න":"")+'</span><span class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></span></button>';
  }).join("");
  $("catBars").innerHTML=Object.keys(CATS).map(function(k){
   var qs=Q.filter(function(q){return q.cat===k;});
@@ -665,7 +710,7 @@ document.addEventListener("pointerdown",function(ev){
  }catch(e){}
 },true);
 function chunkText(text){
- var clean=text.replace(/\[Your Name\]/g,"your name").replace(/\s+/g," ").trim();
+ var clean=text.replace(/\[([^\]]+)\]/g,"$1").replace(/\s+/g," ").trim();
  var parts=clean.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)||[clean],out=[];
  parts.forEach(function(p){
   p=p.trim();if(!p)return;
@@ -788,7 +833,7 @@ function startSession(ids,mode,title){
      inside the Start tap. (Previously the question was spoken from the
      greeting's onend callback — iOS Safari silently drops that.) */
   loadQuestion(false);
-  speak("Hello! Welcome to your supermarket interview. I am Miss Nimala. Let us begin. "+curQ().q,0.95);
+  speak("Hello! Welcome to your first interview. I am Miss Nimala. Let us begin. "+curQ().q,0.95);
  }else{loadQuestion(true);}
  startTimer();
 }
@@ -800,13 +845,14 @@ function curQ(){return byId(session.ids[session.idx]);}
 function loadQuestion(speakIt){
  var q=curQ();if(!q)return finishSession();
  session.answered=false;qStart=Date.now();
- $("qMetaLeft").textContent=(session.mode==="real"?"Real Interview · ":"")+session.title+" — Question "+(session.idx+1)+" of "+session.ids.length+"  (Q"+q.id+")";
+ $("qMetaLeft").textContent=(session.mode==="real"?"Real Interview · ":"")+session.title+" — Question "+(session.idx+1)+" of "+session.ids.length+"  ("+(q.cat==="first"?"":"Q")+displayId(q)+")";
  $("qCat").textContent=CATS[q.cat].icon+" "+CATS[q.cat].name;
  $("qProgress").style.width=(session.idx/session.ids.length*100)+"%";
  $("qText").textContent=q.q;
  $("qSi").textContent=q.si;
  $("qSi").classList.add("hidden");
  $("hintBox").classList.add("hidden");
+ $("firstNote").classList.toggle("hidden",q.cat!=="first");
  $("hintBox").innerHTML="💡 <b>Hint:</b> use words like — "+esc(q.keys.slice(0,4).join(", "))+" …<br>මේ වචන උත්තරේට දාන්න උත්සාහ කරන්න.";
  $("answer").value="";$("feedbackBox").innerHTML="";$("micMsg").innerHTML="";
  $("submitBtn").disabled=false;$("submitBtn").style.opacity="1";
@@ -896,7 +942,7 @@ function finishSession(){
  $("reportList").innerHTML=res.map(function(r){
   var q=byId(r.id);
   var c=r.score>=60?"#5eeaa9":r.score>=40?"var(--gold2)":"#ff9b9b";
-  return '<div class="reportItem"><span class="qNum">'+q.id+'</span><p>'+esc(q.q)+(r.skipped?' <span style="color:var(--mut)">(skipped)</span>':"")+'</p><b style="color:'+c+'">'+r.score+'%</b></div>';
+  return '<div class="reportItem"><span class="qNum">'+displayId(q)+'</span><p>'+esc(q.q)+(r.skipped?' <span style="color:var(--mut)">(skipped)</span>':"")+'</p><b style="color:'+c+'">'+r.score+'%</b></div>';
  }).join("");
  var weak=res.filter(function(r){return r.score<60;}).map(function(r){return r.id;});
  $("retryWeak").classList.toggle("hidden",!weak.length);
@@ -1289,7 +1335,7 @@ function stopAll(){
 /* ---------- Flashcards ---------- */
 var activeFilter="all";
 function renderFilters(){
- var items=[["all","All 50"]].concat(Object.keys(CATS).map(function(k){return[k,CATS[k].icon+" "+CATS[k].name];}));
+ var items=[["all","All "+Q.length]].concat(Object.keys(CATS).map(function(k){return[k,CATS[k].icon+" "+CATS[k].name];}));
  $("filterChips").innerHTML=items.map(function(it){
   return '<button class="fchip'+(activeFilter===it[0]?" on":"")+'" data-f="'+it[0]+'">'+it[1]+'</button>';
  }).join("");
@@ -1307,7 +1353,7 @@ function renderCards(){
  $("noResults").classList.toggle("hidden",list.length>0);
  $("qaList").innerHTML=list.map(function(q){
   var best=store.best[q.id];
-  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+q.id+'</span><div><h3>'+esc(q.q)+'</h3><div class="si">'+esc(q.si)+' · '+CATS[q.cat].icon+' '+CATS[q.cat].name+'</div></div>'+
+  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+displayId(q)+'</span><div><h3>'+esc(q.q)+'</h3><div class="si">'+esc(q.si)+' · '+CATS[q.cat].icon+' '+CATS[q.cat].name+'</div></div>'+
   (best!=null?'<span class="best">Best '+best+'%</span>':"")+'</div>'+
   '<div class="model hidden" id="model-'+q.id+'">'+esc(q.model)+'</div>'+
   '<div class="row"><button class="btn btnGhost btnSmall" data-reveal="'+q.id+'">👁 Show Answer</button>'+
@@ -1327,8 +1373,19 @@ function renderCards(){
 $("search").addEventListener("input",renderCards);
 
 /* ---------- Home actions ---------- */
-$("startReal").onclick=function(){startSession(shuffle(Q.map(function(q){return q.id;})).slice(0,10),"real","Real Interview");};
-$("againReal").onclick=function(){startSession(shuffle(Q.map(function(q){return q.id;})).slice(0,10),"real","Real Interview");};
+function realInterviewIds(){
+ /* Preliminary style: mostly First Interview + General, one light
+    customer/teamwork question, no deep FIFO/POS technical questions. */
+ var first=shuffle(Q.filter(function(q){return q.cat==="first"&&q.id!==66;}).map(function(q){return q.id;})).slice(0,6);
+ var general=shuffle(Q.filter(function(q){return q.cat==="general";}).map(function(q){return q.id;})).slice(0,2);
+ var light=shuffle(Q.filter(function(q){return q.cat==="customer"||q.cat==="teamwork";}).map(function(q){return q.id;})).slice(0,1);
+ return [66].concat(shuffle(first.concat(general).concat(light)));
+}
+$("startReal").onclick=function(){startSession(realInterviewIds(),"real","Real Interview");};
+$("againReal").onclick=function(){startSession(realInterviewIds(),"real","Real Interview");};
+Array.prototype.forEach.call(document.querySelectorAll(".startFirstBtn"),function(b){
+ b.onclick=function(){startSession(Q.filter(function(q){return q.cat==="first";}).map(function(q){return q.id;}),"practice","First Interview");};
+});
 $("openCards").onclick=function(){renderFilters();renderCards();show("viewCards");};
 $("resetProgress").onclick=function(){
  store={best:{},attempts:{}};saveStore();renderHome();
