@@ -446,9 +446,9 @@ function loadLottie(id,path,loop,autoplay){
   if(!window.lottie){return null}
   return lottie.loadAnimation({container:el,renderer:'svg',loop:loop,autoplay:autoplay,path:path});
 }
-loadLottie('heroLottie','lottie/hero.json',true,true);
+/* Hero uses the animated SVG above (guaranteed visible); Lottie JSON still powers confetti. */
 confettiAnim=loadLottie('confetti','lottie/confetti.json',false,false);
-celebrationAnim=loadLottie('celebrationLottie','lottie/celebration.json',true,false);
+document.getElementById('celebrationLottie').innerHTML=document.querySelector('.heroFallback').outerHTML;celebrationAnim=null;
 function burst(big){
   const box=document.getElementById('confetti');box.classList.add('show');
   const colours=['#ffc94d','#35d3ff','#2ee59d','#ff6b7a','#ffffff','#a78bfa'];
