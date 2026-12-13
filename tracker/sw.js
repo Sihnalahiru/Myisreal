@@ -1,4 +1,4 @@
-const CACHE = 'israel-interview-tracker-v7';
+const CACHE = 'israel-interview-tracker-v8';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-v3.svg', './lottie/hero.json', './lottie/confetti.json', './lottie/celebration.json'];
 
 self.addEventListener('install', (event) => {

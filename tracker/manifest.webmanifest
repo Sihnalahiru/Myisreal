@@ -11,13 +11,13 @@
   "theme_color": "#071a3a",
   "icons": [
     {
-      "src": "https://wsrv.nl/?url=sihnalahiru.github.io%2FMyisreal%2Ftracker%2Ficon-v3.svg&w=192&h=192&output=png",
+      "src": "https://wsrv.nl/?url=sihnalahiru.github.io%2FMyisreal%2Ftracker%2Ficon-v3.svg&w=192&h=192&output=png&cb=20261213b",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://wsrv.nl/?url=sihnalahiru.github.io%2FMyisreal%2Ftracker%2Ficon-v3.svg&w=512&h=512&output=png",
+      "src": "https://wsrv.nl/?url=sihnalahiru.github.io%2FMyisreal%2Ftracker%2Ficon-v3.svg&w=512&h=512&output=png&cb=20261213b",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
