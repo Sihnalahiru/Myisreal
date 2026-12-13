@@ -205,6 +205,12 @@ details.helpDetails b{color:var(--txt)}
 .extraDetails{margin-top:18px;background:rgba(255,255,255,.045);border:1px dashed rgba(255,255,255,.25);border-radius:var(--radius);padding:18px 20px}
 .extraDetails summary{cursor:pointer;font-weight:850;font-size:17px;min-height:32px}
 .extraDetails p{color:var(--mut);line-height:1.6;font-size:14.5px}
+.latestGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.latestCard{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:15px 16px}
+.latestCard h3{margin:0 0 8px;font-size:16px}
+.latestCard p{margin:0 0 8px;color:#e8f6ef;line-height:1.6;font-size:14.5px}
+.latestCard .si{color:var(--mut);font-size:13.5px}
+.latestCard b{color:var(--gold2)}
 .readToggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:linear-gradient(135deg,rgba(25,195,125,.2),rgba(245,184,76,.16));border:1.5px solid rgba(94,234,169,.55);color:var(--txt);border-radius:16px;padding:14px 16px;margin-top:16px}
 .readToggle b{font-size:16.5px;display:block}.readToggle span{color:var(--mut);font-size:13px;line-height:1.45;display:block;margin-top:2px}
 .switch{flex:none;width:58px;height:34px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
@@ -251,9 +257,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <main id="viewHome">
   <div class="hero">
    <div class="glass heroCopy">
-    <div class="kicker">🇮🇱 First Interview · අනිවාර්ය ප්‍රශ්න 24 විතරයි</div>
+    <div class="kicker">🇮🇱 First Interview · අනිවාර්ය 24 විතරයි · 🆕 Latest update එකත් ඇතුළත්</div>
     <h1>Real interview එකක් වගේ <em>practice</em> කරන්න.</h1>
-    <p class="lead">බය වෙන්න එපා — මුලින්ම ඕනේ <b>ප්‍රශ්න 24 විතරයි</b>. Ms. Nimala ප්‍රශ්නය අහනවා, answer එක screen එකේ පේනවා, ඔයා mic එකෙන් ඒක බලගෙන කියලා practice කරනවා. <span class="si">Service letter එක ගැන, වෙන job එකක් කරනවද කියන ප්‍රශ්නත් මේ 24 ඇතුළේ තියෙනවා.</span></p>
+    <p class="lead">බය වෙන්න එපා — මුලින්ම ඕනේ <b>ප්‍රශ්න 24 විතරයි</b>. Ms. Nimala ප්‍රශ්නය අහනවා, answer එක screen එකේ පේනවා, ඔයා mic එකෙන් ඒක බලගෙන කියලා practice කරනවා. <span class="si">Latest update එකේ වැදගත් ටිකත් — food safety, honesty, angry customer, closing — මේ 24 ඇතුළටම දාලා තියෙනවා. Answers ඔක්කොම කෙටියි: වාක්‍ය 1–3යි, දිගට කියවන්න එපා.</span></p>
     <div class="heroBtns">
      <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ අනිවාර්ය 12 විතරක් practice කරන්න</button>
      <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 24 · Answer බලගෙන කියන්න</button>
@@ -282,6 +288,29 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
     <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 24 — answer බලගෙන කියන්න</button>
    </div>
    <p class="en">⭐⭐⭐ = අනිවාර්යයෙන්ම වගේ අහන ප්‍රශ්න · ⭐⭐ = අහන්න පුළුවන් ප්‍රශ්න. අන්තිම වෙලාවේ ⭐⭐⭐ 12 විතරක් ආයෙ බලන්න.</p>
+   <p><b>✂️ කෙටියෙන් උත්තර දෙන්න:</b> නම, ගම, අරවා මේවා දිගට කියන්න එපා. වාක්‍ය 1–3කින් ඉවර කරන්න. <span class="en">Short answers only — do not ramble.</span></p>
+   <div class="latestGrid">
+    <div class="latestCard">
+     <h3>🧾 Practical · ප්‍රායෝගික ප්‍රශ්න</h3>
+     <p><b>Work permit / passport?</b> “Yes, I have a valid passport.” ⚠️ Expire වෙන මාසය/අවුරුද්ද passport එක බලලා confirm කරන්න.</p>
+     <p><b>When can you start?</b> “I can start as soon as possible.” ⚠️ ඇත්තටම පුළුවන් දවස confirm කරන්න.</p>
+     <p><b>How do you get to work?</b> “I will come by bus.”</p>
+     <p><b>Salary?</b> “I expect the standard rate according to Israeli law, and I am open to discussion.”</p>
+    </div>
+    <div class="latestCard">
+     <h3>🏁 Closing · අන්තිම ප්‍රශ්න</h3>
+     <p><b>Where do you see yourself in one year?</b> “I hope to be a reliable, experienced employee, maybe with more responsibility.”</p>
+     <p><b>Why should we hire you?</b> ⭐⭐⭐ 24 ඇතුළේ තියෙනවා — reliable, honest, always on time, hardworking.</p>
+     <p><b>Do you have any questions for us?</b> “Yes. What does training look like for new employees?”</p>
+     <p class="si">ඕනෙනම් අහන්න පුළුවන්: hourly pay කීයද? සතියට පැය කීයද? Overtime pay තියෙනවද? Transport allowance තියෙනවද? අන්තිමට: “Thank you. When will I know the result?”</p>
+    </div>
+    <div class="latestCard">
+     <h3>🥗 Food Safety · මතක තියාගන්න වචන</h3>
+     <p><b>Expiry date</b> බලන්නේ customer ගේ health එකයි store එකේ නමයි රකින්න.</p>
+     <p><b>FIFO</b> = First In, First Out — පරණ stock ඉස්සරහට, අලුත් stock පස්සට.</p>
+     <p>අත් සෝදන්න · cold food සීතලේ තියන්න · තැන පිරිසිදුව තියන්න. මේක ⭐⭐⭐ ප්‍රශ්නයක් විදියට 24 ඇතුළේ තියෙනවා.</p>
+    </div>
+   </div>
   </section>
 
   <section>
@@ -418,8 +447,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <!-- CARDS -->
  <main id="viewCards" class="hidden">
   <button class="backBtn" data-home>← Back · ආපසු</button>
-  <div class="secHead"><div><h2>Questions &amp; Answers</h2><p>⭐ First Interview 24 මුලින්ම · Extra Supermarket 50 optional විතරයි</p></div></div>
-  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search question… උදා: service letter, passport, Shabbat, FIFO"></div>
+  <div class="secHead"><div><h2>Questions &amp; Answers</h2><p>⭐ First Interview 24 මුලින්ම (latest update එකත් එක්ක) · Extra Supermarket 50 optional විතරයි</p></div></div>
+  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… උදා: service letter, angry, expiry, FIFO, hire you"></div>
   <div class="filterChips" id="filterChips"></div>
   <div class="qaList" id="qaList"></div>
   <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found · ප්‍රශ්න හම්බවුනේ නෑ</p>
@@ -511,36 +540,36 @@ var Q=[
 [48,"teamwork","How do you handle stress during peak festival seasons?","Festival කාලේ Stress එක කොහොමද හසුරුවන්නේ?","I stay calm, take deep breaths, focus on one customer at a time, and maintain a positive attitude.","stay calm|deep breaths|one customer at a time|positive attitude"],
 [49,"teamwork","Are you willing to help other departments if needed?","වෙන Department එකකට උදව් කරන්න කැමතිද?","Yes, I am a team player. If the bakery or cleaning department needs help and my section is clear, I am happy to assist.","team player|department|needs help|happy to assist"],
 [50,"teamwork","What makes a good team leader in a supermarket?","හොඳ Team Leader කෙනෙක් කියන්නේ කවුද?","A good leader communicates clearly, treats everyone fairly, and supports the team during busy hours.","communicates clearly|fairly|supports the team|busy hours"],
-[51, "first", "Where did you work before?", "📄 Service Letter · කලින් වැඩ කළේ කොහෙද? ⚠️ තාම එතන වැඩ කරනවද, අයින් වුනාද කියලා confirm කරන්න — තාම වැඩ කරනවා නම් 'I left' කියන්න එපා. Service letter එකේ විදියටම කියන්න.", "I work at Commercial Credit and Finance PLC in Matara. Before that, I worked at Citizens Development Business Finance PLC, also in Matara.", "Commercial Credit and Finance|Matara|Citizens Development Business Finance", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak · Still employed or left — confirm karanna."],
-[52, "first", "How many years did you work there?", "📄 Service Letter · අවුරුදු කීයක් වැඩ කළාද? ⚠️ දාපු service letter එකේ dates එක්ක හරියටම ගැලපෙන්න ඕනේ.", "I have worked at Commercial Credit and Finance PLC since November 2016. Before that, I worked at CDB Finance from 2013 to 2016. In total, I have more than 12 years of experience in banking and finance.", "Commercial Credit|November 2016|CDB Finance|2013|2016|12 years|banking and finance", ""],
-[53, "first", "What was your job there? What were your daily duties?", "📄 Service Letter · ඔයාගේ job එක මොකක්ද? දිනපතා කළ වැඩ මොනවද?", "My job is Executive of Recoveries. Every day I follow up customer accounts, talk to customers, arrange payments, and keep records carefully.", "Executive of Recoveries|follow up|customer accounts|talk to customers|arrange payments|records carefully", ""],
-[54, "first", "Who was your supervisor or manager?", "📄 Service Letter · ඔයාගේ supervisor / manager කවුද? නම confirm කරලා දාන්න.", "My supervisor was [confirm supervisor name]. He was the [confirm his job title].", "supervisor|manager", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[55, "first", "Why did you leave that job?", "📄 Service Letter · ඇයි ඒ job එකෙන් අයින් වුනේ? ⚠️ තාම වැඩ කරනවද අයින් වුනාද, ඇත්ත හේතුව මොකක්ද කියලා confirm කරලා විතරක් උත්තරය හදාගන්න.", "[Confirm first: are you still employed, or have you left? What is your exact true reason? Say only that.]", "confirm|still employed|left|true reason", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak · Exact reason/status confirm karanna."],
-[56, "first", "Is this service letter true? Can we call your company to check?", "📄 Service Letter · මේ service letter එක ඇත්තද? Company එකට call කරලා check කරන්න පුළුවන්ද?", "Yes, it is true. You can call my company and check.", "yes|true|call|company|check", ""],
-[57, "first", "Do you have your original documents with you today?", "📄 Documents · අද original documents අරන් ඇවිත් තියෙනවද?", "Yes, I have all my original documents with me today.", "yes|original documents|with me|today", ""],
-[58, "first", "What is your education level? Which school did you attend?", "📄 Documents · අධ්‍යාපන මට්ටම මොකක්ද? School එකේ නම confirm කරලා විතරක් කියන්න.", "I have a Postgraduate Diploma in Business Management and a Diploma in Fintech, both completed in 2024 with Distinction. I attended [confirm school name] in [confirm town].", "Postgraduate Diploma|Business Management|Diploma in Fintech|2024|Distinction", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak · School name eka confirm karanna."],
-[59, "first", "Do you have an English certificate? Where did you learn English?", "📄 Documents · English certificate එකක් තියෙනවද? කොහෙන්ද ඉගෙන ගත්තේ? Certificate එකක් නැත්නම් ඇත්ත කියන්න.", "I learned English at [confirm school or institute name]. I can speak and understand basic English for daily work.", "learned English|basic English|speak|understand", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[60, "first", "Do you have a valid passport? When does it expire?", "📄 Documents · Valid passport එකක් තියෙනවද? Expire වෙන්නේ කවදාද? Passport එක බලලා confirm කරන්න.", "Yes, I have a valid passport. It expires in [confirm month and year from your passport].", "yes|valid passport|expires", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[61, "first", "If you don't get a supermarket job, will you do another job?", "🔄 Job Flexibility · Supermarket job එක ලැබුනේ නැත්නම්, වෙන job එකක් කරනවද?", "Yes, I am willing to do any suitable job in the commerce and service sector. I came to work hard, so I will accept the job given to me.", "yes|willing|any suitable job|commerce and service|work hard|accept", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[62, "first", "Which other jobs can you do?", "🔄 Job Flexibility · වෙන මොන job ද කරන්න පුළුවන්? (shelf stocking, packing, kitchen helper, laundry, cleaning, gardening, recycling)", "I can do shelf stocking, packing, kitchen helper work, laundry, cleaning, gardening, and recycling work.", "shelf stocking|packing|kitchen helper|laundry|cleaning|gardening|recycling", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[63, "first", "Are you willing to work in any city in Israel?", "🔄 Job Flexibility · Israel වල ඕනෑම city එකක වැඩ කරන්න කැමතිද?", "Yes, I am willing to work in any city in Israel.", "yes|willing|any city|Israel", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[64, "first", "Can you work night shifts, weekends and holidays?", "🔄 Job Flexibility · Night shifts, සති අන්තය සහ නිවාඩු දිනවල වැඩ කරන්න පුළුවන්ද?", "Yes, I can work night shifts, weekends, and holidays. I am flexible.", "yes|night shifts|weekends|holidays|flexible", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[65, "first", "Can you stand and walk for long hours and lift heavy boxes?", "🔄 Job Flexibility · දිගු වේලාවක් හිටගෙන / ඇවිදලා ඉන්න, බර පෙට්ටි (20-25kg) උස්සන්න පුළුවන්ද?", "Yes, I can stand and walk for long hours, and I can lift heavy boxes of 20 to 25 kilograms safely.", "yes|stand|walk|long hours|lift|heavy boxes|safely", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[66, "first", "Tell me about yourself.", "👤 Personal · ඔයා ගැන කියන්න — නම, town එක, කලින් වැඩ.", "My name is Lahiru Madusanka. I am from Polhena, Matara, in the south of Sri Lanka. I have more than 12 years of experience in banking and finance, working with customers and handling money carefully. I am hardworking and honest, and I am ready to work in a supermarket in Israel.", "Lahiru Madusanka|Polhena|Matara|12 years|banking and finance|customers|handling money|hardworking|honest|supermarket|Israel", ""],
-[67, "first", "Why do you want to work in Israel?", "👤 Personal · ඇයි Israel වල වැඩ කරන්න ඕනේ?", "I want to work in Israel for a better income to support my family and to gain work experience. I will work hard and follow the rules.", "Israel|better income|support my family|experience|work hard|follow the rules", ""],
-[68, "first", "What do you know about Israel? What is Shabbat?", "👤 Personal · Israel ගැන මොනවද දන්නේ? Shabbat කියන්නේ මොකක්ද?", "Israel is a country in the Middle East, and Jerusalem is an important city. Shabbat is the Jewish day of rest, from Friday evening to Saturday evening. Many shops close during Shabbat.", "Middle East|Jerusalem|Shabbat|day of rest|Friday evening|Saturday evening", ""],
-[69, "first", "Did you pay anyone for this job?", "👤 Personal · මේ job එකට කාටහරි සල්ලි ගෙව්වාද?", "No. I applied through SLBFE only. I did not pay any agent.", "no|applied|SLBFE|did not pay|agent", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[70, "first", "Do you have any health problems or allergies?", "👤 Personal · සෞඛ්‍ය ප්‍රශ්න හෝ allergies (කෑම / detergent) තියෙනවද? ඇත්තම කියන්න — තියෙනවා නම් ඒක කියන්න.", "No, I do not have any serious health problems. I have no food or detergent allergies. I am fit to work.", "health problems|allergies|fit to work", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[71, "first", "Have you worked in Israel or another country before?", "👤 Personal · කලින් Israel වල හරි වෙන රටක හරි වැඩ කරලා තියෙනවද? කරලා තියෙනවා නම් රටයි අවුරුදු ගාණයි කියන්න.", "No, I have not worked in Israel or another country before. This is my first time.", "not worked|Israel|another country|first time", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[72, "first", "Does your family agree to you going to Israel?", "👤 Personal · Israel යන එකට පවුලේ අය කැමතිද?", "Yes, my family agrees. They support me to work in Israel.", "yes|family agrees|support|Israel", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak"],
-[73, "first", "How long will you stay? Will you complete the full contract and return home after?", "👤 Personal · කොච්චර කල් ඉන්නවද? Full contract එක ඉවර කරලා ගෙදර එනවද?", "I will stay for the full contract period. I will complete my contract and return home after it finishes.", "full contract|complete|return home|finishes", ""],
-[74, "first", "What salary do you expect?", "👤 Personal · බලාපොරොත්තු වෙන salary එක කීයද? (ඉවර වෙද්දි: Thank you. When will I know the result? කියලා අහන්නත් පුළුවන්)", "I expect the salary given by the company according to the contract and Israeli law. I am ready to work hard.", "salary|company|contract|law|work hard", ""]
+[51, "first", "Where did you work before?", "📄 Service Letter · කලින් වැඩ කළේ කොහෙද? ⚠️ තාම එතන වැඩ කරනවද කියලා confirm කරන්න — තාම වැඩ කරනවා නම් 'I left' කියන්න එපා.", "I work at Commercial Credit and Finance PLC in Matara. Before that, I worked at CDB Finance in Matara.", "Commercial Credit and Finance|Matara|CDB Finance", "⚠️ Confirm karala witharak kiyanna — still employed or left, service letter eke widiyatama."],
+[52, "first", "How many years did you work there?", "📄 Service Letter · අවුරුදු කීයක් වැඩ කළාද? Letter එකේ dates එක්ක හරියටම ගැලපෙන්න ඕනේ.", "I have worked at Commercial Credit since November 2016. Before that, I worked at CDB Finance from 2013 to 2016 — more than 12 years in banking and finance.", "November 2016|CDB Finance|2013|2016|12 years|banking and finance", ""],
+[53, "first", "What was your job there? What were your daily duties?", "📄 Service Letter · Job එක මොකක්ද? දිනපතා කළ වැඩ මොනවද?", "I am an Executive of Recoveries. I follow up customer accounts, talk to customers, arrange payments, and keep records carefully.", "Executive of Recoveries|follow up|customer accounts|talk to customers|arrange payments|records carefully", ""],
+[54, "first", "Who was your supervisor or manager?", "📄 Service Letter · Supervisor / manager කවුද? නම confirm කරලා විතරක් කියන්න.", "My supervisor was [confirm supervisor name]. He was the [confirm his job title].", "supervisor|manager", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
+[55, "first", "Why did you leave that job?", "📄 Service Letter · ඇයි අයින් වුනේ? ⚠️ තාම වැඩ කරනවද, ඇත්ත හේතුව මොකක්ද කියලා confirm කරලා විතරක් හදාගන්න.", "[Confirm first: are you still employed, or have you left? Say only your exact true reason.]", "confirm|still employed|left|true reason", "⚠️ Confirm karala witharak kiyanna — exact reason/status confirm karanna."],
+[56, "first", "Is this service letter true? Can we call your company to check?", "📄 Service Letter · Letter එක ඇත්තද? Company එකට call කරලා check කරන්න පුළුවන්ද?", "Yes, it is true. You can call my company and check.", "yes|true|call|company|check", "⚠️ Aththa nam witharak kiyanna."],
+[57, "first", "What is your education? Do you have your documents and a valid passport?", "📄 Documents · අධ්‍යාපනය මොකක්ද? Original documents + valid passport තියෙනවද? Passport expiry එක බලලා confirm කරන්න.", "I have a Postgraduate Diploma in Business Management and a Diploma in Fintech, both with Distinction in 2024. Yes, I have my original documents and a valid passport. It expires in [confirm month and year].", "Postgraduate Diploma|Business Management|Diploma in Fintech|Distinction|original documents|valid passport", "⚠️ Confirm karala witharak kiyanna — passport expiry eka balala kiyanna."],
+[58, "first", "Do you have retail, cashier or shelf-stocking experience?", "🛒 Experience · Retail / cashier / shelf stocking අත්දැකීම් තියෙනවද? Supermarket එකක වැඩ කරලා නැත්නම් ඇත්ත කියන්න.", "I have no supermarket retail experience yet. But I have more than 12 years of customer service and cash handling in finance, and I learn fast. I am happy to learn your system.", "no supermarket retail experience yet|12 years|customer service|cash handling|learn fast|learn your system", "⚠️ Confirm karala witharak kiyanna — supermarket experience nathnam witharak meka kiyanna."],
+[59, "first", "How is your Hebrew? How is your English?", "🗣️ Language · Hebrew කොහොමද? English කොහොමද? Hebrew දන්නේ නැත්නම් බොරු කියන්න එපා.", "I speak basic Hebrew, and I am improving every day. I can communicate well in English.", "basic Hebrew|improving every day|communicate well|English", "⚠️ Confirm karala witharak kiyanna — Hebrew aththatama basic nam witharak."],
+[60, "first", "What if you have a conflict with a co-worker, or your manager criticises you?", "🤝 Teamwork · සහෝදර සේවකයෙක් එක්ක ගැටුමක් / manager විවේචනය කළොත් මොකද කරන්නේ?", "I talk to them privately and respectfully. If it continues, I ask the manager to help. I listen to criticism, I don't take it personally, and I use it to improve. I work well alone, but I enjoy teamwork in a busy store.", "privately|respectfully|manager to help|listen|don't take it personally|use it to improve|teamwork", ""],
+[61, "first", "If you don't get a supermarket job, will you do another job? Which jobs, in any city?", "🔄 Flexibility · Supermarket job එක ලැබුනේ නැත්නම් වෙන job එකක් කරනවද? මොනවද? ඕනෑම city එකකද?", "Yes, I will do any suitable job — shelf stocking, packing, kitchen helper, laundry, cleaning, gardening, or recycling. I am willing to work in any city in Israel.", "yes|any suitable job|shelf stocking|packing|kitchen helper|laundry|cleaning|any city", "⚠️ Confirm karala witharak kiyanna — aththatama kamathi nam witharak."],
+[62, "first", "Can you stand long hours, lift heavy boxes, and work mornings, nights and weekends?", "💪 Physical + Shifts · දිගු වේලාවක් හිටගෙන ඉන්න, බර උස්සන්න, උදේ/රෑ/සති අන්තයේ වැඩ කරන්න පුළුවන්ද?", "Yes, no problem. I am used to being on my feet, and I can lift 15 to 25 kilograms safely. I am flexible with mornings, nights, weekends, and holidays.", "yes|on my feet|lift|safely|flexible|mornings|nights|weekends|holidays", "⚠️ Confirm karala witharak kiyanna — bara/shifts aththatama puluwan nam witharak."],
+[63, "first", "What would you do if a customer is angry?", "🛒 Customer Service · Customer කෙනෙක් තරහෙන් ඉන්නවා නම් මොකද කරන්නේ?", "I stay calm, listen, and apologise. I try to solve the problem, and if I can't, I call my manager.", "stay calm|listen|apologise|solve the problem|call my manager", ""],
+[64, "first", "How would you help a customer who can't find a product?", "🛒 Customer Service · බඩුවක් හොයාගන්න බැරි customer කෙනෙක්ට උදව් කරන්නේ කොහොමද?", "I walk with them to the shelf and show them the product. If we don't have it, I suggest an alternative.", "walk with them|shelf|show|don't have it|suggest an alternative", ""],
+[65, "first", "The queue is long and you are alone. What do you do?", "🛒 Customer Service · පෝලිම දිගයි, ඔයා තනියමයි — මොකද කරන්නේ?", "I serve quickly and politely. I call a colleague or my manager to open another register.", "serve quickly|politely|colleague|manager|open another register", ""],
+[66, "first", "Tell me about yourself.", "👤 Personal · ඔයා ගැන කෙටියෙන් — නම, රට/town, ගුණාංග. දිගට කියන්න එපා!", "I am Lahiru Madusanka, from Polhena, Matara, in Sri Lanka. I am hardworking, honest, and a quick learner, and I enjoy working with people. I have more than 12 years of experience with customers and handling money.", "Lahiru Madusanka|Polhena|Matara|Sri Lanka|hardworking|honest|quick learner|working with people|12 years|customers|handling money", ""],
+[67, "first", "Why do you want this job? Why Israel?", "👤 Personal · ඇයි මේ job එක ඕනේ? ඇයි Israel?", "I like working with customers, and I want a stable job in a busy, active place. I want to work in Israel to support my family and gain experience. I will work hard and follow the rules.", "working with customers|stable job|busy|active place|support my family|experience|work hard|follow the rules", ""],
+[68, "first", "What would you do if there is a mistake in the cash register?", "🧾 Honesty · Cash register එකේ වැරදීමක් වුනොත් මොකද කරන්නේ?", "I report it to my manager immediately and honestly. Mistakes happen, but hiding them is worse.", "report|manager|immediately|honestly|mistakes happen|hiding them is worse", ""],
+[69, "first", "Did you pay anyone for this job?", "👤 Personal · මේ job එකට කාටහරි සල්ලි ගෙව්වාද?", "No. I applied through SLBFE only. I did not pay any agent.", "no|applied|SLBFE|did not pay|agent", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
+[70, "first", "Do you have any health problems or allergies?", "👤 Personal · සෞඛ්‍ය ප්‍රශ්න / allergies (කෑම, detergent) තියෙනවද? ඇත්තම කියන්න.", "No, I have no serious health problems and no food or detergent allergies. I am fit to work.", "no serious health problems|no food or detergent allergies|fit to work", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
+[71, "first", "What would you do if you see someone stealing?", "🧾 Honesty · කවුරුහරි හොරකම් කරනවා දැක්කොත් මොකද කරන්නේ? ගැටෙන්න යන්න එපා.", "I don't confront them. I report it to my manager or security immediately.", "don't confront|report|manager|security|immediately", ""],
+[72, "first", "Why check expiry dates? What do you do with an expired product? What about food hygiene?", "🥗 Food Safety · Expiry date බලන්නේ ඇයි? කල් ඉකුත් බඩුවක් දැක්කොත්? Food hygiene ගැන මොනවද දන්නේ?", "Checking expiry dates protects the customer's health and the store's reputation. If I find an expired product, I remove it immediately and tell my manager. I wash my hands, keep cold food cold, use FIFO — first in, first out — and keep my area clean.", "expiry dates|customer's health|store's reputation|expired product|remove it immediately|tell my manager|wash my hands|keep cold food cold|FIFO|first in first out|keep my area clean", ""],
+[73, "first", "How long will you stay in Israel? Will you complete the contract?", "👤 Personal · කොච්චර කල් ඉන්නවද? අවුරුදු ගණනින් කියන්න, දවස් ගණනින් නෙමෙයි. Contract කාලය confirm කරන්න.", "I will stay for the full contract period and return home after it finishes. If the contract allows five years, I am ready to stay five years.", "full contract|return home|finishes|five years", "⚠️ Confirm karala witharak kiyanna — contract period eka confirm karanna, 5/10 years aththa kiyala kiyanna epa."],
+[74, "first", "Why should we hire you?", "🏁 Closing · ඇයි අපි ඔයාව තෝරගන්න ඕනේ?", "I am reliable, honest, always on time, and hardworking. I learn fast and I enjoy working with customers.", "reliable|honest|always on time|hardworking|learn fast|working with customers", ""]
 ].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|"),confirm:r[6]||""};});
-var FIRST_ORDER=[66,51,52,53,56,67,61,62,64,65,70,69,54,55,57,58,59,60,63,68,71,72,73,74];
+var FIRST_ORDER=[66,67,51,52,53,61,63,72,68,62,69,74,56,54,55,57,58,64,65,71,59,60,70,73];
 var TOP_IDS=FIRST_ORDER.slice(0,12);
 function stars(q){return q.cat!=="first"?"":(TOP_IDS.indexOf(q.id)>-1?"⭐⭐⭐":"⭐⭐");}
 function byId(id){return Q.filter(function(x){return x.id===id;})[0];}
-function displayId(q){return q.cat==="first"?"F"+(q.id-50):q.id;}
+function displayId(q){return q.cat==="first"?"F"+(FIRST_ORDER.indexOf(q.id)+1):q.id;}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function modelHTML(q){return (q.confirm?'<span class="confirmChip">'+esc(q.confirm)+"</span>":"")+esc(q.model);}
@@ -686,6 +715,7 @@ function setStage(state,label){
 /* ---------- Progress (this phone only) ---------- */
 var store={best:{},attempts:{}};
 try{var saved=localStorage.getItem("israelInterviewV1");if(saved)store=JSON.parse(saved);}catch(e){}
+if(!store.latestV2){[57,58,59,60,62,63,64,65,68,71,72,73,74].forEach(function(id){delete store.best[id];delete store.attempts[id];});store.latestV2=true;try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
 function saveStore(){try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
 function weakIds(){return Q.filter(function(q){return q.cat==="first"&&store.best[q.id]!=null&&store.best[q.id]<60;}).map(function(q){return q.id;});}
 function firstQs(){return FIRST_ORDER.map(byId);}
@@ -702,7 +732,7 @@ function renderHome(){
  var topDone=TOP_IDS.filter(function(id){return store.best[id]!=null;}).length;
  $("catGrid").innerHTML=
   '<button class="glass cat catFirst" data-top="1"><span class="startBadge">⭐⭐⭐ START HERE · මුලින්ම මේක</span><br><span class="ic">🎤</span><b>අනිවාර්ය 12 විතරක්</b><span>අනිවාර්යයෙන්ම වගේ අහන ප්‍රශ්න 12 · answer බලගෙන mic එකෙන් කියන්න · '+topDone+'/12 done</span><span class="bar"><i style="width:'+(topDone/12*100)+'%"></i></span></button>'+
-  '<button class="glass cat" data-cat="first"><span class="ic">⭐</span><b>First Interview සම්පූර්ණ 24</b><span>Service letter, වෙන job එකක්, personal ප්‍රශ්න · '+done+'/24 done</span><span class="bar"><i style="width:'+(done/24*100)+'%"></i></span></button>';
+  '<button class="glass cat" data-cat="first"><span class="ic">⭐</span><b>First Interview සම්පූර්ණ 24</b><span>Service letter, food safety, honesty, closing ඇතුළුව · කෙටි answers · '+done+'/24 done</span><span class="bar"><i style="width:'+(done/24*100)+'%"></i></span></button>';
  $("extraCatGrid").innerHTML=Object.keys(CATS).filter(function(k){return k!=="first";}).map(function(k){
   var qs=Q.filter(function(q){return q.cat===k;});
   var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
