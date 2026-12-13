@@ -65,7 +65,7 @@ h1 em{font-style:normal;color:#5eeaa9}
 .brows{transition:transform .35s ease}
 .mouthG{transform-origin:center;transform-box:fill-box;transition:transform .3s ease}
 .stage.speaking .mouthG{animation:talk .54s ease-in-out infinite}
-@keyframes talk{0%{transform:scale(1,.52)}22%{transform:scale(.93,1.28)}45%{transform:scale(1.05,.78)}68%{transform:scale(.87,1.5)}86%{transform:scale(.97,.95)}100%{transform:scale(1,.52)}}
+@keyframes talk{0%{transform:scale(1,.42)}14%{transform:scale(.9,1.18)}28%{transform:scale(1.06,.72)}42%{transform:scale(.84,1.42)}56%{transform:scale(1.02,.9)}70%{transform:scale(.92,1.28)}84%{transform:scale(1.05,.58)}100%{transform:scale(1,.42)}}
 .stage.speaking .headG{animation:askTilt 3.1s ease-in-out infinite}
 @keyframes askTilt{0%,100%{transform:rotate(-1.3deg) translateY(0)}45%{transform:rotate(-.4deg) translateY(2px)}72%{transform:rotate(-1.8deg) translateY(0)}}
 .stage.listening .headG{animation:listenNod 2s ease-in-out infinite}
@@ -202,6 +202,30 @@ details.helpDetails b{color:var(--txt)}
 .micFixSteps .also{margin:11px 0 0;color:var(--mut);font-size:13.5px;line-height:1.65}
 .micFixSteps.highlight{outline:3px solid var(--gold);outline-offset:2px}
 .fixMicBtn{width:100%;margin-top:13px;font-size:16.5px;padding:16px}
+.extraDetails{margin-top:18px;background:rgba(255,255,255,.045);border:1px dashed rgba(255,255,255,.25);border-radius:var(--radius);padding:18px 20px}
+.extraDetails summary{cursor:pointer;font-weight:850;font-size:17px;min-height:32px}
+.extraDetails p{color:var(--mut);line-height:1.6;font-size:14.5px}
+.readToggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:linear-gradient(135deg,rgba(25,195,125,.2),rgba(245,184,76,.16));border:1.5px solid rgba(94,234,169,.55);color:var(--txt);border-radius:16px;padding:14px 16px;margin-top:16px}
+.readToggle b{font-size:16.5px;display:block}.readToggle span{color:var(--mut);font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.switch{flex:none;width:58px;height:34px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
+.switch i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.readToggle[aria-pressed="true"] .switch{background:var(--em)}
+.readToggle[aria-pressed="true"] .switch i{left:28px}
+.tele{margin-top:12px;background:#03120e;border:1.5px solid rgba(245,184,76,.55);border-radius:18px;padding:17px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.teleHead{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--gold2);font-weight:900;font-size:14px}
+.teleBar{height:9px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden;margin:11px 0 13px}
+.teleBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--em),#5eeaa9,var(--gold));border-radius:99px;transition:width .3s}
+.teleWords{font-size:clamp(21px,4.6vw,27px);line-height:1.72;font-weight:750;letter-spacing:.01em;max-height:300px;overflow-y:auto;padding-right:4px;scroll-behavior:smooth}
+.rw{border-radius:7px;padding:1px 3px;transition:background .18s,color .18s}
+.rw.done{background:rgba(25,195,125,.34);color:#b9ffd9}
+.rw.current{box-shadow:inset 0 -3px 0 var(--gold);color:#fff}
+.rw.optional{color:var(--gold2);font-style:italic;font-size:.86em}
+.teleHint{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:11px}
+.micRow{background:rgba(4,32,26,.92);border:1px solid var(--line);border-radius:18px;padding:10px 12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.starTag{color:var(--gold2);font-weight:900}
+.bokeh{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(6px);z-index:0}
+.earring{transform-origin:center;transform-box:fill-box;animation:earSway 3.6s ease-in-out infinite}
+@keyframes earSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;line-height:1.6}
 @media(max-width:820px){
  .hero,.roomGrid{grid-template-columns:1fr}
@@ -227,19 +251,20 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <main id="viewHome">
   <div class="hero">
    <div class="glass heroCopy">
-    <div class="kicker">🇮🇱 First Interview 24 + Supermarket Q&amp;A 50</div>
+    <div class="kicker">🇮🇱 First Interview · අනිවාර්ය ප්‍රශ්න 24 විතරයි</div>
     <h1>Real interview එකක් වගේ <em>practice</em> කරන්න.</h1>
-    <p class="lead">Ms. Nimala asks you questions out loud. You answer with your voice — mic එක ඔබලා English වලින් උත්තර දෙන්න. <span class="si">පළමු interview එකේ service letter එක ගැන, වෙන job එකක් කරනවද කියලා අහන ප්‍රශ්නත් දැන් තියෙනවා.</span></p>
+    <p class="lead">බය වෙන්න එපා — මුලින්ම ඕනේ <b>ප්‍රශ්න 24 විතරයි</b>. Ms. Nimala ප්‍රශ්නය අහනවා, answer එක screen එකේ පේනවා, ඔයා mic එකෙන් ඒක බලගෙන කියලා practice කරනවා. <span class="si">Service letter එක ගැන, වෙන job එකක් කරනවද කියන ප්‍රශ්නත් මේ 24 ඇතුළේ තියෙනවා.</span></p>
     <div class="heroBtns">
-     <button class="btn btnPrimary" id="startReal">🎤 Start Real Interview · පළමු interview විදියට</button>
-     <button class="btn btnGold startFirstBtn" type="button">⭐ First Interview · පළමු සම්මුඛ පරීක්ෂණය (24)</button>
-     <button class="btn btnGhost" id="openCards">📚 All 74 Q&amp;A</button>
+     <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ අනිවාර්ය 12 විතරක් practice කරන්න</button>
+     <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 24 · Answer බලගෙන කියන්න</button>
+     <button class="btn btnGhost" id="startReal">🎤 Real Interview Test (10) · Answer පේන්නේ නෑ</button>
+     <button class="btn btnGhost" id="openCards">📚 First 24 Q&amp;A බලන්න</button>
      <button class="btn btnGhost testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
     </div>
     <div class="soundStatus" role="status" aria-live="polite"></div>
     <p class="silentHint">🔇 සද්දේ ඇහෙන්නේ නැත්නම්: iPhone එකේ පැත්තේ <b>silent switch</b> එක off කරන්න (තැඹිලි පාට පේන්න බෑ), <b>volume</b> එක වැඩි කරන්න. · No sound? Turn off the side silent switch and turn the volume up.</p>
     <div class="miniStats">
-     <div><b id="statDone">0/74</b><span>Questions done · කරපු ප්‍රශ්න</span></div>
+     <div><b id="statDone">0/24</b><span>First Interview done · කරපු ප්‍රශ්න</span></div>
      <div><b id="statAvg">—</b><span>Best average · සාමාන්‍ය ලකුණු</span></div>
      <div><b id="statWeak">0</b><span>Weak to retry · ආයෙ කරන්න</span></div>
     </div>
@@ -252,12 +277,22 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
    <h2>⭐ First Interview · පළමු සම්මුඛ පරීක්ෂණය — මුලින්ම මේක practice කරන්න</h2>
    <p><b>Service letter eke thiyena details hariyatama mathaka thiyaganna</b> — company name, years, duties. <b>Documents wala thiyena deta wenas answer denna epa.</b></p>
    <p class="en">Your spoken answers must match your submitted service letter exactly — company name, years, and duties. Do not memorise ⚠️ unconfirmed answers until they are corrected. Confirm karapu nathi answers mathaka thiyagena kiyanna epa. Interview එක ඉවර වෙද්දි අහන්න පුළුවන්: “Thank you. When will I know the result?”</p>
-   <button class="btn btnGold startFirstBtn" type="button">⭐ Start First Interview (24 questions)</button>
+   <div class="row">
+    <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ witharak practice karanna (12)</button>
+    <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 24 — answer බලගෙන කියන්න</button>
+   </div>
+   <p class="en">⭐⭐⭐ = අනිවාර්යයෙන්ම වගේ අහන ප්‍රශ්න · ⭐⭐ = අහන්න පුළුවන් ප්‍රශ්න. අන්තිම වෙලාවේ ⭐⭐⭐ 12 විතරක් ආයෙ බලන්න.</p>
   </section>
 
   <section>
-   <div class="secHead"><div><h2>Practice by Category</h2><p>⭐ First Interview එක මුලින්ම — ඊට පස්සේ අනිත් කැටගරි hints එක්ක practice කරන්න</p></div></div>
+   <div class="secHead"><div><h2>අනිවාර්ය ප්‍රශ්න 24</h2><p>මේක විතරයි මුලින්ම — ⭐⭐⭐ 12 ඉවර කරලා, ඊට පස්සේ සම්පූර්ණ 24</p></div></div>
    <div class="cats" id="catGrid"></div>
+   <details class="extraDetails" id="extraSection">
+    <summary>Extra Practice · Supermarket Q&amp;A 50 (optional) — වෙලාව තිබ්බොත් විතරක්</summary>
+    <p>මේ 50 පළමු interview එකට අනිවාර්ය නෑ. First 24 ඉවර වුනාට පස්සේ, වෙලාව තියෙනවා නම් විතරක් බලන්න. Real Interview test එකට මේවා එන්නේ නෑ.</p>
+    <div class="cats" id="extraCatGrid"></div>
+    <div class="row"><button class="btn btnGhost btnSmall" id="openExtraCards" type="button">📚 Extra 50 Q&amp;A බලන්න</button></div>
+   </details>
   </section>
 
   <section>
@@ -330,6 +365,18 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
     <div class="soundStatus" role="status" aria-live="polite"></div>
     <p class="silentHint">🔇 සද්දේ නැත්නම් <b>silent switch</b> එක off කරලා <b>volume</b> වැඩි කරලා <b>🔊 Listen Again</b> ඔබන්න. · No sound? Silent switch off, volume up, then tap Listen Again.</p>
 
+    <button class="readToggle" id="readToggle" type="button" aria-pressed="true">
+     <span style="flex:1"><b>📖 Answer balagena kiyanna · Read &amp; Speak</b><span id="readToggleSub">Answer එක පේනවා — mic එක ඔබලා ඒක බලගෙන හයියෙන් කියන්න. කියන වචන කොළ පාට වෙනවා.</span></span>
+     <span class="switch" aria-hidden="true"><i></i></span>
+    </button>
+    <div class="tele hidden" id="readCard">
+     <div class="teleHead"><span>📖 මේ answer එක බලගෙන කියන්න</span><span id="readPct">0%</span></div>
+     <div class="teleBar"><i id="readBar"></i></div>
+     <div id="readConfirm"></div>
+     <div class="teleWords" id="readWords" aria-live="off"></div>
+     <div class="teleHint">🎤 Mic එක ඔබලා උඩ answer එක හයියෙන් කියන්න. හරි වචනය කිව්වම ඒක <b style="color:#7ee8b8">කොළ පාට</b> වෙනවා. ඉවර වුනාම <b>✓ Check My Answer</b> ඔබන්න.</div>
+    </div>
+
     <div class="micRow">
      <button class="micBtn" id="micBtn" aria-label="Start speaking">🎤</button>
      <div class="micTxt"><b id="micTitle">Tap the mic &amp; speak</b><span id="micSub">Mic එක ඔබලා English වලින් උත්තර දෙන්න. ඉවර වුනාම ආයෙ ඔබන්න.</span></div>
@@ -371,7 +418,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <!-- CARDS -->
  <main id="viewCards" class="hidden">
   <button class="backBtn" data-home>← Back · ආපසු</button>
-  <div class="secHead"><div><h2>All 74 Questions &amp; Answers</h2><p>First Interview 24 + Supermarket Q&amp;A 50 — search කරන්න, උත්තරය බලන්න, අහන්න, practice කරන්න</p></div></div>
+  <div class="secHead"><div><h2>Questions &amp; Answers</h2><p>⭐ First Interview 24 මුලින්ම · Extra Supermarket 50 optional විතරයි</p></div></div>
   <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search question… උදා: service letter, passport, Shabbat, FIFO"></div>
   <div class="filterChips" id="filterChips"></div>
   <div class="qaList" id="qaList"></div>
@@ -489,6 +536,9 @@ var Q=[
 [73, "first", "How long will you stay? Will you complete the full contract and return home after?", "👤 Personal · කොච්චර කල් ඉන්නවද? Full contract එක ඉවර කරලා ගෙදර එනවද?", "I will stay for the full contract period. I will complete my contract and return home after it finishes.", "full contract|complete|return home|finishes", ""],
 [74, "first", "What salary do you expect?", "👤 Personal · බලාපොරොත්තු වෙන salary එක කීයද? (ඉවර වෙද්දි: Thank you. When will I know the result? කියලා අහන්නත් පුළුවන්)", "I expect the salary given by the company according to the contract and Israeli law. I am ready to work hard.", "salary|company|contract|law|work hard", ""]
 ].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|"),confirm:r[6]||""};});
+var FIRST_ORDER=[66,51,52,53,56,67,61,62,64,65,70,69,54,55,57,58,59,60,63,68,71,72,73,74];
+var TOP_IDS=FIRST_ORDER.slice(0,12);
+function stars(q){return q.cat!=="first"?"":(TOP_IDS.indexOf(q.id)>-1?"⭐⭐⭐":"⭐⭐");}
 function byId(id){return Q.filter(function(x){return x.id===id;})[0];}
 function displayId(q){return q.cat==="first"?"F"+(q.id-50):q.id;}
 function $(id){return document.getElementById(id);}
@@ -497,7 +547,7 @@ function modelHTML(q){return (q.confirm?'<span class="confirmChip">'+esc(q.confi
 
 /* ---------- Interviewer: layered, lifelike Sri Lankan character (animated SVG) ---------- */
 function personSVG(uid){
- var shelf='<div class="shelves" aria-hidden="true">';
+ var shelf='<span class="bokeh" style="width:90px;height:90px;left:6%;top:8%"></span><span class="bokeh" style="width:54px;height:54px;right:10%;top:16%"></span><span class="bokeh" style="width:130px;height:130px;right:-30px;bottom:18%;opacity:.5"></span><div class="shelves" aria-hidden="true">';
  for(var s=0;s<3;s++){shelf+='<div class="shelf">';for(var i=0;i<14;i++){var h=26+((i*13+s*7)%24);shelf+='<i style="height:'+h+'px"></i>';}shelf+='</div>';}
  shelf+='</div>';
  var g=function(n){return 'url(#'+n+'-'+uid+')';};
@@ -514,6 +564,8 @@ function personSVG(uid){
   '<radialGradient id="iris-'+uid+'" cx="42%" cy="38%" r="70%"><stop offset="0%" stop-color="#6b4429"/><stop offset="60%" stop-color="#3a2415"/><stop offset="100%" stop-color="#180d07"/></radialGradient>'+
   '<filter id="soft-'+uid+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>'+
   '<filter id="soft2-'+uid+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>'+
+  '<radialGradient id="cheek-'+uid+'" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e8b48c" stop-opacity=".55"/><stop offset="100%" stop-color="#e8b48c" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="hairShine-'+uid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6b4a33" stop-opacity="0"/><stop offset="50%" stop-color="#8a6547" stop-opacity=".65"/><stop offset="100%" stop-color="#6b4a33" stop-opacity="0"/></linearGradient>'+
  '</defs>'+
  /* hair mass behind shoulders */
  '<path d="M112 156 C104 74 148 34 200 34 C252 34 296 74 288 156 C293 236 283 302 262 344 L138 344 C117 302 107 236 112 156Z" fill="'+g('hair')+'"/>'+
@@ -545,7 +597,7 @@ function personSVG(uid){
   '<ellipse cx="117" cy="190" rx="15" ry="25" fill="'+g('skin')+'"/><ellipse cx="283" cy="190" rx="15" ry="25" fill="'+g('skin')+'"/>'+
   '<path d="M113 180 Q121 190 114 202 M287 180 Q279 190 286 202" fill="none" stroke="#7c4a2d" stroke-width="3" opacity=".6" stroke-linecap="round"/>'+
   '<circle cx="117" cy="220" r="4" fill="#f5b84c"/><circle cx="283" cy="220" r="4" fill="#f5b84c"/>'+
-  '<circle cx="117" cy="232" r="7.5" fill="none" stroke="#e8c37a" stroke-width="3.2"/><circle cx="283" cy="232" r="7.5" fill="none" stroke="#e8c37a" stroke-width="3.2"/>'+
+  '<g class="earring"><circle cx="117" cy="232" r="7.5" fill="none" stroke="#e8c37a" stroke-width="3.2"/><circle cx="114" cy="226" r="1.7" fill="#fff3cf"/></g><g class="earring"><circle cx="283" cy="232" r="7.5" fill="none" stroke="#e8c37a" stroke-width="3.2"/><circle cx="280" cy="226" r="1.7" fill="#fff3cf"/></g>'+
   '<path d="M200 56 C253 56 283 95 282 152 C281 197 269 237 245 263 C231 278 216 287 200 287 C184 287 169 278 155 263 C131 237 119 197 118 152 C117 95 147 56 200 56Z" fill="'+g('skin')+'"/>'+
   '<ellipse cx="133" cy="184" rx="17" ry="58" fill="#7c4a2d" opacity=".17" filter="'+g('soft')+'"/>'+
   '<ellipse cx="267" cy="184" rx="17" ry="58" fill="#7c4a2d" opacity=".13" filter="'+g('soft')+'"/>'+
@@ -601,7 +653,22 @@ function personSVG(uid){
    '<path d="M175 249 Q200 256 225 249" fill="none" stroke="#6e2a33" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>'+
   '</g>'+
   '<ellipse cx="200" cy="274" rx="13" ry="6" fill="#ffffff" opacity=".14" filter="'+g('soft')+'"/>'+
- '</g></svg>'+
+  /* lifelike detail pass: lashes, eyeshadow, skin texture shading, hair strands */
+  '<path d="M143 171 L136 166 M150 165 L145 158 M182 165 L188 158 M257 171 L264 166 M250 165 L255 158 M218 165 L212 158" stroke="#1d100a" stroke-width="2.6" stroke-linecap="round"/>'+
+  '<ellipse cx="166" cy="160" rx="24" ry="9" fill="#8a5636" opacity=".22" filter="'+g('soft2')+'"/><ellipse cx="234" cy="160" rx="24" ry="9" fill="#8a5636" opacity=".22" filter="'+g('soft2')+'"/>'+
+  '<ellipse cx="148" cy="206" rx="30" ry="19" fill="'+g('cheek')+'"/><ellipse cx="252" cy="206" rx="30" ry="19" fill="'+g('cheek')+'"/>'+
+  '<path d="M126 196 C130 232 144 258 164 272 M274 196 C270 232 256 258 236 272" fill="none" stroke="#7c4a2d" stroke-width="5" opacity=".16" stroke-linecap="round" filter="'+g('soft2')+'"/>'+
+  '<path d="M186 236 Q200 242 214 236" fill="none" stroke="#7c4a2d" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>'+
+  '<path d="M132 112 C148 76 184 60 220 66 M124 146 C130 102 158 74 196 68 M276 146 C270 102 242 74 204 68" fill="none" stroke="'+g('hairShine')+'" stroke-width="7" opacity=".5" stroke-linecap="round"/>'+
+  '<path d="M140 92 C128 130 126 180 134 228 M260 92 C272 130 274 180 266 228 M158 76 C146 104 142 136 146 166 M242 76 C254 104 258 136 254 166" fill="none" stroke="#54382a" stroke-width="2" opacity=".55" stroke-linecap="round"/>'+
+  '<path d="M146 128 Q138 158 144 188 M254 128 Q262 158 256 188" fill="none" stroke="#2b1d15" stroke-width="3" opacity=".65" stroke-linecap="round"/>'+
+  '<circle cx="158" cy="222" r="1.4" fill="#7c4a2d" opacity=".35"/><circle cx="168" cy="228" r="1.2" fill="#7c4a2d" opacity=".3"/><circle cx="242" cy="222" r="1.4" fill="#7c4a2d" opacity=".35"/><circle cx="232" cy="228" r="1.2" fill="#7c4a2d" opacity=".3"/>'+
+ '</g>'+
+ /* fabric folds, stitching, badge text over torso */
+ '<path d="M96 420 C110 448 116 466 118 480 M304 420 C290 448 284 466 282 480 M150 356 C146 400 144 440 146 480 M250 356 C254 400 256 440 254 480" fill="none" stroke="#061e2e" stroke-width="4" opacity=".35" stroke-linecap="round"/>'+
+ '<path d="M178 322 L200 392 L184 476 M222 322 L200 392 L216 476" fill="none" stroke="#7fb6d4" stroke-width="1.8" stroke-dasharray="5 5" opacity=".55"/>'+
+ '<text x="281" y="427" text-anchor="middle" font-size="8.5" font-weight="700" fill="#33566b" font-family="sans-serif">NIMALA</text>'+
+ '</svg>'+
  '<div class="statusPill"><span class="dot"></span><span class="statusTxt">Ready · සූදානම්</span></div>'+
  '<div class="namePlate"><b>Ms. Nimala</b><span>Interviewer · සම්මුඛ පරීක්ෂක</span></div>'+
  '<div class="pip" id="pip-'+uid+'"><video autoplay playsinline muted></video><span>You · ඔයා</span></div>';
@@ -620,33 +687,44 @@ function setStage(state,label){
 var store={best:{},attempts:{}};
 try{var saved=localStorage.getItem("israelInterviewV1");if(saved)store=JSON.parse(saved);}catch(e){}
 function saveStore(){try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
-function weakIds(){return Q.filter(function(q){return store.best[q.id]!=null&&store.best[q.id]<60;}).map(function(q){return q.id;});}
+function weakIds(){return Q.filter(function(q){return q.cat==="first"&&store.best[q.id]!=null&&store.best[q.id]<60;}).map(function(q){return q.id;});}
+function firstQs(){return FIRST_ORDER.map(byId);}
 function renderHome(){
- var done=Q.filter(function(q){return store.best[q.id]!=null;}).length;
- var vals=Q.map(function(q){return store.best[q.id];}).filter(function(v){return v!=null;});
+ var done=firstQs().filter(function(q){return store.best[q.id]!=null;}).length;
+ var vals=firstQs().map(function(q){return store.best[q.id];}).filter(function(v){return v!=null;});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length):null;
- $("statDone").textContent=done+"/"+Q.length;
+ $("statDone").textContent=done+"/24";
  $("statAvg").textContent=avg==null?"—":avg+"%";
  $("statWeak").textContent=weakIds().length;
- var pct=Math.round(done/Q.length*100);
+ var pct=Math.round(done/24*100);
  $("ringPct").textContent=pct+"%";
  $("ring").style.strokeDashoffset=String(427-(427*pct/100));
- $("catGrid").innerHTML=Object.keys(CATS).map(function(k){
+ var topDone=TOP_IDS.filter(function(id){return store.best[id]!=null;}).length;
+ $("catGrid").innerHTML=
+  '<button class="glass cat catFirst" data-top="1"><span class="startBadge">⭐⭐⭐ START HERE · මුලින්ම මේක</span><br><span class="ic">🎤</span><b>අනිවාර්ය 12 විතරක්</b><span>අනිවාර්යයෙන්ම වගේ අහන ප්‍රශ්න 12 · answer බලගෙන mic එකෙන් කියන්න · '+topDone+'/12 done</span><span class="bar"><i style="width:'+(topDone/12*100)+'%"></i></span></button>'+
+  '<button class="glass cat" data-cat="first"><span class="ic">⭐</span><b>First Interview සම්පූර්ණ 24</b><span>Service letter, වෙන job එකක්, personal ප්‍රශ්න · '+done+'/24 done</span><span class="bar"><i style="width:'+(done/24*100)+'%"></i></span></button>';
+ $("extraCatGrid").innerHTML=Object.keys(CATS).filter(function(k){return k!=="first";}).map(function(k){
   var qs=Q.filter(function(q){return q.cat===k;});
   var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
-  var first=k==="first";
-  return '<button class="glass cat'+(first?" catFirst":"")+'" data-cat="'+k+'">'+(first?'<span class="startBadge">⭐ START HERE · මුලින්ම මේක</span><br>':"")+'<span class="ic">'+CATS[k].icon+'</span><b>'+CATS[k].name+'</b><span>'+CATS[k].si+' · '+qs.length+' questions · '+d+' done'+(first?" · Service letter, වෙන job එකක්, personal ප්‍රශ්න":"")+'</span><span class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></span></button>';
+  return '<button class="glass cat" data-cat="'+k+'"><span class="ic">'+CATS[k].icon+'</span><b>'+CATS[k].name+'</b><span>'+CATS[k].si+' · '+qs.length+' questions · '+d+' done</span><span class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></span></button>';
  }).join("");
- $("catBars").innerHTML=Object.keys(CATS).map(function(k){
-  var qs=Q.filter(function(q){return q.cat===k;});
-  var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
-  return '<div><label><span>'+CATS[k].icon+' '+CATS[k].name+'</span><span>'+d+'/'+qs.length+'</span></label><div class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></div></div>';
- }).join("");
+ var extraQs=Q.filter(function(q){return q.cat!=="first";});
+ var extraDone=extraQs.filter(function(q){return store.best[q.id]!=null;}).length;
+ $("catBars").innerHTML=
+  '<div><label><span>⭐⭐⭐ අනිවාර්ය 12</span><span>'+topDone+'/12</span></label><div class="bar"><i style="width:'+(topDone/12*100)+'%"></i></div></div>'+
+  '<div><label><span>⭐ First Interview 24</span><span>'+done+'/24</span></label><div class="bar"><i style="width:'+(done/24*100)+'%"></i></div></div>'+
+  '<div><label><span>Extra Supermarket 50 (optional)</span><span>'+extraDone+'/50</span></label><div class="bar"><i style="width:'+(extraDone/50*100)+'%"></i></div></div>';
  var weak=weakIds();
  $("continueRow").innerHTML=weak.length?'<button class="btn btnGold btnSmall" id="continueWeak">🔁 Continue: retry '+weak.length+' weak question'+(weak.length>1?"s":"")+' · දුර්වල ප්‍රශ්න ආයෙ කරන්න</button>':"";
  var cw=$("continueWeak");if(cw)cw.onclick=function(){startSession(weak.slice(),"practice","Weak Questions");};
  Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){
-  b.onclick=function(){startSession(Q.filter(function(q){return q.cat===b.dataset.cat;}).map(function(q){return q.id;}),"practice",CATS[b.dataset.cat].name);};
+  b.onclick=function(){
+   if(b.dataset.cat==="first")startSession(FIRST_ORDER.slice(),"practice","First Interview");
+   else startSession(Q.filter(function(q){return q.cat===b.dataset.cat;}).map(function(q){return q.id;}),"practice",CATS[b.dataset.cat].name);
+  };
+ });
+ Array.prototype.forEach.call(document.querySelectorAll("[data-top]"),function(b){
+  b.onclick=function(){startSession(TOP_IDS.slice(),"practice","⭐⭐⭐ අනිවාර්ය 12");};
  });
 }
 
@@ -821,12 +899,97 @@ if(window.speechSynthesis){
  try{speechSynthesis.addEventListener("voiceschanged",loadVoices);}catch(e){speechSynthesis.onvoiceschanged=loadVoices;}
 }
 
+/* ---------- Read & Speak teleprompter ---------- */
+var readAlong=true,readWordsArr=[],readMatched={};
+var NUMWORDS={zero:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10",eleven:"11",twelve:"12",thirteen:"13",fourteen:"14",fifteen:"15",sixteen:"16",seventeen:"17",eighteen:"18",nineteen:"19",twenty:"20",thirty:"30",forty:"40",fifty:"50",sixty:"60",seventy:"70",eighty:"80",ninety:"90",hundred:"100"};
+function normWord(w){
+ w=String(w).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]/g,"");
+ var expand={dont:"do not",cant:"cannot",wont:"will not",im:"i am",ive:"i have",ill:"i will",id:"i would",youre:"you are",thats:"that is",its:"it is"};
+ if(expand[w])return expand[w];
+ return NUMWORDS[w]||w;
+}
+function spokenWords(text){
+ var out=[];
+ String(text||"").split(/\s+/).forEach(function(w){normWord(w).split(" ").forEach(function(x){if(x)out.push(x);});});
+ return out;
+}
+function buildReadWords(q){
+ var inBracket=false;
+ readWordsArr=q.model.split(/\s+/).filter(Boolean).map(function(raw){
+  var starts=raw.indexOf("[")>-1,ends=raw.indexOf("]")>-1;
+  var optional=inBracket||starts;
+  if(starts&&!ends)inBracket=true;
+  if(ends)inBracket=false;
+  var clean=raw.replace(/[\[\]]/g,"");
+  var norm=normWord(clean);
+  var numeric=/^[0-9]+$/.test(norm);
+  return {raw:raw,norm:norm,required:!!norm&&!optional&&!numeric,optional:optional||numeric};
+ });
+ readMatched={};
+}
+function readProgress(){
+ var req=readWordsArr.filter(function(w){return w.required;});
+ if(!req.length)return 100;
+ var hit=req.filter(function(w,i){return readMatched[readWordsArr.indexOf(w)];}).length;
+ /* indexOf above is O(n^2) on a short answer — fine, but count directly: */
+ hit=0;readWordsArr.forEach(function(w,i){if(w.required&&readMatched[i])hit++;});
+ return Math.round(hit/req.length*100);
+}
+function updateReadHighlight(){
+ if(!session)return;
+ var q=curQ();if(!q)return;
+ if(!readWordsArr.length)buildReadWords(q);
+ var spoken=spokenWords($("answer").value);
+ readMatched={};
+ var ptr=0;
+ spoken.forEach(function(sw){
+  for(var look=0;look<5&&ptr+look<readWordsArr.length;look++){
+   var idx=ptr+look,w=readWordsArr[idx];
+   if(!w.required){continue;}
+   if(w.norm===sw||(w.norm.length>4&&sw.length>4&&(w.norm.indexOf(sw)===0||sw.indexOf(w.norm)===0))){
+    readMatched[idx]=true;ptr=idx+1;return;
+   }
+  }
+ });
+ var pct=readProgress();
+ var nextIdx=-1;
+ readWordsArr.forEach(function(w,i){if(nextIdx<0&&w.required&&!readMatched[i])nextIdx=i;});
+ $("readWords").innerHTML=readWordsArr.map(function(w,i){
+  var cls="rw"+(readMatched[i]?" done":"")+(i===nextIdx?" current":"")+(w.optional?" optional":"");
+  return '<span class="'+cls+'" data-rw="'+i+'">'+esc(w.raw)+'</span>';
+ }).join(" ");
+ $("readPct").textContent=pct+"% කියලා ඉවරයි";
+ $("readBar").style.width=pct+"%";
+ var cur=$("readWords").querySelector(".rw.current");
+ if(cur){
+  var box=$("readWords");
+  box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2);
+ }
+ return pct;
+}
+function renderReadAlong(){
+ var q=session?curQ():null;
+ $("readToggle").setAttribute("aria-pressed",readAlong?"true":"false");
+ $("readToggleSub").textContent=readAlong
+  ?"Answer එක පේනවා — mic එක ඔබලා ඒක බලගෙන හයියෙන් කියන්න. කියන වචන කොළ පාට වෙනවා."
+  :"Real test mode — answer එක පේන්නේ නෑ. ඔයාම මතකයෙන් කියන්න, ඉවර වුනාම answer එක පෙන්නනවා.";
+ $("readCard").classList.toggle("hidden",!readAlong||!q);
+ if(readAlong&&q){
+  buildReadWords(q);
+  $("readConfirm").innerHTML=q.confirm?'<span class="confirmChip">'+esc(q.confirm)+'</span>':"";
+  updateReadHighlight();
+ }
+}
+$("readToggle").onclick=function(){readAlong=!readAlong;renderReadAlong();};
+$("answer").addEventListener("input",function(){if(readAlong)updateReadHighlight();});
+
 /* ---------- Session ---------- */
 var session=null,timerInt=null,sessionStart=0,qStart=0;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function fmtTime(s){return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
 function startSession(ids,mode,title){
  session={ids:ids,idx:0,mode:mode,title:title,results:[],answered:false};
+ readAlong=(mode!=="real");
  sessionStart=Date.now();
  show("viewRoom");
  $("hintBtn").classList.toggle("hidden",mode!=="practice");
@@ -848,7 +1011,7 @@ function loadQuestion(speakIt){
  var q=curQ();if(!q)return finishSession();
  session.answered=false;qStart=Date.now();
  $("qMetaLeft").textContent=(session.mode==="real"?"Real Interview · ":"")+session.title+" — Question "+(session.idx+1)+" of "+session.ids.length+"  ("+(q.cat==="first"?"":"Q")+displayId(q)+")";
- $("qCat").textContent=CATS[q.cat].icon+" "+CATS[q.cat].name;
+ $("qCat").textContent=(stars(q)?stars(q)+" ":"")+CATS[q.cat].icon+" "+CATS[q.cat].name;
  $("qProgress").style.width=(session.idx/session.ids.length*100)+"%";
  $("qText").textContent=q.q;
  $("qSi").textContent=q.si;
@@ -857,6 +1020,7 @@ function loadQuestion(speakIt){
  $("firstNote").classList.toggle("hidden",q.cat!=="first");
  $("hintBox").innerHTML="💡 <b>Hint:</b> use words like — "+esc(q.keys.slice(0,4).join(", "))+" …<br>මේ වචන උත්තරේට දාන්න උත්සාහ කරන්න.";
  $("answer").value="";$("feedbackBox").innerHTML="";$("micMsg").innerHTML="";
+ renderReadAlong();
  $("submitBtn").disabled=false;$("submitBtn").style.opacity="1";
  setMicUI(false);
  if(speakIt)speak(q.q,0.95);
@@ -899,8 +1063,13 @@ $("submitBtn").onclick=function(){
  var q=curQ();
  var covered=q.keys.filter(function(k){return keyHit(ans,k);});
  var missed=q.keys.filter(function(k){return covered.indexOf(k)<0;});
- var score=Math.round(covered.length/q.keys.length*100);
- if(ans.split(/\s+/).length>=6&&score<20)score=20;
+ var score;
+ if(readAlong){
+  score=updateReadHighlight();
+ }else{
+  score=Math.round(covered.length/q.keys.length*100);
+  if(ans.split(/\s+/).length>=6&&score<20)score=20;
+ }
  /* No setTimeout before speaking: feedback is rendered and spoken
     synchronously inside this tap, or iOS Safari may stay silent. */
   store.attempts[q.id]=(store.attempts[q.id]||0)+1;
@@ -916,8 +1085,9 @@ $("submitBtn").onclick=function(){
   var color=score>=60?"#5eeaa9":score>=40?"var(--gold2)":"#ff9b9b";
   $("feedbackBox").innerHTML='<div class="feedback">'+
    '<div class="scoreRow"><div class="scoreNum" style="color:'+color+'">'+score+'%</div><div><b>'+praise+'</b><p>'+si+'</p></div></div>'+
-   (covered.length?'<div class="chipLbl">✓ You said · ඔයා කිව්වා</div><div class="chips">'+covered.map(function(k){return '<span class="chip ok">✓ '+esc(k)+'</span>';}).join("")+'</div>':"")+
-   (missed.length?'<div class="chipLbl">＋ Add these · මේවා එකතු කරන්න</div><div class="chips">'+missed.map(function(k){return '<span class="chip miss">＋ '+esc(k)+'</span>';}).join("")+'</div>':"")+
+   (readAlong?'<div class="chipLbl">📖 Answer එකෙන් '+score+'% ක් හරියට කියලා තියෙනවා · '+(score>=80?"නියමයි! තව පාරක් කියලා මතක තියාගන්න.":score>=50?"හොඳයි! කොළ පාට නොවුණු වචන බලලා ආයෙ කියන්න.":"බය වෙන්න එපා — answer එක හෙමින් බලගෙන ආයෙ කියන්න.")+'</div>':"")+
+   (!readAlong&&covered.length?'<div class="chipLbl">✓ You said · ඔයා කිව්වා</div><div class="chips">'+covered.map(function(k){return '<span class="chip ok">✓ '+esc(k)+'</span>';}).join("")+'</div>':"")+
+   (!readAlong&&missed.length?'<div class="chipLbl">＋ Add these · මේවා එකතු කරන්න</div><div class="chips">'+missed.map(function(k){return '<span class="chip miss">＋ '+esc(k)+'</span>';}).join("")+'</div>':"")+
    '<div class="chipLbl">Model answer · හරි උත්තරය</div><div class="model">'+modelHTML(q)+'</div>'+
    '<div class="row"><button class="btn btnGold btnSmall" id="listenModel">🔊 Listen to Model Answer</button>'+
    '<button class="btn btnGhost btnSmall" id="tryAgain">🔁 Try Again</button>'+
@@ -926,7 +1096,9 @@ $("submitBtn").onclick=function(){
   $("tryAgain").onclick=function(){
    session.results.pop();session.answered=false;
    $("feedbackBox").innerHTML="";$("answer").value="";
-   setStage("","Your turn · ඔයාගේ වාරය");$("answer").focus();
+   renderReadAlong();
+   setStage("","Your turn · ඔයාගේ වාරය");
+   $("readCard").scrollIntoView({behavior:"smooth",block:"center"});
   };
   $("nextBtn").onclick=nextQ;
   speak(praise,0.95);
@@ -1078,6 +1250,7 @@ function startRecognition(){
    else interim+=t;
   }
   $("answer").value=((baseText?baseText+" ":"")+finalText+interim).trim();
+  if(readAlong)updateReadHighlight();
  };
  recog.onerror=function(ev){
   var code=ev.error||"unknown";
@@ -1335,9 +1508,9 @@ function stopAll(){
 }
 
 /* ---------- Flashcards ---------- */
-var activeFilter="all";
+var activeFilter="first";
 function renderFilters(){
- var items=[["all","All "+Q.length]].concat(Object.keys(CATS).map(function(k){return[k,CATS[k].icon+" "+CATS[k].name];}));
+ var items=[["first","⭐ First 24"],["top","⭐⭐⭐ අනිවාර්ය 12"],["extra","Extra Supermarket 50 (optional)"]].concat(Object.keys(CATS).filter(function(k){return k!=="first";}).map(function(k){return[k,CATS[k].icon+" "+CATS[k].name];}));
  $("filterChips").innerHTML=items.map(function(it){
   return '<button class="fchip'+(activeFilter===it[0]?" on":"")+'" data-f="'+it[0]+'">'+it[1]+'</button>';
  }).join("");
@@ -1348,14 +1521,17 @@ function renderFilters(){
 function renderCards(){
  var term=$("search").value.trim().toLowerCase();
  var list=Q.filter(function(q){
-  if(activeFilter!=="all"&&q.cat!==activeFilter)return false;
+  if(activeFilter==="top"&&TOP_IDS.indexOf(q.id)<0)return false;
+  else if(activeFilter==="extra"&&q.cat==="first")return false;
+  else if(activeFilter!=="top"&&activeFilter!=="extra"&&q.cat!==activeFilter)return false;
   if(!term)return true;
   return (q.q+" "+q.si+" "+q.model+" "+CATS[q.cat].name).toLowerCase().indexOf(term)>-1;
  });
+ if(activeFilter==="first"||activeFilter==="top")list.sort(function(a,b){return FIRST_ORDER.indexOf(a.id)-FIRST_ORDER.indexOf(b.id);});
  $("noResults").classList.toggle("hidden",list.length>0);
  $("qaList").innerHTML=list.map(function(q){
   var best=store.best[q.id];
-  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+displayId(q)+'</span><div><h3>'+esc(q.q)+'</h3><div class="si">'+esc(q.si)+' · '+CATS[q.cat].icon+' '+CATS[q.cat].name+'</div></div>'+
+  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+displayId(q)+'</span><div><h3>'+(stars(q)?'<span class="starTag">'+stars(q)+'</span> ':"")+esc(q.q)+'</h3><div class="si">'+esc(q.si)+' · '+CATS[q.cat].icon+' '+CATS[q.cat].name+'</div></div>'+
   (best!=null?'<span class="best">Best '+best+'%</span>':"")+'</div>'+
   '<div class="model hidden" id="model-'+q.id+'">'+modelHTML(q)+'</div>'+
   '<div class="row"><button class="btn btnGhost btnSmall" data-reveal="'+q.id+'">👁 Show Answer</button>'+
@@ -1376,19 +1552,22 @@ $("search").addEventListener("input",renderCards);
 
 /* ---------- Home actions ---------- */
 function realInterviewIds(){
- /* Preliminary style: mostly First Interview + General, one light
-    customer/teamwork question, no deep FIFO/POS technical questions. */
- var first=shuffle(Q.filter(function(q){return q.cat==="first"&&q.id!==66;}).map(function(q){return q.id;})).slice(0,6);
- var general=shuffle(Q.filter(function(q){return q.cat==="general";}).map(function(q){return q.id;})).slice(0,2);
- var light=shuffle(Q.filter(function(q){return q.cat==="customer"||q.cat==="teamwork";}).map(function(q){return q.id;})).slice(0,1);
- return [66].concat(shuffle(first.concat(general).concat(light)));
+ /* Real first interview: 10 questions, First Interview 24 only,
+    tell-me-about-yourself first, weighted to ⭐⭐⭐. */
+ var top=shuffle(TOP_IDS.filter(function(id){return id!==66;})).slice(0,6);
+ var rest=shuffle(FIRST_ORDER.filter(function(id){return TOP_IDS.indexOf(id)<0;})).slice(0,3);
+ return [66].concat(shuffle(top.concat(rest)));
 }
 $("startReal").onclick=function(){startSession(realInterviewIds(),"real","Real Interview");};
 $("againReal").onclick=function(){startSession(realInterviewIds(),"real","Real Interview");};
 Array.prototype.forEach.call(document.querySelectorAll(".startFirstBtn"),function(b){
- b.onclick=function(){startSession(Q.filter(function(q){return q.cat==="first";}).map(function(q){return q.id;}),"practice","First Interview");};
+ b.onclick=function(){startSession(FIRST_ORDER.slice(),"practice","First Interview");};
 });
-$("openCards").onclick=function(){renderFilters();renderCards();show("viewCards");};
+Array.prototype.forEach.call(document.querySelectorAll(".startTopBtn"),function(b){
+ b.onclick=function(){startSession(TOP_IDS.slice(),"practice","⭐⭐⭐ අනිවාර්ය 12");};
+});
+$("openCards").onclick=function(){activeFilter="first";renderFilters();renderCards();show("viewCards");};
+$("openExtraCards").onclick=function(){activeFilter="extra";renderFilters();renderCards();show("viewCards");};
 $("resetProgress").onclick=function(){
  store={best:{},attempts:{}};saveStore();renderHome();
 };
