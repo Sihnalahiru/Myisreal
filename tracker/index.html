@@ -121,10 +121,49 @@ body[data-theme="emerald"]{background:radial-gradient(800px 480px at 85% -10%,#0
 body[data-theme="emerald"] .iconBox{background:linear-gradient(135deg,rgba(62,242,192,.32),rgba(62,242,192,.14));border-color:rgba(62,242,192,.5);color:#c9fff0}
 @media(max-width:380px){#heroLottie{flex-basis:104px;width:104px;height:104px}}
 
+
+/* ===== UI/UX v3: app tabs, focus card, ring, filters ===== */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+#miniBar{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:40;display:flex;justify-content:space-between;gap:10px;align-items:center;max-width:560px;margin:0 auto 14px;padding:11px 16px;border-radius:999px;background:rgba(10,28,64,.72);border:1px solid var(--line);backdrop-filter:blur(16px);font-size:14px}
+body[data-theme="sky"] #miniBar{background:rgba(255,255,255,.82)}
+#miniCount{color:var(--cyan);font-weight:900}
+#miniPct{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:900;padding:4px 10px;border-radius:999px}
+[data-tab]{display:none}
+[data-tab].tabShow{display:block;animation:fadeUp .45s both}
+button[data-tab].tabShow{display:block;width:100%}
+div.footer[data-tab].tabShow{display:block}
+#bottomNav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;max-width:536px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;border-radius:26px;background:rgba(8,22,52,.86);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+body[data-theme="sky"] #bottomNav{background:rgba(255,255,255,.9)}
+#bottomNav button{position:relative;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800;padding:8px 2px;border-radius:18px;cursor:pointer}
+#bottomNav button span{display:block;font-size:22px;margin-bottom:2px}
+#bottomNav button.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;box-shadow:0 8px 22px rgba(47,123,255,.4)}
+#bottomNav em{position:absolute;top:4px;right:10px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-style:normal;font-weight:900;display:grid;place-items:center}
+#bottomNav em:empty{display:none}
+.nextUp{border-color:rgba(255,201,77,.55);background:linear-gradient(135deg,rgba(255,201,77,.16),rgba(47,123,255,.14))}
+.nextLabel{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--gold)}
+#nextTitle{font-size:24px;font-weight:900;margin-top:6px;line-height:1.25}
+.progressFlex{display:flex;gap:16px;align-items:center;margin-top:12px}
+.ring{flex:0 0 104px;width:104px;height:104px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+.ringBg{stroke:rgba(255,255,255,.14)}
+body[data-theme="sky"] .ringBg{stroke:rgba(11,42,74,.14)}
+.ringFg{stroke:url(#ringGrad);stroke:#2ee59d;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .6s}
+.filterRow{display:flex;gap:8px;margin:6px 0 4px}
+.chip{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--muted);font:inherit;font-weight:800;font-size:14px;padding:10px;border-radius:999px;cursor:pointer}
+.chip.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border-color:transparent}
+.item.hideItem{display:none}
+.item.highlight{outline:3px solid var(--gold);outline-offset:2px}
+.hero{margin-top:2px}
+h1{font-size:34px}
+.card{border-radius:28px}
+.item{border-radius:20px;padding:15px}
+
+#celebration:not(.tabShow){display:none!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 </head>
 <body>
+<header id="miniBar"><span>🇮🇱 <b>Israel Tracker</b></span><span id="miniCount">--</span><span id="miniPct">0%</span></header>
 <main class="wrap">
   <div class="orb a"></div><div class="orb b"></div>
   <div class="hero"><div class="heroText">
@@ -133,7 +172,7 @@ body[data-theme="emerald"] .iconBox{background:linear-gradient(135deg,rgba(62,24
   <p class="sub">Lahiru, oyata puluwan! 💪 Documents, grooming, countdown saha reminders ekama thanaka.</p>
   </div><div id="heroLottie" aria-hidden="true"></div></div>
 
-  <section class="card">
+  <section class="card" data-tab="home">
     <div class="count" aria-label="Countdown">
       <div class="num"><b id="d">--</b><small>Days</small></div>
       <div class="num"><b id="h">--</b><small>Hours</small></div>
@@ -146,24 +185,31 @@ body[data-theme="emerald"] .iconBox{background:linear-gradient(135deg,rgba(62,24
     <a href="https://www.google.com/maps/search/?api=1&query=Sri+Lanka+Bureau+of+Foreign+Employment+Yayawatta+Godigamuwa+Tangalle" target="_blank" rel="noopener"><button class="btn ghost">🗺️ Map eke balanna</button></a>
   </section>
 
-  <section class="card">
+  <section class="card" data-tab="home">
     <div class="progressTop"><div><h2>Ready da?</h2><div class="hint" style="margin:0" id="progressText">Pending items thiyenawa</div></div><b id="pct">0%</b></div>
-    <div class="bar"><i id="barFill"></i></div>
+    <div class="progressFlex"><svg class="ring" viewBox="0 0 120 120"><circle class="ringBg" cx="60" cy="60" r="52"/><circle class="ringFg" id="ringFg" cx="60" cy="60" r="52"/></svg><div style="flex:1"><div class="bar"><i id="barFill"></i></div><div class="hint" style="margin:10px 0 0">Documents + grooming dekama ekathu karala progress eka.</div></div></div>
   </section>
 
-  <section class="card encourage">
+  <section class="card encourage" data-tab="home">
     <div style="font-size:30px">🌟</div>
     <div id="encourageMsg">Lahiru, oyata puluwan!</div>
     <div id="milestone">Ekak ekak ready karamu. Podi step ekak unath progress ekak.</div>
   </section>
 
-  <section class="card" id="celebration">
+  <section class="card nextUp" data-tab="home">
+    <div class="nextLabel">▶️ NEXT UP — DAN KARANNA ONA EKA</div>
+    <div id="nextTitle">Documents check karanna</div>
+    <div id="nextSub" class="hint" style="margin:4px 0 10px">Pending item ekak thorala ready karamu.</div>
+    <button class="btn primary" id="nextBtn">Eka karanna yamu →</button>
+  </section>
+
+  <section class="card" id="celebration" data-tab="home">
     <div id="celebrationLottie"></div>
     <h2>Okkoma Ready! 🎉</h2>
     <p class="hint">Documents, grooming, attire okkoma complete. Dan confidence eken interview ekata yanna, Lahiru!</p>
   </section>
 
-  <section class="card">
+  <section class="card" data-tab="alerts">
     <h2>🎨 Theme Eka Thoranna</h2>
     <p class="hint">Oyata kamathi premium look eka select karanna. Theme eka save wenawa.</p>
     <div class="themeRow">
@@ -174,7 +220,7 @@ body[data-theme="emerald"] .iconBox{background:linear-gradient(135deg,rgba(62,24
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" data-tab="alerts">
     <h2>🔔 Push Notifications</h2>
     <p class="hint">Issella app eka Home Screen ekata add karala, eken open karala notifications ON karanna. iPhone eke push wada karanne installed PWA ekata.</p>
     <button class="btn primary" id="notifyBtn">Notifications ON karanna</button>
@@ -184,7 +230,7 @@ body[data-theme="emerald"] .iconBox{background:linear-gradient(135deg,rgba(62,24
     <div class="reminder"><div>⏰</div><div><b>Wed 16 Dec • 5.30 a.m.</b><small>Interview morning final check, Tangalle yanna</small></div></div>
   </section>
 
-  <section class="card">
+  <section class="card" data-tab="alerts">
     <h2>📱 PWA App eka Install karanna</h2>
     <p class="hint" id="installHint">Safari eken me steps tika karanna:</p>
     <ol class="steps">
@@ -195,21 +241,27 @@ body[data-theme="emerald"] .iconBox{background:linear-gradient(135deg,rgba(62,24
     </ol>
   </section>
 
-  <section class="card">
+  <section class="card" data-tab="docs">
     <h2>🗂️ Documents Checklist</h2>
     <p class="hint">Item eka tap kalama <b>Pending → Ready</b> wenawa. Originals + copies dekama file ekata danna. Adaala nathi conditional item ekak nam ayeth tap karala <b>N/A</b> karanna.</p>
-    <div id="docs"></div>
+    <div class="filterRow" data-filter-for="docs"><button class="chip active" data-f="all">All</button><button class="chip" data-f="pending">Pending</button><button class="chip" data-f="ready">Ready</button></div><div id="docs"></div>
   </section>
 
-  <section class="card">
+  <section class="card" data-tab="grooming">
     <h2>✂️ Grooming &amp; Attire</h2>
     <p class="hint">15 Dec ra wenakota me tika iwara karaganna. Ethakota 16 Dec ude final check eka witharai.</p>
-    <div id="grooming"></div>
+    <div class="filterRow" data-filter-for="grooming"><button class="chip active" data-f="all">All</button><button class="chip" data-f="pending">Pending</button><button class="chip" data-f="ready">Ready</button></div><div id="grooming"></div>
   </section>
 
-  <button class="btn gold" id="shareBtn">📤 Tracker eka share karanna</button>
-  <div class="footer">Offline wada karanawa • Checklist eka phone eke save wenawa<br>Good luck, Lahiru! 💪</div>
+  <button class="btn gold" id="shareBtn" data-tab="alerts">📤 Tracker eka share karanna</button>
+  <div class="footer" data-tab="home">Offline wada karanawa • Checklist eka phone eke save wenawa<br>Good luck, Lahiru! 💪</div>
 </main>
+<nav id="bottomNav">
+  <button data-go="home" class="active"><span>🏠</span>Home</button>
+  <button data-go="docs"><span>🗂️</span>Docs <em id="docsBadge"></em></button>
+  <button data-go="grooming"><span>✂️</span>Grooming <em id="groomBadge"></em></button>
+  <button data-go="alerts"><span>🔔</span>Alerts</button>
+</nav>
 <div id="confetti" aria-hidden="true"></div>
 
 <script>
@@ -402,6 +454,60 @@ premiumProgress();
 document.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>{
   setTimeout(()=>{premiumProgress();if(el.classList.contains('ready'))burst(false)},30);
 }));
+
+
+/* ===== UI/UX v3 logic ===== */
+let currentTab='home';
+function goTab(name){
+  currentTab=name;
+  document.querySelectorAll('[data-tab]').forEach(el=>el.classList.toggle('tabShow',el.dataset.tab===name));
+  document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.go===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(navigator.vibrate)navigator.vibrate(8);
+}
+document.querySelectorAll('#bottomNav button').forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+goTab('home');
+
+/* filters */
+document.querySelectorAll('.filterRow').forEach(row=>{
+  row.querySelectorAll('.chip').forEach(chip=>chip.onclick=()=>{
+    row.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));chip.classList.add('active');
+    const f=chip.dataset.f;
+    document.querySelectorAll('#'+row.dataset.filterFor+' .item').forEach(item=>{
+      const show=f==='all'||(f==='ready'&&item.classList.contains('ready'))||(f==='pending'&&!item.classList.contains('ready')&&!item.classList.contains('na'));
+      item.classList.toggle('hideItem',!show);
+    });
+  });
+});
+
+/* next-up + badges + ring + mini bar */
+function refreshUX(){
+  const all=[...DOCS.map(x=>[...x,'docs']),...GROOMING.map(x=>[...x,'grooming'])];
+  const pending=all.filter(([id])=>!state[id]);
+  const next=pending[0];
+  const title=document.getElementById('nextTitle'),sub=document.getElementById('nextSub'),btn=document.getElementById('nextBtn');
+  if(next){title.textContent=next[1];sub.textContent=next[2]+' • Thawa pending '+pending.length+'k thiyenawa.';btn.textContent='Eka karanna yamu →';btn.disabled=false;
+    btn.onclick=()=>{goTab(next[4]);setTimeout(()=>{
+      const items=document.querySelectorAll('#'+next[4]+' .item');
+      const list=next[4]==='docs'?DOCS:GROOMING;
+      const el=items[list.findIndex(x=>x[0]===next[0])];
+      if(el){el.classList.remove('hideItem');el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('highlight');setTimeout(()=>el.classList.remove('highlight'),2200)}
+    },80)}}
+  else{title.textContent='Okkoma Ready! 🎉';sub.textContent='Dan confidence eken interview ekata yanna, Lahiru!';btn.textContent='🏠 Home';btn.onclick=()=>goTab('home')}
+  const dp=DOCS.filter(([id])=>!state[id]).length,gp=GROOMING.filter(([id])=>!state[id]).length;
+  document.getElementById('docsBadge').textContent=dp||'';
+  document.getElementById('groomBadge').textContent=gp||'';
+  const pct=parseInt(document.getElementById('pct').textContent)||0;
+  document.getElementById('ringFg').style.strokeDashoffset=(326.7*(1-pct/100)).toFixed(1);
+  document.getElementById('miniPct').textContent=pct+'%';
+}
+function refreshMini(){
+  const diff=Math.max(0,TARGET-Date.now());
+  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000);
+  document.getElementById('miniCount').textContent='⏳ '+d+'d '+h+'h '+m+'m';
+}
+refreshUX();refreshMini();setInterval(refreshMini,30000);
+document.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>setTimeout(refreshUX,60)));
 
 </script>
 </body>
