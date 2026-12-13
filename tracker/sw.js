@@ -1,5 +1,5 @@
-const CACHE = 'israel-interview-tracker-v6';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './lottie/hero.json', './lottie/confetti.json', './lottie/celebration.json'];
+const CACHE = 'israel-interview-tracker-v7';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-v3.svg', './lottie/hero.json', './lottie/confetti.json', './lottie/celebration.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
