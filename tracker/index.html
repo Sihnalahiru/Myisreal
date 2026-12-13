@@ -159,6 +159,34 @@ h1{font-size:34px}
 .item{border-radius:20px;padding:15px}
 
 #celebration:not(.tabShow){display:none!important}
+
+/* ===== Guaranteed visible animations v4 ===== */
+.heroFallback{width:100%;height:100%;overflow:visible}
+.hfRing{fill:none;stroke-width:5;stroke-linecap:round;transform-origin:100px 100px}
+.hfRing1{stroke:#35d3ff;stroke-dasharray:70 34;animation:hfSpin 7s linear infinite}
+.hfRing2{stroke:#ffc94d;stroke-dasharray:44 30;animation:hfSpinRev 5s linear infinite}
+.hfOrbit{transform-origin:100px 100px;animation:hfSpin 9s linear infinite}
+.hfCore{fill:#071a3a;stroke:#ffc94d;stroke-width:5;transform-origin:100px 100px;animation:hfPulse 1.8s ease-in-out infinite}
+.hfCheck{fill:none;stroke:#2ee59d;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:hfDraw 2.6s ease-in-out infinite}
+@keyframes hfSpin{to{transform:rotate(360deg)}}
+@keyframes hfSpinRev{to{transform:rotate(-360deg)}}
+@keyframes hfPulse{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
+@keyframes hfDraw{0%{stroke-dashoffset:70}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-70}}
+.count .num b{animation:tickPulse 1s ease-in-out infinite alternate;display:block}
+@keyframes tickPulse{from{transform:scale(1)}to{transform:scale(1.07);color:var(--cyan)}}
+.badge{animation:badgeFloat 3s ease-in-out infinite}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#bottomNav button.active span{animation:navBounce 1.4s ease-in-out infinite}
+@keyframes navBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.12)}}
+.iconBox{animation:iconFloat 3.4s ease-in-out infinite}
+.item:nth-child(even) .iconBox{animation-delay:-1.7s}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.nextUp{animation:glowPulse 2.6s ease-in-out infinite}
+#confetti span{position:absolute;top:-24px;border-radius:3px;opacity:0;animation:confettiFall 1.7s ease-in forwards}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+.encourage{animation:glowPulse 3.4s ease-in-out infinite}
+
+#heroLottie{position:relative}#heroLottie>svg{position:absolute;inset:0;width:100%;height:100%}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
 </head>
@@ -170,7 +198,13 @@ h1{font-size:34px}
   <div class="badge">🇮🇱 SLBFE • Commerce &amp; Service Sector</div>
   <h1>Israel Interview<br><span>Tracker</span></h1>
   <p class="sub">Lahiru, oyata puluwan! 💪 Documents, grooming, countdown saha reminders ekama thanaka.</p>
-  </div><div id="heroLottie" aria-hidden="true"></div></div>
+  </div><div id="heroLottie" aria-hidden="true"><svg class="heroFallback" viewBox="0 0 200 200">
+<circle class="hfRing hfRing1" cx="100" cy="100" r="82"/>
+<circle class="hfRing hfRing2" cx="100" cy="100" r="62"/>
+<g class="hfOrbit"><circle cx="100" cy="18" r="9" fill="#ffc94d"/><circle cx="171" cy="141" r="7" fill="#2ee59d"/><circle cx="29" cy="141" r="7" fill="#ffffff"/></g>
+<circle class="hfCore" cx="100" cy="100" r="42"/>
+<path class="hfCheck" d="M78 102 L94 118 L126 82"/>
+</svg></div></div>
 
   <section class="card" data-tab="home">
     <div class="count" aria-label="Countdown">
@@ -409,7 +443,7 @@ setTheme(localStorage.getItem(THEME_KEY)||'midnight');
 let confettiAnim=null,celebrationAnim=null;
 function loadLottie(id,path,loop,autoplay){
   const el=document.getElementById(id);if(!el)return null;
-  if(!window.lottie){el.innerHTML='<div style="font-size:74px;text-align:center;line-height:1.6">✅</div>';return null}
+  if(!window.lottie){return null}
   return lottie.loadAnimation({container:el,renderer:'svg',loop:loop,autoplay:autoplay,path:path});
 }
 loadLottie('heroLottie','lottie/hero.json',true,true);
@@ -417,6 +451,12 @@ confettiAnim=loadLottie('confetti','lottie/confetti.json',false,false);
 celebrationAnim=loadLottie('celebrationLottie','lottie/celebration.json',true,false);
 function burst(big){
   const box=document.getElementById('confetti');box.classList.add('show');
+  const colours=['#ffc94d','#35d3ff','#2ee59d','#ff6b7a','#ffffff','#a78bfa'];
+  for(let i=0;i<(big?70:38);i++){const piece=document.createElement('span');
+    const size=7+Math.random()*9;piece.style.width=size+'px';piece.style.height=(size*.55)+'px';
+    piece.style.left=(Math.random()*100)+'vw';piece.style.background=colours[i%colours.length];
+    piece.style.animationDelay=(Math.random()*.35)+'s';box.appendChild(piece);
+    setTimeout(()=>piece.remove(),2400);}
   if(confettiAnim){confettiAnim.goToAndPlay(0,true)}
   setTimeout(()=>box.classList.remove('show'),big?2600:1500);
   if(big&&confettiAnim)setTimeout(()=>confettiAnim.goToAndPlay(0,true),900);
