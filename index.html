@@ -170,6 +170,11 @@ textarea:focus{border-color:var(--em)}
 .chipLbl{font-size:12.5px;font-weight:850;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:15px}
 .confirmChip{display:block;background:rgba(245,184,76,.2);border:1px solid rgba(245,184,76,.65);color:#ffe2ae;border-radius:10px;padding:8px 11px;font-size:13.5px;font-weight:800;line-height:1.5;margin-bottom:10px}
 .model{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:15px;padding:15px;font-size:16px;line-height:1.65;margin-top:9px}
+.dutyCheck{margin-top:13px;background:rgba(25,195,125,.1);border:1px solid rgba(94,234,169,.4);border-radius:14px;padding:12px 15px 10px}
+.dutyCheck b{font-size:13.5px;color:#7ee8b8;letter-spacing:.02em}
+.dutyCheck ul{margin:8px 0 2px;padding:0;list-style:none;display:grid;gap:6px}
+.dutyCheck li{font-size:15px;line-height:1.45;padding-left:24px;position:relative}
+.dutyCheck li::before{content:"✓";position:absolute;left:0;color:#5eeaa9;font-weight:900}
 /* Cards */
 .searchRow{display:flex;gap:10px;flex-wrap:wrap}
 .searchRow input{flex:1 1 240px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:15px;color:var(--txt);padding:14px 16px;font-size:16px;outline:none;min-height:50px}
@@ -271,21 +276,21 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
 <div class="wrap">
  <header class="top">
   <div class="brand"><div class="flag" aria-hidden="true">✡</div><div><b>Israel Interview Practice</b><span>SLBFE Commerce &amp; Service · English Only</span></div></div>
-  <div class="pill">● Main Target 18</div>
+  <div class="pill">● Main Target 19</div>
  </header>
 
  <!-- HOME -->
  <main id="viewHome">
   <div class="hero">
    <div class="glass heroCopy">
-    <div class="kicker">🎯 Main Target · Real Interview Questions · 18 Only</div>
+    <div class="kicker">🎯 Main Target · Real Interview Questions · 19 Only</div>
     <h1>Pass the interview in <em>one shot.</em></h1>
-    <p class="lead">These are the <b>18 main questions</b> — nothing extra. Ms. Nimala asks in a native English voice, the answer is on screen, and you read it aloud into the mic. Words turn <b style="color:#7ee8b8">green</b> as you say them. Then turn Read &amp; Speak OFF and do it from memory.</p>
+    <p class="lead">These are the <b>19 main questions</b> — nothing extra. Ms. Nimala asks in a native English voice, the answer is on screen, and you read it aloud into the mic. Words turn <b style="color:#7ee8b8">green</b> as you say them. Then turn Read &amp; Speak OFF and do it from memory.</p>
     <div class="heroBtns">
-     <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot Interview (18)</button>
-     <button class="btn btnPrimary startFirstBtn" type="button">📖 Read &amp; Speak Practice (18)</button>
+     <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot Interview (19)</button>
+     <button class="btn btnPrimary startFirstBtn" type="button">📖 Read &amp; Speak Practice (19)</button>
      <button class="btn btnGhost" id="startReal">🎤 Real Test · Answers Hidden</button>
-     <button class="btn btnGhost" id="openCards">📚 All 18 Questions &amp; Answers</button>
+     <button class="btn btnGhost" id="openCards">📚 All 19 Questions &amp; Answers</button>
     </div>
     <div class="voiceRow">
      <label for="voicePicker">🗣️ Native English Voice</label>
@@ -295,7 +300,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
     <div class="soundStatus" role="status" aria-live="polite"></div>
     <p class="silentHint">🔇 No sound? Turn off the iPhone side <b>silent switch</b> (no orange showing) and turn the <b>volume</b> up.</p>
     <div class="miniStats">
-     <div><b id="statDone">0/18</b><span>Questions done</span></div>
+     <div><b id="statDone">0/19</b><span>Questions done</span></div>
      <div><b id="statAvg">—</b><span>Best average</span></div>
      <div><b id="statWeak">0</b><span>Weak to retry</span></div>
     </div>
@@ -335,7 +340,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
   </section>
 
   <section>
-   <div class="secHead"><div><h2>🎯 Main Target — 18 Questions</h2><p>In real interview order. Tap any question to practise it.</p></div></div>
+   <div class="secHead"><div><h2>🎯 Main Target — 19 Questions</h2><p>In real interview order. Tap any question to practise it.</p></div></div>
    <div class="mainList" id="catGrid"></div>
   </section>
 
@@ -377,6 +382,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
      <div class="teleBar"><i id="readBar"></i></div>
      <div id="readConfirm"></div>
      <div class="teleWords" id="readWords" aria-live="off"></div>
+     <div id="readDuties"></div>
      <div class="teleHint">🎤 Tap the mic and read the answer aloud. Each word you say turns <b style="color:#7ee8b8">green</b> instantly. When you finish, tap <b>✓ Check My Answer</b>.</div>
     </div>
 
@@ -422,8 +428,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  <!-- CARDS -->
  <main id="viewCards" class="hidden">
   <button class="backBtn" data-home>← Back</button>
-  <div class="secHead"><div><h2>🎯 Main Target — 18 Questions &amp; Answers</h2><p>Real interview order. Short answers only.</p></div></div>
-  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… e.g. workplace, Beruwala, overtime, expiry"></div>
+  <div class="secHead"><div><h2>🎯 Main Target — 19 Questions &amp; Answers</h2><p>Real interview order. Short answers only.</p></div></div>
+  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… e.g. certificate, duties, workplace, overtime"></div>
   <div class="qaList" id="qaList"></div>
   <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found</p>
  </main>
@@ -450,18 +456,19 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
   </div>
  </main>
 
- <footer>Israel SLBFE Interview Practice · English only · Main Target 18 💪<br>Progress saves on this phone only</footer>
+ <footer>Israel SLBFE Interview Practice · English only · Main Target 19 💪<br>Progress saves on this phone only</footer>
 </div>
 
 <script>
 "use strict";
-/* ---------- DATA: Main Target 18 (real interview questions, English only)
+/* ---------- DATA: Main Target 19 (real interview questions, English only)
    [id, cat, question, note, model answer, keywords|, confirm] ---------- */
 var CATS={main:{name:"Main Target",si:"",icon:"🎯"}};
 var Q=[
 [1,"main","Tell me about yourself.","","My name is Lahiru Madusanka. I am from Sri Lanka. I am hardworking, honest and responsible. I worked as a Store Assistant at Lanka Super City in Beruwala.","Lahiru Madusanka|Sri Lanka|hardworking|honest|responsible|Store Assistant|Lanka Super City|Beruwala",""],
 [2,"main","Where did you work? What was your job?","","I worked as a Store Assistant at Lanka Super City in Hettimulla, Beruwala, from 10 June 2024 to 15 November 2025 — one year and five months. I helped customers, restocked shelves, checked expiry dates and prices, and kept the store clean.","Store Assistant|Lanka Super City|Hettimulla|Beruwala|10 June 2024|15 November 2025|one year and five months|helped customers|restocked shelves|expiry dates|clean",""],
 [18,"main","How long did you work there?","","I worked there for one year and five months, from 10 June 2024 to 15 November 2025.","one year and five months|10 June 2024|15 November 2025",""],
+[19,"main","According to the certificate you gave us, what were your job duties? What did you do in your job?","","As a Store Assistant, I helped customers and gave friendly service. I restocked and arranged products on the shelves. I checked expiry dates, prices and stock condition. I helped with receiving, storing and counting stock. I also kept the store clean and tidy, and followed hygiene and safety rules.","Store Assistant|helped customers|friendly service|restocked|arranged products|shelves|checked expiry dates|prices|stock condition|receiving|storing|counting stock|clean and tidy|hygiene|safety rules","","Help customers — friendly service;Restock and arrange products on the shelves;Check expiry dates, prices and stock condition;Help with receiving, storing and counting stock;Keep the store clean and tidy — hygiene and safety rules"],
 [3,"main","Where is your workplace located?","","Lanka Super City is at 372 Galle Road, Hettimulla, Beruwala, in the Kalutara District of Sri Lanka.","372|Galle Road|Hettimulla|Beruwala|Kalutara District|Sri Lanka",""],
 [4,"main","Why do you want to go to Israel?","","I want to go to Israel to work hard, earn money and support my family. I also want to improve my skills and gain international work experience.","work hard|earn money|support my family|improve my skills|international work experience",""],
 [5,"main","What are your strengths?","","My strengths are hard work, honesty and responsibility. I learn quickly, follow instructions and work well with a team.","hard work|honesty|responsibility|learn quickly|follow instructions|team",""],
@@ -477,8 +484,8 @@ var Q=[
 [15,"main","Why do you check expiry dates? What about food hygiene?","","I check expiry dates to protect the customer's health and the store's good name. If I find an expired product, I remove it at once and tell my manager. I wash my hands, keep cold food cold, use FIFO — first in, first out — and keep my area clean.","expiry dates|protect|health|expired product|remove|tell my manager|wash my hands|FIFO|first in first out|clean",""],
 [17,"main","What is your occupation?","","I worked as a Store Assistant in a supermarket. My duties included arranging goods on shelves, helping customers, checking prices and expiry dates, and keeping the workplace clean. I worked there from 10 June 2024 to 15 November 2025 — one year and five months.","Store Assistant|supermarket|arranging goods|shelves|helping customers|checking prices|expiry dates|keeping the workplace clean|10 June 2024|15 November 2025|one year and five months",""],
 [16,"main","Do you have any questions for us?","","Yes. What does training look like for new employees? Thank you very much.","yes|training|new employees|thank you",""]
-].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|"),confirm:r[6]||""};});
-var ONESHOT_IDS=[1,17,2,18,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|"),confirm:r[6]||"",duties:r[7]?r[7].split(";"):[]};});
+var ONESHOT_IDS=[1,17,2,18,19,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
 var FIRST_ORDER=ONESHOT_IDS.slice();
 var TOP_IDS=ONESHOT_IDS.slice();
 function stars(q){return "";}
@@ -486,7 +493,8 @@ function byId(id){return Q.filter(function(x){return x.id===id;})[0];}
 function displayId(q){return FIRST_ORDER.indexOf(q.id)+1;}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function modelHTML(q){return (q.confirm?'<span class="confirmChip">'+esc(q.confirm)+"</span>":"")+esc(q.model);}
+function dutyCheckHTML(q){if(!q.duties||!q.duties.length)return "";return '<div class="dutyCheck"><b>📋 My 5 duties — quick check</b><ul>'+q.duties.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")+"</ul></div>";}
+function modelHTML(q){return (q.confirm?'<span class="confirmChip">'+esc(q.confirm)+"</span>":"")+esc(q.model)+dutyCheckHTML(q);}
 
 /* ---------- Interviewer: layered, lifelike Sri Lankan character (animated SVG) ---------- */
 function personSVG(uid){
@@ -637,7 +645,7 @@ function renderHome(){
  var done=qs.filter(function(q){return store.best[q.id]!=null;}).length;
  var vals=qs.map(function(q){return store.best[q.id];}).filter(function(v){return v!=null;});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length):null;
- $("statDone").textContent=done+"/18";
+ $("statDone").textContent=done+"/19";
  $("statAvg").textContent=avg==null?"—":avg+"%";
  $("statWeak").textContent=weakIds().length;
  $("catGrid").innerHTML=qs.map(function(q,i){
@@ -972,6 +980,7 @@ function renderReadAlong(){
  if(readAlong&&q){
   buildReadWords(q);
   $("readConfirm").innerHTML=q.confirm?'<span class="confirmChip">'+esc(q.confirm)+'</span>':"";
+  $("readDuties").innerHTML=dutyCheckHTML(q);
   updateReadHighlight();
  }
 }
@@ -1010,11 +1019,11 @@ function loadQuestion(speakIt){
  var q=curQ();if(!q)return finishSession();
  session.answered=false;qStart=Date.now();
  $("qMetaLeft").textContent=session.title+" — Question "+(session.idx+1)+" of "+session.ids.length;
- $("qCat").textContent="🎯 Main Target "+displayId(q)+" / 18";
+ $("qCat").textContent="🎯 Main Target "+displayId(q)+" / 19";
  $("qProgress").style.width=(session.idx/session.ids.length*100)+"%";
  $("qText").textContent=q.q;
  $("hintBox").classList.add("hidden");
- $("firstNote").classList.toggle("hidden",[1,17,2,18,3].indexOf(q.id)<0);
+ $("firstNote").classList.toggle("hidden",[1,17,2,18,19,3].indexOf(q.id)<0);
  $("hintBox").innerHTML="💡 <b>Hint:</b> use words like — "+esc(q.keys.slice(0,4).join(", "))+" …";
  $("answer").value="";$("feedbackBox").innerHTML="";$("micMsg").innerHTML="";
  renderReadAlong();
@@ -1513,12 +1522,12 @@ function renderCards(){
  var term=$("search").value.trim().toLowerCase();
  var list=firstQs().filter(function(q){
   if(!term)return true;
-  return (q.q+" "+q.model).toLowerCase().indexOf(term)>-1;
+  return (q.q+" "+q.model+" "+(q.duties||[]).join(" ")+" "+q.keys.join(" ")).toLowerCase().indexOf(term)>-1;
  });
  $("noResults").classList.toggle("hidden",list.length>0);
  $("qaList").innerHTML=list.map(function(q){
   var best=store.best[q.id];
-  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+displayId(q)+'</span><div><h3>'+esc(q.q)+'</h3><div class="si">🎯 Main Target '+displayId(q)+' / 18</div></div>'+
+  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+displayId(q)+'</span><div><h3>'+esc(q.q)+'</h3><div class="si">🎯 Main Target '+displayId(q)+' / 19</div></div>'+
   (best!=null?'<span class="best">Best '+best+'%</span>':"")+'</div>'+
   '<div class="model hidden" id="model-'+q.id+'">'+modelHTML(q)+'</div>'+
   '<div class="row"><button class="btn btnGhost btnSmall" data-reveal="'+q.id+'">👁 Show Answer</button>'+
@@ -1544,7 +1553,7 @@ function realInterviewIds(){
 $("startReal").onclick=function(){startSession(realInterviewIds(),"real","Real Test");};
 $("againReal").onclick=function(){startSession(realInterviewIds(),"real","Real Test");};
 Array.prototype.forEach.call(document.querySelectorAll(".startFirstBtn"),function(b){
- b.onclick=function(){startSession(FIRST_ORDER.slice(),"practice","Main Target 18");};
+ b.onclick=function(){startSession(FIRST_ORDER.slice(),"practice","Main Target 19");};
 });
 Array.prototype.forEach.call(document.querySelectorAll(".startOneShotBtn"),function(b){
  b.onclick=function(){startOneShot(true);};
