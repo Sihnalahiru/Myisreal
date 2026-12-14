@@ -15,7 +15,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#041815;--bg2:#072a25;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.11);--line:rgba(255,255,255,.14);--txt:#f4fbf8;--mut:#a9c8bf;--em:#19c37d;--em2:#0e9f6e;--gold:#f5b84c;--gold2:#ffcf7a;--red:#ff6b6b;--radius:22px}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans Sinhala",sans-serif;background:radial-gradient(900px 520px at 85% -10%,#14594a 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#0b3d34 0,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--txt);min-height:100dvh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 520px at 85% -10%,#14594a 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#0b3d34 0,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--txt);min-height:100dvh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0;min-height:44px}
 .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 44px}
@@ -144,7 +144,6 @@ section{margin-top:26px}
 .progress{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:12px 0 18px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));width:0;transition:width .4s}
 .qText{font-size:clamp(23px,4vw,31px);line-height:1.28;font-weight:850;letter-spacing:-.02em;margin:0}
-.qSi{color:var(--gold2);font-size:17px;line-height:1.55;margin:11px 0 0}
 .hint{background:rgba(245,184,76,.13);border:1px solid rgba(245,184,76,.35);color:#ffe2ae;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin-top:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .row .btn{flex:1 1 auto}
@@ -246,6 +245,14 @@ details.helpDetails b{color:var(--txt)}
 .bokeh{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(6px);z-index:0}
 .earring{transform-origin:center;transform-box:fill-box;animation:earSway 3.6s ease-in-out infinite}
 @keyframes earSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.voiceRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;background:rgba(0,0,0,.24);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.voiceRow label{font-weight:850;font-size:14.5px}
+.voiceRow select{flex:1 1 220px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0a2e27;color:var(--txt);padding:10px 12px;font-size:15px}
+.mainList{display:grid;gap:10px}
+.mainItem{display:flex;gap:13px;align-items:center;width:100%;text-align:left;color:var(--txt);padding:15px 17px}
+.mainItem b{flex:1;font-size:16.5px;line-height:1.4}
+.mainItem .best{flex:none;font-size:12.5px;font-weight:850;color:var(--gold2);background:rgba(245,184,76,.14);padding:6px 10px;border-radius:99px}
+.liveWords{font-weight:900;color:#7ee8b8}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;line-height:1.6}
 @media(max-width:820px){
  .hero,.roomGrid{grid-template-columns:1fr}
@@ -263,31 +270,34 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
 <body>
 <div class="wrap">
  <header class="top">
-  <div class="brand"><div class="flag" aria-hidden="true">✡</div><div><b>Israel Interview Practice</b><span>SLBFE Supermarket · වාණිජ්‍ය හා සේවා</span></div></div>
-  <div class="pill">● Safari Ready · No Login</div>
+  <div class="brand"><div class="flag" aria-hidden="true">✡</div><div><b>Israel Interview Practice</b><span>SLBFE Commerce &amp; Service · English Only</span></div></div>
+  <div class="pill">● Main Target 17</div>
  </header>
 
  <!-- HOME -->
  <main id="viewHome">
   <div class="hero">
    <div class="glass heroCopy">
-    <div class="kicker">🎯 One Shot · 📄 Service Letter එකේ විදියටම · First Interview 29</div>
-    <h1>Interview එක <em>one shot</em> ගොඩදාගමු.</h1>
-    <p class="lead">බය වෙන්න එපා — මුලින්ම <b>🎯 One Shot ප්‍රශ්න 13</b> විතරයි, interview එකේ එන්න පුළුවන් පිළිවෙලටම. Service letter answers ඔක්කොම <b>Lanka Super City · Hettimulla, Beruwala (Kalutara District) · Store Assistant · 10 June 2024 – 15 November 2025</b> විදියටම හදලා තියෙනවා. <span class="si">Ms. Nimala ප්‍රශ්නය අහනවා, answer එක screen එකේ පේනවා, ඔයා mic එකෙන් ඒක බලගෙන කියන්න. පුරුදු වුනාම toggle එක OFF කරලා answer නැතුව real test එක කරන්න.</span></p>
+    <div class="kicker">🎯 Main Target · Real Interview Questions · 17 Only</div>
+    <h1>Pass the interview in <em>one shot.</em></h1>
+    <p class="lead">These are the <b>17 real questions</b> — nothing extra. Ms. Nimala asks in a native English voice, the answer is on screen, and you read it aloud into the mic. Words turn <b style="color:#7ee8b8">green</b> as you say them. Then turn Read &amp; Speak OFF and do it from memory.</p>
     <div class="heroBtns">
-     <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot Interview (13) · මුලින්ම මේක</button>
-     <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ අනිවාර්ය 13 practice කරන්න</button>
-     <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 29 · Answer බලගෙන කියන්න</button>
-     <button class="btn btnGhost" id="startReal">🎤 Real Interview Test (10) · Answer පේන්නේ නෑ</button>
-     <button class="btn btnGhost" id="openCards">📚 First 29 Q&amp;A බලන්න</button>
-     <button class="btn btnGhost testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
+     <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot Interview (17)</button>
+     <button class="btn btnPrimary startFirstBtn" type="button">📖 Read &amp; Speak Practice (17)</button>
+     <button class="btn btnGhost" id="startReal">🎤 Real Test · Answers Hidden</button>
+     <button class="btn btnGhost" id="openCards">📚 All 17 Questions &amp; Answers</button>
+    </div>
+    <div class="voiceRow">
+     <label for="voicePicker">🗣️ Native English Voice</label>
+     <select id="voicePicker" class="voicePicker" aria-label="Choose interviewer voice"><option>Loading voices…</option></select>
+     <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Voice</button>
     </div>
     <div class="soundStatus" role="status" aria-live="polite"></div>
-    <p class="silentHint">🔇 සද්දේ ඇහෙන්නේ නැත්නම්: iPhone එකේ පැත්තේ <b>silent switch</b> එක off කරන්න (තැඹිලි පාට පේන්න බෑ), <b>volume</b> එක වැඩි කරන්න. · No sound? Turn off the side silent switch and turn the volume up.</p>
+    <p class="silentHint">🔇 No sound? Turn off the iPhone side <b>silent switch</b> (no orange showing) and turn the <b>volume</b> up.</p>
     <div class="miniStats">
-     <div><b id="statDone">0/29</b><span>First Interview done · කරපු ප්‍රශ්න</span></div>
-     <div><b id="statAvg">—</b><span>Best average · සාමාන්‍ය ලකුණු</span></div>
-     <div><b id="statWeak">0</b><span>Weak to retry · ආයෙ කරන්න</span></div>
+     <div><b id="statDone">0/17</b><span>Questions done</span></div>
+     <div><b id="statAvg">—</b><span>Best average</span></div>
+     <div><b id="statWeak">0</b><span>Weak to retry</span></div>
     </div>
     <div class="row" id="continueRow"></div>
    </div>
@@ -295,125 +305,90 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
   </div>
 
   <section class="firstNoteCard">
-   <h2>📄 Service Letter eke widiyatama answer denna</h2>
+   <h2>📄 Service Letter — Say It Exactly Like This</h2>
    <div class="letterFacts">
     <div><span>Company</span><b>Lanka Super City<br>Grocery Outlet, Hettimulla, Beruwala</b></div>
     <div><span>📍 Workplace Location</span><b>372, Galle Road, Hettimulla, Beruwala<br>Kalutara District, Sri Lanka</b></div>
     <div><span>Job Title</span><b>Store Assistant</b></div>
     <div><span>Period</span><b>10 June 2024 – 15 November 2025<br>About 1 year and 5 months</b></div>
+    <div><span>Duties</span><b>Help customers · restock shelves · check expiry dates and prices · receiving and stock counting · cleanliness and hygiene</b></div>
     <div><span>Signed By</span><b>Dilupa Yamasinghe<br>HR Manager</b></div>
    </div>
-   <p><b>⚠️ Interview eke service letter eka gena ahanakota, me details walin pita yanna epa.</b> Company, title, dates, duties hariyatama me widiyata kiyanna. <b>Finance job eke dates mekata mix karanna epa.</b> Total experience gena wenama ahuoth witharak customer / money experience gena kiyanna — service letter answers clean, exact thiyaganna.</p>
-   <p class="en">Your spoken answers must match this service letter exactly. Do not memorise ⚠️ unconfirmed answers until you confirm them yourself.</p>
+   <p><b>⚠️ Do not go beyond these details.</b> Say the company, title, dates and duties exactly as above. Keep answers short — 1 to 3 sentences.</p>
    <div class="strongAnswer">
-    <h3>💪 Wena job role ekak karanna puluwanda? — Strong answer ⭐⭐⭐</h3>
+    <h3>💪 “Can you do another job role?” — Strong Answer</h3>
     <p class="quote">“Yes, definitely. I am willing to do any job in the commerce and service sector — shelf stocking, packing, kitchen helper, laundry, cleaning, gardening or recycling collection. I came to work, not to choose. I learn fast, I am physically fit, and I will accept the job given to me and do it well.”</p>
-    <p class="note">⚠️ Confirm karala witharak kiyanna — aththatama me jobs karanna kamathi nam witharak, confident widiyata kiyanna.</p>
+    <p class="note">⚠️ Say only if true — say it with confidence.</p>
    </div>
-   <h3 style="margin:20px 0 4px;font-size:18px">🧑‍🏭 Job Roles · Role ekak gena ahuoth mehema kiyanna</h3>
-   <p class="en" style="margin:0">Ona role ekak gena ahuoth mulin kiyanna: <b style="color:#fff">“Yes, I can do this job. I learn fast.”</b> Eeta passe e role eke duty eka kiyanna:</p>
+   <h3 style="margin:20px 0 4px;font-size:18px">🧑‍🏭 Job Roles — If They Ask About a Role</h3>
+   <p class="en" style="margin:0">First say: <b style="color:#fff">“Yes, I can do this job. I learn fast.”</b> Then say the duty:</p>
    <div class="roleGrid">
     <div class="roleCard"><b>🛒 Shelf Stocker / Merchandiser</b><span>“I arrange products and check expiry dates.”</span></div>
-    <div class="roleCard"><b>📦 Manual Packing Worker · Deli / Food Retail</b><span>“I pack and label products carefully.”</span></div>
+    <div class="roleCard"><b>📦 Manual Packing Worker</b><span>“I pack and label products carefully.”</span></div>
     <div class="roleCard"><b>👨‍🍳 Kitchen Assistant</b><span>“I help prepare food, and wash and clean.”</span></div>
     <div class="roleCard"><b>🧺 Laundry Worker</b><span>“I wash, fold and iron clothes.”</span></div>
     <div class="roleCard"><b>🧹 Cleaning Worker</b><span>“I keep areas clean and hygienic.”</span></div>
     <div class="roleCard"><b>🌱 Gardening Worker</b><span>“I plant and maintain gardens.”</span></div>
     <div class="roleCard"><b>♻️ Recycling Collection Worker</b><span>“I collect and sort recycling.”</span></div>
-    <div class="roleCard"><b>🥩🐟 Butcher / Fishmonger Helper</b><span>“Yes, I can help and learn fast.”</span><span class="warn">⚠️ Confirm karala witharak — aththatama kamathi nam witharak kiyanna.</span></div>
-   </div>
-   <div class="row">
-    <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot (13) — interview order ekatama</button>
-    <button class="btn btnPrimary startTopBtn" type="button">⭐⭐⭐ witharak practice karanna (13)</button>
-    <button class="btn btnGold startFirstBtn" type="button">📖 First Interview 29 — answer බලගෙන කියන්න</button>
-   </div>
-   <p class="en">⭐⭐⭐ = අනිවාර්යයෙන්ම වගේ අහන ප්‍රශ්න · ⭐⭐ = අහන්න පුළුවන් ප්‍රශ්න. අන්තිම වෙලාවේ ⭐⭐⭐ 13 විතරක් ආයෙ බලන්න.</p>
-   <p><b>✂️ කෙටියෙන් උත්තර දෙන්න:</b> නම, ගම, අරවා මේවා දිගට කියන්න එපා. වාක්‍ය 1–3කින් ඉවර කරන්න. <span class="en">Short answers only — do not ramble.</span></p>
-   <div class="latestGrid">
-    <div class="latestCard">
-     <h3>🧾 Practical · ප්‍රායෝගික ප්‍රශ්න</h3>
-     <p><b>Work permit / passport?</b> “Yes, I have a valid passport.” ⚠️ Expire වෙන මාසය/අවුරුද්ද passport එක බලලා confirm කරන්න.</p>
-     <p><b>When can you start?</b> “I can start as soon as possible.” ⚠️ ඇත්තටම පුළුවන් දවස confirm කරන්න.</p>
-     <p><b>How do you get to work?</b> “I will come by bus.”</p>
-     <p><b>Salary?</b> “I expect the standard rate according to Israeli law, and I am open to discussion.”</p>
-    </div>
-    <div class="latestCard">
-     <h3>🏁 Closing · අන්තිම ප්‍රශ්න</h3>
-     <p><b>Where do you see yourself in one year?</b> “I hope to be a reliable, experienced employee, maybe with more responsibility.”</p>
-     <p><b>Why should we hire you?</b> ⭐⭐⭐ 29 ඇතුළේ තියෙනවා — reliable, honest, always on time, hardworking.</p>
-     <p><b>Do you have any questions for us?</b> “Yes. What does training look like for new employees?”</p>
-     <p class="si">ඕනෙනම් අහන්න පුළුවන්: hourly pay කීයද? සතියට පැය කීයද? Overtime pay තියෙනවද? Transport allowance තියෙනවද? අන්තිමට: “Thank you. When will I know the result?”</p>
-    </div>
-    <div class="latestCard">
-     <h3>🥗 Food Safety · මතක තියාගන්න වචන</h3>
-     <p><b>Expiry date</b> බලන්නේ customer ගේ health එකයි store එකේ නමයි රකින්න.</p>
-     <p><b>FIFO</b> = First In, First Out — පරණ stock ඉස්සරහට, අලුත් stock පස්සට.</p>
-     <p>අත් සෝදන්න · cold food සීතලේ තියන්න · තැන පිරිසිදුව තියන්න. මේක ⭐⭐⭐ ප්‍රශ්නයක් විදියට 29 ඇතුළේ තියෙනවා.</p>
-    </div>
+    <div class="roleCard"><b>🥩🐟 Butcher / Fishmonger Helper</b><span>“Yes, I can help and learn fast.”</span><span class="warn">⚠️ Say only if true.</span></div>
    </div>
   </section>
 
   <section>
-   <div class="secHead"><div><h2>අනිවාර්ය ප්‍රශ්න 29</h2><p>මේක විතරයි මුලින්ම — ⭐⭐⭐ 13 ඉවර කරලා, ඊට පස්සේ සම්පූර්ණ 29</p></div></div>
-   <div class="cats" id="catGrid"></div>
-   <details class="extraDetails" id="extraSection">
-    <summary>Extra Practice · Supermarket Q&amp;A 50 (optional) — වෙලාව තිබ්බොත් විතරක්</summary>
-    <p>මේ 50 පළමු interview එකට අනිවාර්ය නෑ. First 29 ඉවර වුනාට පස්සේ, වෙලාව තියෙනවා නම් විතරක් බලන්න. Real Interview test එකට මේවා එන්නේ නෑ.</p>
-    <div class="cats" id="extraCatGrid"></div>
-    <div class="row"><button class="btn btnGhost btnSmall" id="openExtraCards" type="button">📚 Extra 50 Q&amp;A බලන්න</button></div>
-   </details>
+   <div class="secHead"><div><h2>🎯 Main Target — 17 Questions</h2><p>In real interview order. Tap any question to practise it.</p></div></div>
+   <div class="mainList" id="catGrid"></div>
   </section>
 
   <section>
-   <div class="secHead"><div><h2>Your Progress</h2><p>ඔයාගේ ප්‍රගතිය — මේ phone එකේම save වෙනවා</p></div>
+   <div class="secHead"><div><h2>Your Progress</h2><p>Saved on this phone only</p></div>
    <button class="btn btnGhost btnSmall" id="resetProgress">Reset</button></div>
    <div class="glass dash">
     <div class="ringWrap">
      <svg width="158" height="158" viewBox="0 0 158 158"><circle cx="79" cy="79" r="68" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="13"/><circle id="ring" cx="79" cy="79" r="68" fill="none" stroke="#19c37d" stroke-width="13" stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="427"/></svg>
-     <div class="ringTxt"><b id="ringPct">0%</b><span>completed<br>අවසන් කරලා</span></div>
+     <div class="ringTxt"><b id="ringPct">0%</b><span>completed</span></div>
     </div>
     <div class="catBars" id="catBars"></div>
    </div>
   </section>
 
   <section class="glass install">
-   <h2 style="margin:0;font-size:20px">📱 iPhone Safari — Home Screen එකට දාගන්න</h2>
+   <h2 style="margin:0;font-size:20px">📱 iPhone Safari — Add to Home Screen</h2>
    <ol>
-    <li>Safari එකෙන් මේ link එක open කරන්න. <b>Login ඕනේ නෑ.</b></li>
-    <li>යට තියෙන <b>Share</b> button එක (⬆️) ඔබන්න.</li>
-    <li><b>Add to Home Screen</b> තෝරලා <b>Add</b> ඔබන්න.</li>
-    <li>දැන් app එකක් වගේ Home Screen එකෙන් open කරන්න පුළුවන්. Mic එකට <b>Allow</b> දෙන්න.</li>
+    <li>Open this link in Safari. <b>No login needed.</b></li>
+    <li>Tap the <b>Share</b> button at the bottom.</li>
+    <li>Choose <b>Add to Home Screen</b>, then tap <b>Add</b>.</li>
+    <li>Open it like an app and tap <b>Allow</b> for the microphone.</li>
    </ol>
   </section>
 
   <section class="glass helpBox" id="helpHome">
-   <h2>🔊🎤 Sound &amp; Mic Help · සද්දේ / Mic උදව්</h2>
-   <p>මුලින් <b>Test Sound</b> ඔබලා Ms. Nimala ගේ සද්දේ ඇහෙනවද බලන්න. ඊට පස්සේ <b>Mic Test</b> ඔබලා කතා කරද්දි bar එක යනවද බලන්න.</p>
+   <h2>🔊🎤 Sound &amp; Mic Help</h2>
+   <p>First tap <b>Test Voice</b> and check you can hear Ms. Nimala. Then tap <b>Mic Test</b>, speak, and watch the bar move.</p>
    <div class="row">
-    <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
-    <button class="btn btnGhost btnSmall micTestBtn" type="button" data-fix-target="micFixHome">🎤 Mic Test · Mic එක test කරන්න</button>
+    <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Voice</button>
+    <button class="btn btnGhost btnSmall micTestBtn" type="button" data-fix-target="micFixHome">🎤 Mic Test</button>
    </div>
    <div class="soundStatus" role="status" aria-live="polite"></div>
    <div class="micTestBox hidden">
     <div class="meter" aria-hidden="true"><i class="meterFill"></i></div>
     <div class="micTestStatus" role="status" aria-live="polite"></div>
    </div>
-   <p>සද්දේ නැත්නම් iPhone <b>silent switch</b> එක off කරලා <b>volume</b> වැඩි කරන්න. Camera එක ඕනේම නෑ — mic එක camera එක නැතුව වැඩ කරනවා.</p>
+   <p>No sound? Turn off the iPhone <b>silent switch</b> and turn the <b>volume</b> up. The camera is not needed — the mic works without it.</p>
    <div class="micFixSlot" id="micFixHome"></div>
    <div class="diagLine">Diagnostics loading…</div>
-   <p style="font-size:13px">තවමත් වැඩ නැත්නම් මේ Diagnostics පේළිය screenshot කරලා එවන්න. · If it still fails, screenshot the Diagnostics line above and send it.</p>
+   <p style="font-size:13px">Still not working? Screenshot the Diagnostics line above and send it.</p>
   </section>
  </main>
 
  <!-- ROOM -->
  <main id="viewRoom" class="hidden">
-  <button class="backBtn" data-home>← Back · ආපසු</button>
+  <button class="backBtn" data-home>← Back</button>
   <div class="roomGrid">
    <div>
     <div class="stage roomStage" id="roomStage"></div>
     <div class="row">
-     <button class="btn btnGhost btnSmall" id="camBtn">📷 My Camera · මගේ කැමරාව</button>
-     <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Sound · සද්දේ test කරන්න</button>
+     <button class="btn btnGhost btnSmall" id="camBtn">📷 My Camera</button>
+     <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Voice</button>
      <button class="btn btnGhost btnSmall" id="endBtn">End Interview</button>
     </div>
     <div id="camMsg"></div>
@@ -422,33 +397,31 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
     <div class="qMeta"><span id="qMetaLeft">Question 1 of 10</span><span id="timer">⏱ 0:00</span><span id="qCat"></span></div>
     <div class="progress"><i id="qProgress"></i></div>
     <p class="qText" id="qText"></p>
-    <p class="qSi hidden" id="qSi"></p>
     <div class="hint hidden" id="hintBox"></div>
-    <div class="firstNote hidden" id="firstNote">📄 <b>Service letter eke widiyatama:</b> Lanka Super City, 372 Galle Road, Hettimulla, Beruwala, Kalutara District · Store Assistant · 10 June 2024 – 15 November 2025. <b>Finance job eke dates mekata mix karanna epa.</b> Total experience gena wenama ahuoth witharak customer / money experience kiyanna.<br>⚠️ Confirm karapu nathi answer ekak mathaka thiyagena kiyanna epa.</div>
+    <div class="firstNote hidden" id="firstNote">📄 <b>Service letter — say it exactly:</b> Lanka Super City, 372 Galle Road, Hettimulla, Beruwala, Kalutara District · Store Assistant · 10 June 2024 – 15 November 2025.<br>⚠️ Say only what is true.</div>
     <div class="row">
      <button class="btn btnGhost btnSmall" id="replayBtn">🔊 Listen Again</button>
      <button class="btn btnGhost btnSmall" id="slowBtn">🐢 Slow</button>
-     <button class="btn btnGhost btnSmall" id="siBtn">සිංහල අර්ථය</button>
      <button class="btn btnGhost btnSmall hidden" id="hintBtn">💡 Hint</button>
     </div>
     <div class="soundStatus" role="status" aria-live="polite"></div>
-    <p class="silentHint">🔇 සද්දේ නැත්නම් <b>silent switch</b> එක off කරලා <b>volume</b> වැඩි කරලා <b>🔊 Listen Again</b> ඔබන්න. · No sound? Silent switch off, volume up, then tap Listen Again.</p>
+    <p class="silentHint">🔇 No sound? <b>Silent switch</b> off, <b>volume</b> up, then tap <b>🔊 Listen Again</b>.</p>
 
     <button class="readToggle" id="readToggle" type="button" aria-pressed="true">
-     <span style="flex:1"><b>📖 Answer balagena kiyanna · Read &amp; Speak</b><span id="readToggleSub">Answer එක පේනවා — mic එක ඔබලා ඒක බලගෙන හයියෙන් කියන්න. කියන වචන කොළ පාට වෙනවා.</span></span>
+     <span style="flex:1"><b>📖 Read &amp; Speak</b><span id="readToggleSub">The answer is shown — tap the mic and read it aloud. Words turn green as you say them.</span></span>
      <span class="switch" aria-hidden="true"><i></i></span>
     </button>
     <div class="tele hidden" id="readCard">
-     <div class="teleHead"><span>📖 මේ answer එක බලගෙන කියන්න</span><span id="readPct">0%</span></div>
+     <div class="teleHead"><span>📖 Read this answer aloud</span><span><span class="liveWords" id="readCount">0/0 words</span> · <span id="readPct">0%</span></span></div>
      <div class="teleBar"><i id="readBar"></i></div>
      <div id="readConfirm"></div>
      <div class="teleWords" id="readWords" aria-live="off"></div>
-     <div class="teleHint">🎤 Mic එක ඔබලා උඩ answer එක හයියෙන් කියන්න. හරි වචනය කිව්වම ඒක <b style="color:#7ee8b8">කොළ පාට</b> වෙනවා. ඉවර වුනාම <b>✓ Check My Answer</b> ඔබන්න.</div>
+     <div class="teleHint">🎤 Tap the mic and read the answer aloud. Each word you say turns <b style="color:#7ee8b8">green</b> instantly. When you finish, tap <b>✓ Check My Answer</b>.</div>
     </div>
 
     <div class="micRow">
      <button class="micBtn" id="micBtn" aria-label="Start speaking">🎤</button>
-     <div class="micTxt"><b id="micTitle">Tap the mic &amp; speak</b><span id="micSub">Mic එක ඔබලා English වලින් උත්තර දෙන්න. ඉවර වුනාම ආයෙ ඔබන්න.</span></div>
+     <div class="micTxt"><b id="micTitle">Tap the mic &amp; speak</b><span id="micSub">Tap the mic and answer in English. Tap again when you finish.</span></div>
     </div>
     <div id="micMsg"></div>
     <div class="row hidden" id="recRow">
@@ -456,23 +429,24 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
      <button class="btn btnGhost btnSmall hidden" id="playRecBtn">▶ Play recording</button>
     </div>
     <details class="helpDetails">
-     <summary>🔊🎤 Sound / Mic වැඩ නැත්නම් මෙතන ඔබන්න · Help</summary>
+     <summary>🔊🎤 Sound / Mic Help</summary>
+     <div class="voiceRow"><label>🗣️ Native English Voice</label><select class="voicePicker" aria-label="Choose interviewer voice"><option>Loading voices…</option></select></div>
      <div class="row">
-      <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Sound</button>
-      <button class="btn btnGhost btnSmall micTestBtn" type="button" data-fix-target="micFixRoom">🎤 Mic Test · Mic එක test කරන්න</button>
+      <button class="btn btnGold btnSmall testSoundBtn" type="button">🔊 Test Voice</button>
+      <button class="btn btnGhost btnSmall micTestBtn" type="button" data-fix-target="micFixRoom">🎤 Mic Test</button>
      </div>
      <div class="micTestBox hidden">
       <div class="meter" aria-hidden="true"><i class="meterFill"></i></div>
       <div class="micTestStatus" role="status" aria-live="polite"></div>
      </div>
-     <p>සද්දේ නැත්නම් iPhone <b>silent switch</b> off + <b>volume</b> වැඩි කරලා Test Sound ඔබන්න. Camera එක ඕනේ නෑ — mic එක වෙනම වැඩ කරනවා.</p>
+     <p>No sound? iPhone <b>silent switch</b> off + <b>volume</b> up, then tap Test Voice. The camera is not needed.</p>
      <div class="micFixSlot" id="micFixRoom"></div>
      <div class="diagLine">Diagnostics loading…</div>
-     <p style="font-size:13px">තවමත් බැරිනම් Diagnostics පේළිය screenshot කරලා එවන්න.</p>
+     <p style="font-size:13px">Still not working? Screenshot the Diagnostics line and send it.</p>
     </details>
 
     <div class="answerBox">
-     <label for="answer">Your answer · ඔයාගේ උත්තරය (voice එක මෙතන type වෙනවා — ඕනෙනම් type කරන්නත් පුළුවන්)</label>
+     <label for="answer">Your answer — your voice appears here live. You can also type.</label>
      <textarea id="answer" placeholder="Tap the mic and speak… or type your answer here."></textarea>
     </div>
     <div class="row">
@@ -486,19 +460,19 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
 
  <!-- CARDS -->
  <main id="viewCards" class="hidden">
-  <button class="backBtn" data-home>← Back · ආපසු</button>
-  <div class="secHead"><div><h2>Questions &amp; Answers</h2><p>🎯 One Shot / ⭐ First Interview 29 මුලින්ම — service letter එකේ විදියටම · Extra Supermarket 50 optional විතරයි</p></div></div>
-  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… උදා: workplace, Beruwala, Kalutara, travel, another job, expiry"></div>
+  <button class="backBtn" data-home>← Back</button>
+  <div class="secHead"><div><h2>🎯 Main Target — 17 Questions &amp; Answers</h2><p>Real interview order. Short answers only.</p></div></div>
+  <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… e.g. workplace, Beruwala, overtime, expiry"></div>
   <div class="filterChips" id="filterChips"></div>
   <div class="qaList" id="qaList"></div>
-  <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found · ප්‍රශ්න හම්බවුනේ නෑ</p>
+  <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found</p>
  </main>
 
  <!-- REPORT -->
  <main id="viewReport" class="hidden">
-  <button class="backBtn" data-home>← Back · ආපසු</button>
+  <button class="backBtn" data-home>← Back</button>
   <div class="glass report">
-   <div class="kicker">Interview Report · වාර්තාව</div>
+   <div class="kicker">Interview Report</div>
    <h2 style="font-size:30px;margin:8px 0 4px" id="reportTitle"></h2>
    <p style="color:var(--mut);line-height:1.6;margin:0" id="reportSub"></p>
    <div class="miniStats">
@@ -508,7 +482,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
    </div>
    <div class="reportList" id="reportList"></div>
    <div class="row">
-    <button class="btn btnOneShot hidden" id="againOneShot">🎯 One Shot Aye — Answer Nathuwa</button>
+    <button class="btn btnOneShot hidden" id="againOneShot">🎯 One Shot Again — Answers Hidden</button>
     <button class="btn btnGold" id="retryWeak">🔁 Retry Weak Questions</button>
     <button class="btn btnPrimary" id="againReal">🎤 New Real Interview</button>
     <button class="btn btnGhost" data-home>Home</button>
@@ -516,114 +490,39 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
   </div>
  </main>
 
- <footer>Israel SLBFE Supermarket Interview Practice · බය වෙන්න එපා — practice කරන තරමට ලේසියි 💪<br>Progress saves on this phone only · ප්‍රගතිය මේ දුරකථනයේම save වෙනවා</footer>
+ <footer>Israel SLBFE Interview Practice · English only · Main Target 17 💪<br>Progress saves on this phone only</footer>
 </div>
 
 <script>
 "use strict";
-/* ---------- DATA: [id, cat, question, sinhala, model, keywords|] ---------- */
-var CATS={
- first:{name:"First Interview",si:"පළමු සම්මුඛ පරීක්ෂණය · Service Letter + General",icon:"⭐"},
- general:{name:"General Questions",si:"සාමාන්‍ය ප්‍රශ්න",icon:"👋"},
- customer:{name:"Customer Service",si:"පාරිභෝගික සේවය",icon:"🛒"},
- cashier:{name:"Cashier & Billing",si:"කැෂියර් සහ බිල්පත්",icon:"💰"},
- stocking:{name:"Stocking & Inventory",si:"භාණ්ඩ ගබඩා කිරීම",icon:"📦"},
- teamwork:{name:"Teamwork & Problem Solving",si:"කණ්ඩායම් හැඟීම",icon:"🤝"}
-};
+/* ---------- DATA: Main Target 17 (real interview questions, English only)
+   [id, cat, question, note, model answer, keywords|, confirm] ---------- */
+var CATS={main:{name:"Main Target",si:"",icon:"🎯"}};
 var Q=[
-[1,"general","Tell me about yourself.","ඔයා ගැන කියන්න.","My name is [Your Name]. I am from Sri Lanka. I am a hardworking and honest person, and I have experience working with customers. I am ready to work in a supermarket in Israel.","my name|Sri Lanka|hardworking|honest|experience|customers"],
-[2,"general","Why do you want to work in Israel?","ඇයි Israel වල වැඩ කරන්න ඕනේ?","I want to work in Israel because it is a good opportunity to earn a better income, support my family, and gain international work experience. I will work hard and follow the rules.","opportunity|income|support my family|experience|work hard|follow the rules"],
-[3,"general","Why do you want a supermarket job?","ඇයි Supermarket job එකක් ඕනේ?","I like working with people and helping customers. A supermarket job suits me because I am active, friendly, and I can work as part of a team.","working with people|helping customers|active|friendly|team"],
-[4,"general","Do you have supermarket or retail experience?","Supermarket / retail අත්දැකීම් තියෙනවද?","Yes, I have experience in retail work, including helping customers, handling cash, and arranging products on shelves. I learn new systems quickly.","experience|helping customers|handling cash|shelves|learn quickly"],
-[5,"general","What are your strengths?","ඔයාගේ ශක්තීන් මොනවද?","My strengths are that I am honest, punctual, hardworking, and friendly with customers. I stay calm under pressure and I work well in a team.","honest|punctual|hardworking|friendly|calm|team"],
-[6,"general","What is your weakness?","ඔයාගේ දුර්වලතාවය මොකක්ද?","Sometimes I am a little shy at first, but I am improving my English every day and I become confident quickly when I start working.","shy|improving|English|confident"],
-[7,"general","Can you work shifts, nights and weekends?","Shifts, රෑ සහ සති අන්තයේ වැඩ කරන්න පුළුවන්ද?","Yes, I am flexible. I can work morning, evening, and night shifts, including weekends and holidays, as the company requires.","yes|flexible|shifts|weekends|holidays"],
-[8,"general","Are you physically fit to stand long hours and lift boxes?","දිගු වේලාවක් හිටගෙන ඉන්න, බර උස්සන්න පුළුවන්ද?","Yes, I am physically fit and healthy. I can stand for long hours and lift boxes safely, up to 20 to 25 kilograms.","physically fit|healthy|stand|long hours|lift boxes"],
-[9,"general","How is your English?","ඔයාගේ English කොහොමද?","I can speak and understand basic English for daily work. I am practicing every day, and I will also learn some Hebrew words to help customers.","speak|understand|basic English|practicing|Hebrew"],
-[10,"general","How long will you stay? Will you complete the contract?","කොච්චර කල් ඉන්නවද? Contract එක ඉවර කරනවද?","Yes, I will complete my full contract. I am committed to my work and I will stay for the whole contract period.","complete|contract|committed|stay"],
-[11,"customer","What does good customer service mean to you?","හොඳ පාරිභෝගික සේවයක් කියන්නේ මොකක්ද?","It means welcoming customers with a smile, helping them find what they need quickly, and ensuring they leave the store happy and satisfied.","welcoming|smile|helping|find|quickly|happy|satisfied"],
-[12,"customer","How would you handle an angry or rude customer?","තර්හ වෙලා ඉන්න Customer කෙනෙක්ව කොහොමද හසුරුවන්නේ?","I will stay calm, listen to their complaint without interrupting, apologize for the inconvenience, and try to solve the problem or call a manager if necessary.","stay calm|listen|complaint|apologize|solve|manager"],
-[13,"customer","A customer asks for a product you don't have. What do you do?","නැති බඩුවක් ඉල්ලුවොත් මොකද කරන්නේ?","I will check the inventory system or ask a colleague. If it's out of stock, I will apologize and suggest a similar alternative product.","check|inventory|colleague|out of stock|apologize|alternative"],
-[14,"customer","How do you greet a customer entering the store or your aisle?","Customer කෙනෙක්ව කොහොමද පිළිගන්නේ?","I always greet them with a warm smile and say, 'Hello, welcome! How can I help you today?'","greet|warm smile|welcome|help you"],
-[15,"customer","What would you do if a customer drops a glass jar and breaks it?","Customer කෙනෙක් වීදුරු බෝතලයක් බිම දාලා කැඩුවොත්?","First, I'll make sure the customer is safe and not hurt. Then, I will block the area to prevent accidents and immediately clean it up or call the cleaning staff.","safe|not hurt|block the area|accidents|clean|cleaning staff"],
-[16,"customer","How do you handle a long queue at your counter?","Counter එකේ ලොකු පෝලිමක් තිබ්බොත්?","I will work as quickly and accurately as possible, acknowledge the waiting customers with a smile, and thank them for their patience.","quickly|accurately|waiting|smile|thank|patience"],
-[17,"customer","If a customer asks for a discount that is not available, what do you say?","නැති Discount එකක් ඉල්ලුවොත්?","I will politely explain that the price is fixed by the system, but I can show them current promotional or discounted items in the store.","politely|explain|price is fixed|system|promotional|discounted"],
-[18,"customer","What if a customer accuses you of giving the wrong change?","වැරදි ඉතුරු මුදලක් දුන්නා කියලා කිව්වොත්?","I will remain calm, recount the change in front of them, and check the register log. If there is a dispute, I will ask the supervisor to check the CCTV or register log.","remain calm|recount|change|register log|supervisor|CCTV"],
-[19,"customer","How do you handle a customer who wants to return a product without a receipt?","Receipt නැතුව බඩුවක් ආපහු දෙන්න ආවොත්?","I will politely inform them of our store's return policy and call the manager to see if an exception can be made for a replacement or store credit.","politely|return policy|manager|replacement|store credit"],
-[20,"customer","Why is a smile important in a supermarket job?","Supermarket Job එකේදි Smile එක ඇයි වැදගත්?","A smile creates a welcoming environment, makes customers feel valued, and encourages them to come back to our store.","smile|welcoming|valued|come back"],
-[21,"cashier","Do you have experience operating a POS system?","POS Machine එකක් operate කරලා තියෙනවද?","Yes, I am familiar with scanning items, processing card/cash payments, and handling loyalty points on POS systems.","familiar|scanning|card|cash|payments|loyalty|POS"],
-[22,"cashier","How do you ensure accuracy when handling cash?","සල්ලි හසුරවද්දි නිවැරදිව කරන්නේ කොහොමද?","I count the money carefully when receiving it and count the change aloud to the customer before I hand it over.","count|carefully|change aloud|customer"],
-[23,"cashier","What would you do if your cash register is short at the end of the day?","දවස අවසානේ සල්ලි අඩු වුනොත්?","I would inform my supervisor immediately so we can recount and check the transaction history to find the error.","inform|supervisor|immediately|recount|transaction history|error"],
-[24,"cashier","How do you identify counterfeit (fake) money?","ව්‍යාජ මුදල් කොහොමද අඳුනගන්නේ?","I check the watermark, the texture of the note, and use a UV counterfeit detector pen if available.","watermark|texture|UV|detector pen"],
-[25,"cashier","What do you do if a customer's credit card is declined?","Card එක Decline වුනොත්?","I will quietly and politely inform the customer, 'Sir/Madam, the card was not accepted. Would you like to try another card or pay with cash?'","quietly|politely|not accepted|another card|pay with cash"],
-[26,"cashier","How do you handle a high-pressure situation when the checkout line is very long?","පෝලිම ගොඩක් දිග වෙලා Pressure ආවොත්?","I stay focused, keep a steady speed, avoid panic, and call for backup assistance if the line gets too long.","stay focused|steady speed|avoid panic|backup|assistance"],
-[27,"cashier","What is the most important rule for a cashier?","Cashier කෙනෙක්ගේ වැදගත්ම රීතිය මොකක්ද?","Accuracy and honesty. Handling the store's money and customer transactions correctly is the top priority.","accuracy|honesty|money|transactions|correctly|priority"],
-[28,"cashier","How do you handle scanning items that do not have a barcode?","Barcode නැති බඩුවක් ආවොත්?","I will look up the product code (PLU) in the system or call a floor assistant to bring an item with a clear barcode.","product code|PLU|system|floor assistant|barcode"],
-[29,"cashier","Are you comfortable handling large sums of money?","ලොකු මුදල් ප්‍රමාණයක් හසුරවන්න පුළුවන්ද?","Yes, I am highly responsible and have experience handling daily cash flows safely.","responsible|experience|daily cash|safely"],
-[30,"cashier","How do you balance speed and accuracy at the cash register?","වේගයයි නිවැරදි බවයි දෙකම කොහොමද සමබර කරන්නේ?","I maintain a smooth rhythm while scanning and always double-check the cash amounts before completing the transaction.","smooth rhythm|scanning|double-check|cash|transaction"],
-[31,"stocking","What is the FIFO method, and why is it important?","FIFO ක්‍රමය කියන්නේ මොකක්ද?","FIFO stands for First In, First Out. It means placing older stock at the front and new stock at the back to prevent product expiration.","first in|first out|older stock|front|new stock|back|expiration"],
-[32,"stocking","How do you handle expired or damaged items on the shelf?","කල් ඉකුත් වුනු / කැඩුනු බඩු Shelf එකේ තිබ්බොත්?","I remove them from the shelf immediately, record it in the damaged goods log, and report it to the supervisor.","remove|immediately|record|damaged goods log|report|supervisor"],
-[33,"stocking","How do you ensure the shelves look attractive to customers?","Shelf එක ලස්සනට තියාගන්නේ කොහොමද?","By keeping items clean, neatly aligned, and facing forward (labels pointing out), and ensuring there are no empty gaps.","clean|neatly aligned|facing forward|labels|no empty gaps"],
-[34,"stocking","Are you able to lift heavy boxes?","බර පෙට්ටි උස්සන්න පුළුවන්ද?","Yes, I am physically strong and capable of lifting and moving boxes weighing up to 20-25kg safely.","physically strong|lifting|moving boxes|safely"],
-[35,"stocking","What would you do if you notice a price tag is incorrect?","මිල ටැග් එක වැරදියි කියලා දැක්කොත්?","I will remove the incorrect tag, check the correct price in the system, and replace it with the updated price tag immediately.","remove|incorrect tag|correct price|system|replace|immediately"],
-[36,"stocking","How often should shelves be restocked?","Shelf කොච්චර වෙලාවකට වරක් පුරවන්න ඕනේද?","Shelves should be monitored constantly and restocked as soon as items run low, especially during peak shopping hours.","monitored constantly|restocked|run low|peak"],
-[37,"stocking","What do you do if you find a chilled or frozen item left on a dry shelf?","Fridge බඩුවක් එළියේ තියලා ගිහින් තිබ්බොත්?","I will check if it is still cold. If it's spoiled or defrosted, I discard it as it's not safe. I return it to the freezer immediately.","still cold|spoiled|defrosted|discard|not safe|freezer"],
-[38,"stocking","How do you manage warehouse space safely?","Warehouse එකේ ඉඩ ආරක්ෂිතව කළමනාකරණය කරන්නේ කොහොමද?","By stacking boxes neatly, keeping walkways clear of obstructions, and placing heavier items at the bottom.","stacking|neatly|walkways clear|heavier items|bottom"],
-[39,"stocking","What is 'facing' in retail?","Retail වල 'Facing' කියන්නේ මොකක්ද?","Facing is pulling products to the front of the shelf so the display looks full and neat.","pulling products|front of the shelf|full|neat"],
-[40,"stocking","How do you handle delivery trucks arriving with new stock?","නව බඩු අරන් Delivery Truck එකක් ආවොත්?","I check the delivery note against the actual items received, check for damages, and stack them safely in the storeroom.","delivery note|items received|damages|stack|safely|storeroom"],
-[41,"teamwork","Do you prefer working alone or in a team?","තනියමද Team එකක් එක්කද වැඩ කරන්න කැමති?","I enjoy both, but in a supermarket, teamwork is essential to keep operations smooth and efficient.","both|teamwork|essential|smooth|efficient"],
-[42,"teamwork","How do you handle a disagreement with a co-worker?","සහෝදර සේවකයෙක් එක්ක මතභේදයක් ආවොත්?","I will talk to them privately and professionally to resolve the misunderstanding. If it continues, I will speak to the manager.","privately|professionally|resolve|misunderstanding|manager"],
-[43,"teamwork","What would you do if a colleague is not doing their job properly?","යාළුවෙක් හරියට වැඩ කරන්නේ නැත්තම්?","I will offer to help them if they are struggling. If it affects the store's performance repeatedly, I will inform my supervisor.","offer to help|struggling|performance|inform|supervisor"],
-[44,"teamwork","Describe a time you helped a team member.","Team Member කෙනෙක්ට උදව් කරපු වෙලාවක් කියන්න?","Once my colleague's billing machine failed during a rush. I quickly guided customers to my counter and helped clear their queue.","colleague|billing machine failed|rush|guided customers|my counter|clear|queue"],
-[45,"teamwork","What do you do if your supervisor gives you a task you don't know how to do?","දන්නේ නැති වැඩක් Boss දුන්නොත්?","I will honestly tell them I haven't done it before and ask for a quick demonstration or guidance so I can do it correctly.","honestly|haven't done|demonstration|guidance|correctly"],
-[46,"teamwork","How do you prioritize your tasks when the store is busy?","කඩේ කාර්යබහුල වෙලාවේ වැඩ Priority කරන්නේ කොහොමද?","Customer needs always come first. Next, I focus on safety issues (like spills), and then stocking and cleaning.","customer needs|first|safety|spills|stocking|cleaning"],
-[47,"teamwork","What would you do if you see a co-worker stealing from the store?","යාළුවෙක් හොරකම් කරනවා දැක්කොත්?","I will report it directly and confidentially to the store manager or security immediately, as theft hurts the company.","report|confidentially|manager|security|immediately|theft"],
-[48,"teamwork","How do you handle stress during peak festival seasons?","Festival කාලේ Stress එක කොහොමද හසුරුවන්නේ?","I stay calm, take deep breaths, focus on one customer at a time, and maintain a positive attitude.","stay calm|deep breaths|one customer at a time|positive attitude"],
-[49,"teamwork","Are you willing to help other departments if needed?","වෙන Department එකකට උදව් කරන්න කැමතිද?","Yes, I am a team player. If the bakery or cleaning department needs help and my section is clear, I am happy to assist.","team player|department|needs help|happy to assist"],
-[50,"teamwork","What makes a good team leader in a supermarket?","හොඳ Team Leader කෙනෙක් කියන්නේ කවුද?","A good leader communicates clearly, treats everyone fairly, and supports the team during busy hours.","communicates clearly|fairly|supports the team|busy hours"],
-[51, "first", "Where did you work before? What was your job title?", "📄 Service Letter · කලින් වැඩ කළේ කොහෙද? Job title එක මොකක්ද? Letter එකේ විදියටම කියන්න.", "I worked as a Store Assistant at Lanka Super City, a grocery outlet in Hettimulla, Beruwala, Sri Lanka, from 10 June 2024 to 15 November 2025.", "Store Assistant|Lanka Super City|grocery outlet|Hettimulla|Beruwala|10 June 2024|15 November 2025", ""],
-[52, "first", "How long did you work there?", "📄 Service Letter · කොච්චර කාලයක් වැඩ කළාද? Dates හරියටම කියන්න.", "I worked there for about one year and five months, from 10 June 2024 to 15 November 2025.", "one year and five months|10 June 2024|15 November 2025", ""],
-[53, "first", "What were your daily duties there?", "📄 Service Letter · දිනපතා කළ වැඩ මොනවද? Letter එකේ duties ටික කෙටියෙන් කියන්න.", "I helped customers, restocked and arranged products on shelves and displays, checked expiry dates, prices and stock condition, helped with receiving, storing and stock counting, and kept the store clean and tidy.", "helped customers|restocked|arranged products|shelves|displays|expiry dates|prices|stock condition|receiving|storing|stock counting|clean and tidy", ""],
-[54, "first", "Who signed your service letter?", "📄 Service Letter · Letter එක sign කළේ කවුද?", "The letter was signed by Dilupa Yamasinghe, the HR Manager.", "Dilupa Yamasinghe|HR Manager", ""],
-[55, "first", "Why did you leave that job? Why Israel now?", "📄 Service Letter · ඇයි අයින් වුනේ? ඇයි දැන් Israel? ⚠️ ඇත්ත හේතුව confirm කරලා විතරක් කියන්න.", "I completed my service there in November 2025. Now I want to work in Israel to earn better, support my family, and build my future. I am ready to work hard.", "completed my service|November 2025|work in Israel|earn better|support my family|build my future|ready to work hard", "⚠️ Confirm karala witharak kiyanna — meka aththa hethuwa nam witharak."],
-[56, "first", "Is this service letter true? Can we call your company to check?", "📄 Service Letter · Letter එක ඇත්තද? Company එකට call කරලා check කරන්න පුළුවන්ද?", "Yes, it is true. You can call Lanka Super City and check. I worked there as a Store Assistant from 10 June 2024 to 15 November 2025.", "yes|true|call|Lanka Super City|check|Store Assistant|10 June 2024|15 November 2025", ""],
-[57, "first", "What is your education? Do you have your documents and a valid passport?", "📄 Documents · අධ්‍යාපනය මොකක්ද? Original documents + valid passport තියෙනවද? Passport expiry එක බලලා confirm කරන්න.", "I have a Postgraduate Diploma in Business Management and a Diploma in Fintech, both with Distinction in 2024. Yes, I have my original documents and a valid passport. It expires in [confirm month and year].", "Postgraduate Diploma|Business Management|Diploma in Fintech|Distinction|original documents|valid passport", "⚠️ Confirm karala witharak kiyanna — passport expiry eka balala kiyanna."],
-[58, "first", "Do you have retail, cashier or shelf-stocking experience?", "🛒 Experience · Retail / shelf stocking අත්දැකීම් තියෙනවද? Service letter එකේ විදියට කියන්න.", "Yes. I worked as a Store Assistant at Lanka Super City in Beruwala. I helped customers, restocked shelves, checked expiry dates and prices, and helped with stock counting. I am happy to learn your system.", "yes|Store Assistant|Lanka Super City|Beruwala|helped customers|restocked shelves|expiry dates|prices|stock counting|learn your system", ""],
-[59, "first", "How is your Hebrew? How is your English?", "🗣️ Language · Hebrew කොහොමද? English කොහොමද? Hebrew දන්නේ නැත්නම් බොරු කියන්න එපා.", "I speak basic Hebrew, and I am improving every day. I can communicate well in English.", "basic Hebrew|improving every day|communicate well|English", "⚠️ Confirm karala witharak kiyanna — Hebrew aththatama basic nam witharak."],
-[60, "first", "What if you have a conflict with a co-worker, or your manager criticises you?", "🤝 Teamwork · සහෝදර සේවකයෙක් එක්ක ගැටුමක් / manager විවේචනය කළොත් මොකද කරන්නේ?", "I talk to them privately and respectfully. If it continues, I ask the manager to help. I listen to criticism, I don't take it personally, and I use it to improve. I work well alone, but I enjoy teamwork in a busy store.", "privately|respectfully|manager to help|listen|don't take it personally|use it to improve|teamwork", ""],
-[61, "first", "If you don't get a supermarket job, can you do another job role?", "💪 Strong Answer ⭐⭐⭐ · Supermarket job එක ලැබුනේ නැත්නම් වෙන job role එකක් කරන්න පුළුවන්ද? Confident විදියට කියන්න. Role එකක් ගැන ඇහුවොත්: “Yes, I can do this job. I learn fast.” — roles ටික home එකේ Job Roles card එකේ තියෙනවා.", "Yes, definitely. I am willing to do any job in the commerce and service sector — shelf stocking, packing, kitchen helper, laundry, cleaning, gardening or recycling collection. I came to work, not to choose. I learn fast, I am physically fit, and I will accept the job given to me and do it well.", "yes definitely|any job|commerce and service sector|shelf stocking|packing|kitchen helper|laundry|cleaning|gardening|recycling collection|came to work not to choose|learn fast|physically fit|accept the job|do it well", "⚠️ Confirm karala witharak kiyanna — aththatama me jobs karanna kamathi nam witharak."],
-[62, "first", "Can you work in any city in Israel, on night and weekend shifts, and do heavy physical work?", "💪 City + Shifts + Physical · ඕනෑම city එකක, රෑ/සති අන්ත shifts, බර වැඩ කරන්න පුළුවන්ද?", "Yes. I can work in any city in Israel. I am flexible with morning, night and weekend shifts, and I can stand long hours and lift boxes safely.", "yes|any city in Israel|flexible|morning|night|weekend shifts|stand long hours|lift boxes safely", "⚠️ Confirm karala witharak kiyanna — city/shifts/bara aththatama puluwan nam witharak."],
-[63, "first", "What would you do if a customer is angry?", "🛒 Customer Service · Customer කෙනෙක් තරහෙන් ඉන්නවා නම් මොකද කරන්නේ?", "I stay calm, listen, and apologise. I try to solve the problem, and if I can't, I call my manager.", "stay calm|listen|apologise|solve the problem|call my manager", ""],
-[64, "first", "How would you help a customer who can't find a product?", "🛒 Customer Service · බඩුවක් හොයාගන්න බැරි customer කෙනෙක්ට උදව් කරන්නේ කොහොමද?", "I walk with them to the shelf and show them the product. If we don't have it, I suggest an alternative.", "walk with them|shelf|show|don't have it|suggest an alternative", ""],
-[65, "first", "Do you have any questions for us?", "🏁 Closing · ඔයාට අපෙන් අහන්න ප්‍රශ්න තියෙනවද? අන්තිමට මේක අහන්න.", "Yes, thank you. What does training look like for new employees? When will I know the result?", "yes thank you|training|new employees|when will I know the result", ""],
-[66, "first", "Tell me about yourself.", "👤 Personal · ඔයා ගැන කෙටියෙන් — සම්පූර්ණ නම, town, service letter job එක, ගුණාංග. දිගට කියන්න එපා!", "I am Pahala Gallage Lahiru Madusanka, from Polhena, Matara, in Sri Lanka. I worked as a Store Assistant at Lanka Super City in Beruwala. I am hardworking, honest and a quick learner, and I enjoy working with people.", "Pahala Gallage Lahiru Madusanka|Polhena|Matara|Sri Lanka|Store Assistant|Lanka Super City|Beruwala|hardworking|honest|quick learner|working with people", ""],
-[67, "first", "Why do you want this job? Why Israel?", "👤 Personal · ඇයි මේ job එක ඕනේ? ඇයි Israel?", "I like working with customers, and I want a stable job in a busy, active place. I want to work in Israel to earn better, support my family and build my future. I will work hard and follow the rules.", "working with customers|stable job|busy|active place|work in Israel|earn better|support my family|build my future|work hard|follow the rules", ""],
-[68, "first", "What would you do if there is a mistake in the cash register?", "🧾 Honesty · Cash register එකේ වැරදීමක් වුනොත් මොකද කරන්නේ?", "I report it to my manager immediately and honestly. Mistakes happen, but hiding them is worse.", "report|manager|immediately|honestly|mistakes happen|hiding them is worse", ""],
-[69, "first", "Did you pay anyone for this job?", "👤 Personal · මේ job එකට කාටහරි සල්ලි ගෙව්වාද?", "No. I applied through SLBFE only. I did not pay any agent.", "no|applied|SLBFE|did not pay|agent", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
-[70, "first", "Do you have any health problems or allergies?", "👤 Personal · සෞඛ්‍ය ප්‍රශ්න / allergies (කෑම, detergent) තියෙනවද? ඇත්තම කියන්න.", "No, I have no serious health problems and no food or detergent allergies. I am fit to work.", "no serious health problems|no food or detergent allergies|fit to work", "⚠️ Confirm karala witharak kiyanna — aththa nam witharak."],
-[71, "first", "What would you do if you see someone stealing?", "🧾 Honesty · කවුරුහරි හොරකම් කරනවා දැක්කොත් මොකද කරන්නේ? ගැටෙන්න යන්න එපා.", "I don't confront them. I report it to my manager or security immediately.", "don't confront|report|manager|security|immediately", ""],
-[72, "first", "Why check expiry dates? What do you do with an expired product? What about food hygiene?", "🥗 Food Safety · Expiry date බලන්නේ ඇයි? කල් ඉකුත් බඩුවක් දැක්කොත්? Food hygiene ගැන මොනවද දන්නේ?", "Checking expiry dates protects the customer's health and the store's reputation. If I find an expired product, I remove it immediately and tell my manager. I wash my hands, keep cold food cold, use FIFO — first in, first out — and keep my area clean.", "expiry dates|customer's health|store's reputation|expired product|remove it immediately|tell my manager|wash my hands|keep cold food cold|FIFO|first in first out|keep my area clean", ""],
-[73, "first", "How long will you stay in Israel? Will you complete the contract?", "👤 Personal · කොච්චර කල් ඉන්නවද? අවුරුදු ගණනින් කියන්න, දවස් ගණනින් නෙමෙයි. Contract කාලය confirm කරන්න.", "I will stay for the full contract period and return home after it finishes. If the contract allows five years, I am ready to stay five years.", "full contract|return home|finishes|five years", "⚠️ Confirm karala witharak kiyanna — contract period eka confirm karanna, 5/10 years aththa kiyala kiyanna epa."],
-[74, "first", "Why should we hire you?", "🏁 Closing · ඇයි අපි ඔයාව තෝරගන්න ඕනේ?", "I am reliable, honest, always on time, and hardworking. I learn fast and I enjoy working with customers.", "reliable|honest|always on time|hardworking|learn fast|working with customers", ""],
-[75, "first", "Where is your workplace located? Where is Lanka Super City located?", "📍 Workplace Location ⭐⭐⭐ · වැඩ කළ තැන කොහෙද තියෙන්නේ? Lanka Super City එක කොහෙද? Address එක ඇහුවොත් විතරක් අංකයත් එක්ක කියන්න.", "Lanka Super City is in Hettimulla, Beruwala, on Galle Road in Sri Lanka. The address is 372, Galle Road, Hettimulla, Beruwala.", "Lanka Super City|Hettimulla|Beruwala|Galle Road|Sri Lanka|372", ""],
-[76, "first", "In which town and district did you work?", "📍 Workplace Location · මොන නගරයේද, මොන දිස්ත්‍රික්කයේද වැඩ කළේ?", "I worked in Beruwala, in the Kalutara District.", "Beruwala|Kalutara District", ""],
-[77, "first", "How did you travel to work every day?", "📍 Workplace Location · හැමදාම වැඩට ගියේ කොහොමද? ⚠️ ඇත්තටම ගිය විදිය — bus ද, bike ද — confirm කරලා ඒක කියන්න.", "I travelled to work by bus every day.", "travelled to work|bus|every day", "⚠️ Confirm karala witharak kiyanna — aththatama giya widiya (bus / bike / wena) kiyanna."],
-[78, "first", "How far is the workplace from your home?", "📍 Workplace Location · ගෙදර ඉඳලා වැඩ කළ තැනට කොච්චර දුරද? ⚠️ දුරයි, ගතවෙන වෙලාවයි ඇත්තටම බලලා confirm කරන්න — හිතලා කියන්න එපා.", "It is about [distance] from my home in Polhena, Matara. It took about [time] to travel.", "from my home|Polhena|Matara|to travel", "⚠️ Confirm karala witharak kiyanna — dura saha welawa aththatama balala kiyanna."],
-[79, "first", "Are you willing to work in any city or place in Israel?", "📍 Location · Israel වල ඕනෑම city එකක / තැනක වැඩ කරන්න කැමතිද? Strong විදියට කියන්න.", "Yes, I am willing to work in any city in Israel. I will live near my workplace and come to work on time.", "yes|willing|any city in Israel|live near my workplace|on time", "⚠️ Confirm karala witharak kiyanna — aththatama ona city ekaka wada karanna kamathi nam witharak."]
+[1,"main","Tell me about yourself.","","My name is Lahiru Madusanka. I am from Sri Lanka. I am hardworking, honest and responsible. I worked as a Store Assistant at Lanka Super City in Beruwala.","Lahiru Madusanka|Sri Lanka|hardworking|honest|responsible|Store Assistant|Lanka Super City|Beruwala",""],
+[2,"main","Where did you work? What was your job?","","I worked as a Store Assistant at Lanka Super City in Hettimulla, Beruwala, from 10 June 2024 to 15 November 2025. I helped customers, restocked shelves, checked expiry dates and prices, and kept the store clean.","Store Assistant|Lanka Super City|Hettimulla|Beruwala|10 June 2024|15 November 2025|helped customers|restocked shelves|expiry dates|clean",""],
+[3,"main","Where is your workplace located?","","Lanka Super City is at 372 Galle Road, Hettimulla, Beruwala, in the Kalutara District of Sri Lanka.","372|Galle Road|Hettimulla|Beruwala|Kalutara District|Sri Lanka",""],
+[4,"main","Why do you want to go to Israel?","","I want to go to Israel to work hard, earn money and support my family. I also want to improve my skills and gain international work experience.","work hard|earn money|support my family|improve my skills|international work experience",""],
+[5,"main","What are your strengths?","","My strengths are hard work, honesty and responsibility. I learn quickly, follow instructions and work well with a team.","hard work|honesty|responsibility|learn quickly|follow instructions|team",""],
+[6,"main","What is your weakness?","","Sometimes I feel nervous when I do something new. But I learn quickly and improve myself.","nervous|something new|learn quickly|improve myself",""],
+[7,"main","How do you handle an angry customer?","","I stay calm and listen carefully to the customer. I speak politely, try to understand the problem, and solve the problem quickly.","stay calm|listen carefully|politely|understand the problem|solve|quickly",""],
+[8,"main","What will you do if you make a mistake?","","I will accept my mistake, inform my supervisor and correct it.","accept my mistake|inform my supervisor|correct it",""],
+[9,"main","Can you work under pressure?","","Yes. I can work under pressure. I stay calm and focus on my work.","yes|work under pressure|stay calm|focus",""],
+[10,"main","Can you work with a team?","","Yes. I like working with a team. I respect others and help my coworkers.","yes|working with a team|respect others|help my coworkers",""],
+[11,"main","Can you work long hours?","","Yes. I can work long hours. I am hardworking and flexible.","yes|long hours|hardworking|flexible","⚠️ Say only if true"],
+[12,"main","Are you willing to work overtime?","","Yes. I am willing to work overtime when necessary.","yes|willing|overtime|necessary","⚠️ Say only if true"],
+[13,"main","If you don't get a supermarket job, can you do another job role?","","Yes, definitely. I am willing to do any job in the commerce and service sector — shelf stocking, packing, kitchen helper, laundry, cleaning, gardening or recycling collection. I came to work, not to choose. I learn fast and I will accept the job given to me and do it well.","yes|definitely|willing|any job|shelf stocking|packing|kitchen helper|laundry|cleaning|gardening|recycling|learn fast","⚠️ Say only if true"],
+[14,"main","Why should we select you?","","You should select me because I am hardworking, honest and responsible. I learn quickly, follow instructions, and I will do my best for the company.","hardworking|honest|responsible|learn quickly|follow instructions|do my best|company",""],
+[15,"main","Why do you check expiry dates? What about food hygiene?","","I check expiry dates to protect the customer's health and the store's good name. If I find an expired product, I remove it at once and tell my manager. I wash my hands, keep cold food cold, use FIFO — first in, first out — and keep my area clean.","expiry dates|protect|health|expired product|remove|tell my manager|wash my hands|FIFO|first in first out|clean",""],
+[17,"main","What is your occupation?","","I worked as a Store Assistant in a supermarket. My duties included arranging goods on shelves, helping customers, checking prices and expiry dates, and keeping the workplace clean.","Store Assistant|supermarket|arranging goods|shelves|helping customers|checking prices|expiry dates|keeping the workplace clean",""],
+[16,"main","Do you have any questions for us?","","Yes. What does training look like for new employees? Thank you very much.","yes|training|new employees|thank you",""]
 ].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|"),confirm:r[6]||""};});
-/* One Shot order = likely interview order: greeting → service letter
-   (company/title/dates) → workplace location → duties → expiry/FIFO →
-   why Israel → other job role → city/shifts/physical → angry customer →
-   honesty → paid agent → why hire you → closing.
-   The ⭐⭐⭐ 13 are exactly these 13. */
-var ONESHOT_IDS=[66,51,75,53,72,67,61,62,63,68,69,74,65];
-/* Full First Interview 29 in interview order: service-letter block with
-   workplace-location follow-ups right after company/title/dates. */
-var FIRST_ORDER=[66,51,75,76,52,53,77,78,54,55,56,58,72,67,61,79,62,63,64,68,71,69,57,59,60,70,73,74,65];
+var ONESHOT_IDS=[1,17,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+var FIRST_ORDER=ONESHOT_IDS.slice();
 var TOP_IDS=ONESHOT_IDS.slice();
-function stars(q){return q.cat!=="first"?"":(TOP_IDS.indexOf(q.id)>-1?"⭐⭐⭐":"⭐⭐");}
+function stars(q){return "";}
 function byId(id){return Q.filter(function(x){return x.id===id;})[0];}
-function displayId(q){return q.cat==="first"?"F"+(FIRST_ORDER.indexOf(q.id)+1):q.id;}
+function displayId(q){return FIRST_ORDER.indexOf(q.id)+1;}
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function modelHTML(q){return (q.confirm?'<span class="confirmChip">'+esc(q.confirm)+"</span>":"")+esc(q.model);}
@@ -752,9 +651,9 @@ function personSVG(uid){
  '<path d="M178 322 L200 392 L184 476 M222 322 L200 392 L216 476" fill="none" stroke="#7fb6d4" stroke-width="1.8" stroke-dasharray="5 5" opacity=".55"/>'+
  '<text x="281" y="427" text-anchor="middle" font-size="8.5" font-weight="700" fill="#33566b" font-family="sans-serif">NIMALA</text>'+
  '</svg>'+
- '<div class="statusPill"><span class="dot"></span><span class="statusTxt">Ready · සූදානම්</span></div>'+
- '<div class="namePlate"><b>Ms. Nimala</b><span>Interviewer · සම්මුඛ පරීක්ෂක</span></div>'+
- '<div class="pip" id="pip-'+uid+'"><video autoplay playsinline muted></video><span>You · ඔයා</span></div>';
+ '<div class="statusPill"><span class="dot"></span><span class="statusTxt">Ready</span></div>'+
+ '<div class="namePlate"><b>Ms. Nimala</b><span>Interviewer</span></div>'+
+ '<div class="pip" id="pip-'+uid+'"><video autoplay playsinline muted></video><span>You</span></div>';
 }
 $("homeStage").innerHTML=personSVG("home");
 $("roomStage").innerHTML=personSVG("room");
@@ -768,54 +667,33 @@ function setStage(state,label){
 
 /* ---------- Progress (this phone only) ---------- */
 var store={best:{},attempts:{}};
-try{var saved=localStorage.getItem("israelInterviewV1");if(saved)store=JSON.parse(saved);}catch(e){}
-if(!store.latestV2){[57,58,59,60,62,63,64,65,68,71,72,73,74].forEach(function(id){delete store.best[id];delete store.attempts[id];});store.latestV2=true;try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
-/* Service-letter answers were rewritten to match the actual letter —
-   clear old scores for those questions so progress is honest. */
-if(!store.serviceLetterV1){[51,52,53,54,55,56,58,61,62,65,66,67].forEach(function(id){delete store.best[id];delete store.attempts[id];});store.serviceLetterV1=true;try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
-function saveStore(){try{localStorage.setItem("israelInterviewV1",JSON.stringify(store));}catch(e){}}
-function weakIds(){return Q.filter(function(q){return q.cat==="first"&&store.best[q.id]!=null&&store.best[q.id]<60;}).map(function(q){return q.id;});}
+try{var saved=localStorage.getItem("israelMainTargetV2");if(saved)store=JSON.parse(saved);}catch(e){}
+function saveStore(){try{localStorage.setItem("israelMainTargetV2",JSON.stringify(store));}catch(e){}}
+function weakIds(){return Q.filter(function(q){return q.cat==="main"&&store.best[q.id]!=null&&store.best[q.id]<60;}).map(function(q){return q.id;});}
 function firstQs(){return FIRST_ORDER.map(byId);}
 function renderHome(){
- var done=firstQs().filter(function(q){return store.best[q.id]!=null;}).length;
- var vals=firstQs().map(function(q){return store.best[q.id];}).filter(function(v){return v!=null;});
+ var qs=firstQs();
+ var done=qs.filter(function(q){return store.best[q.id]!=null;}).length;
+ var vals=qs.map(function(q){return store.best[q.id];}).filter(function(v){return v!=null;});
  var avg=vals.length?Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length):null;
- $("statDone").textContent=done+"/29";
+ $("statDone").textContent=done+"/17";
  $("statAvg").textContent=avg==null?"—":avg+"%";
  $("statWeak").textContent=weakIds().length;
- var pct=Math.round(done/29*100);
+ var pct=Math.round(done/17*100);
  $("ringPct").textContent=pct+"%";
  $("ring").style.strokeDashoffset=String(427-(427*pct/100));
- var topDone=TOP_IDS.filter(function(id){return store.best[id]!=null;}).length;
- $("catGrid").innerHTML=
-  '<button class="glass cat catFirst" data-oneshot="1"><span class="startBadge">🎯 ONE SHOT · මුලින්ම මේක</span><br><span class="ic">🎯</span><b>One Shot Interview (13)</b><span>Interview order ekatama: service letter → workplace location → duties → expiry/FIFO → wena job role strong answer → closing · answer බලගෙන mic එකෙන් කියන්න · '+topDone+'/13 done</span><span class="bar"><i style="width:'+(topDone/13*100)+'%"></i></span></button>'+
-  '<button class="glass cat" data-top="1"><span class="ic">⭐</span><b>⭐⭐⭐ අනිවාර්ය 13</b><span>One Shot ප්‍රශ්න 13ම practice විදියට · '+topDone+'/13 done</span><span class="bar"><i style="width:'+(topDone/13*100)+'%"></i></span></button>'+
-  '<button class="glass cat" data-cat="first"><span class="ic">📖</span><b>First Interview සම්පූර්ණ 29</b><span>Service letter + workplace location exact, food safety, honesty, closing ඇතුළුව · කෙටි answers · '+done+'/29 done</span><span class="bar"><i style="width:'+(done/29*100)+'%"></i></span></button>';
- $("extraCatGrid").innerHTML=Object.keys(CATS).filter(function(k){return k!=="first";}).map(function(k){
-  var qs=Q.filter(function(q){return q.cat===k;});
-  var d=qs.filter(function(q){return store.best[q.id]!=null;}).length;
-  return '<button class="glass cat" data-cat="'+k+'"><span class="ic">'+CATS[k].icon+'</span><b>'+CATS[k].name+'</b><span>'+CATS[k].si+' · '+qs.length+' questions · '+d+' done</span><span class="bar"><i style="width:'+(d/qs.length*100)+'%"></i></span></button>';
+ $("catGrid").innerHTML=qs.map(function(q,i){
+  var best=store.best[q.id];
+  return '<button class="glass mainItem" data-q="'+q.id+'"><span class="qNum">'+(i+1)+'</span><b>'+esc(q.q)+'</b>'+(best!=null?'<span class="best">Best '+best+'%</span>':'<span class="best">🎤 Practise</span>')+'</button>';
  }).join("");
- var extraQs=Q.filter(function(q){return q.cat!=="first";});
- var extraDone=extraQs.filter(function(q){return store.best[q.id]!=null;}).length;
  $("catBars").innerHTML=
-  '<div><label><span>🎯 One Shot / ⭐⭐⭐ අනිවාර්ය 13</span><span>'+topDone+'/13</span></label><div class="bar"><i style="width:'+(topDone/13*100)+'%"></i></div></div>'+
-  '<div><label><span>⭐ First Interview 29</span><span>'+done+'/29</span></label><div class="bar"><i style="width:'+(done/29*100)+'%"></i></div></div>'+
-  '<div><label><span>Extra Supermarket 50 (optional)</span><span>'+extraDone+'/50</span></label><div class="bar"><i style="width:'+(extraDone/50*100)+'%"></i></div></div>';
+  '<div><label><span>🎯 Main Target 17</span><span>'+done+'/17</span></label><div class="bar"><i style="width:'+(done/17*100)+'%"></i></div></div>'+
+  '<div><label><span>Best average</span><span>'+(avg==null?"—":avg+"%")+'</span></label><div class="bar"><i style="width:'+(avg||0)+'%"></i></div></div>';
  var weak=weakIds();
- $("continueRow").innerHTML=weak.length?'<button class="btn btnGold btnSmall" id="continueWeak">🔁 Continue: retry '+weak.length+' weak question'+(weak.length>1?"s":"")+' · දුර්වල ප්‍රශ්න ආයෙ කරන්න</button>':"";
+ $("continueRow").innerHTML=weak.length?'<button class="btn btnGold btnSmall" id="continueWeak">🔁 Retry '+weak.length+' weak question'+(weak.length>1?"s":"")+'</button>':"";
  var cw=$("continueWeak");if(cw)cw.onclick=function(){startSession(weak.slice(),"practice","Weak Questions");};
- Array.prototype.forEach.call(document.querySelectorAll("[data-cat]"),function(b){
-  b.onclick=function(){
-   if(b.dataset.cat==="first")startSession(FIRST_ORDER.slice(),"practice","First Interview");
-   else startSession(Q.filter(function(q){return q.cat===b.dataset.cat;}).map(function(q){return q.id;}),"practice",CATS[b.dataset.cat].name);
-  };
- });
- Array.prototype.forEach.call(document.querySelectorAll("[data-top]"),function(b){
-  b.onclick=function(){startSession(TOP_IDS.slice(),"practice","⭐⭐⭐ අනිවාර්ය 13");};
- });
- Array.prototype.forEach.call(document.querySelectorAll("[data-oneshot]"),function(b){
-  b.onclick=function(){startOneShot(true);};
+ Array.prototype.forEach.call(document.querySelectorAll("[data-q]"),function(b){
+  b.onclick=function(){startSession([+b.dataset.q],"practice","Main Target");};
  });
 }
 
@@ -823,7 +701,7 @@ function renderHome(){
 function show(view){
  ["viewHome","viewRoom","viewCards","viewReport"].forEach(function(v){$(v).classList.toggle("hidden",v!==view);});
  window.scrollTo({top:0,behavior:"smooth"});
- if(view==="viewHome"){renderHome();setStage("","Ready · සූදානම්");}
+ if(view==="viewHome"){renderHome();setStage("","Ready");}
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){stopAll();show("viewHome");};});
 
@@ -842,8 +720,37 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-home]"),function(b
      is used and lang is left alone. */
 var voices=[],audioCtx=null,speechUnlocked=false,keepAliveInt=null,speakToken=0;
 var liveUtterances=[],lastMicError="none",lastTtsStatus="not tested yet";
+var savedVoiceName="";try{savedVoiceName=localStorage.getItem("israelVoiceName")||"";}catch(e){}
+var NATIVE_VOICES=["Samantha","Karen","Daniel","Google US English","Microsoft Aria","Microsoft Jenny","Aria","Jenny","Serena","Kate","Moira","Tessa","Fiona","Google UK English Female","Microsoft Sonia","Microsoft Libby","Zira","Susan","Allison","Ava"];
+function voiceScore(v){
+ var score=0;
+ if(/^en[-_]US/i.test(v.lang))score+=40;else if(/^en[-_]GB/i.test(v.lang))score+=38;else if(/^en[-_](AU|CA|IE|NZ)/i.test(v.lang))score+=30;else if(/^en/i.test(v.lang))score+=10;else return -1;
+ for(var i=0;i<NATIVE_VOICES.length;i++){if(v.name.indexOf(NATIVE_VOICES[i])>-1){score+=100-i;break;}}
+ if(/premium|enhanced|natural|neural/i.test(v.name))score+=25;
+ if(v.default)score+=2;
+ return score;
+}
+function englishVoices(){
+ return voices.filter(function(v){return voiceScore(v)>=0;}).sort(function(a,b){return voiceScore(b)-voiceScore(a);});
+}
+function renderVoicePickers(){
+ var list=englishVoices(),chosen=chosenVoice();
+ Array.prototype.forEach.call(document.querySelectorAll(".voicePicker"),function(sel){
+  if(!list.length){sel.innerHTML='<option value="">Default English voice</option>';return;}
+  sel.innerHTML=list.map(function(v){
+   return '<option value="'+esc(v.name)+'"'+(chosen&&v.name===chosen.name?" selected":"")+'>'+esc(v.name)+' ('+esc(v.lang)+')</option>';
+  }).join("");
+  sel.onchange=function(){
+   savedVoiceName=sel.value;
+   try{localStorage.setItem("israelVoiceName",savedVoiceName);}catch(e){}
+   renderVoicePickers();updateDiag();
+   speak("Hello, I am Nimala. This is my voice. Let us practise your interview.",0.95);
+  };
+ });
+}
 function loadVoices(){
  try{voices=window.speechSynthesis?speechSynthesis.getVoices():[];}catch(e){voices=[];}
+ renderVoicePickers();
  updateDiag();
 }
 function setSoundStatus(msg,warn){
@@ -893,19 +800,14 @@ function chunkText(text){
  });
  return out.length?out:[clean];
 }
-var FEMALE_VOICES=/serena|kate|stephanie|fiona|moira|tessa|veena|samantha|allison|ava|susan|zira|aria|jenny|sonia|libby|mia|emma|joanna|salli|kendra|amy|nicole|female/i;
-var MALE_VOICES=/daniel|arthur|george|oliver|thomas|alex|fred|david|mark|guy|christopher|eric|brian|matthew|justin|male/i;
 function chosenVoice(){
  if(!voices.length)return null;
- var en=voices.filter(function(x){return /^en/i.test(x.lang);});
- function find(list){return list[0]||null;}
- return find(en.filter(function(x){return /^en[-_]GB/i.test(x.lang)&&FEMALE_VOICES.test(x.name);}))
-     || find(en.filter(function(x){return /^en[-_]GB/i.test(x.lang)&&!MALE_VOICES.test(x.name);}))
-     || find(en.filter(function(x){return FEMALE_VOICES.test(x.name);}))
-     || find(en.filter(function(x){return /^en[-_]GB/i.test(x.lang);}))
-     || find(en.filter(function(x){return /^en[-_]US/i.test(x.lang);}))
-     || find(en)
-     || null; /* null = leave default voice + lang untouched */
+ if(savedVoiceName){
+  var saved=voices.filter(function(v){return v.name===savedVoiceName;})[0];
+  if(saved)return saved;
+ }
+ var list=englishVoices();
+ return list.length?list[0]:null;
 }
 function pickVoice(){
  if(!voices.length)loadVoices();
@@ -914,7 +816,7 @@ function pickVoice(){
 function stopKeepAlive(){if(keepAliveInt){clearInterval(keepAliveInt);keepAliveInt=null;}}
 function speak(text,rate,done){
  if(!window.speechSynthesis){
-  setSoundStatus("🔇 Sound is not supported in this browser. මේ browser එකේ සද්දේ නෑ — Safari එකෙන් open කරන්න.",true);
+  setSoundStatus("🔇 Sound is not supported in this browser. Open this page in Safari.",true);
   if(done)done();return;
  }
  unlockAudioContext();
@@ -922,20 +824,20 @@ function speak(text,rate,done){
  var chunks=chunkText(text),voice=pickVoice(),started=false,finished=false;
  function fin(ok){
   if(finished||token!==speakToken)return;finished=true;stopKeepAlive();
-  setStage("","Ready · සූදානම්");
-  if(ok)setSoundStatus("✓ Sound played · සද්දේ ඇහුනා. ආයෙ අහන්න 🔊 Listen Again ඔබන්න.");
+  setStage("","Ready");
+  if(ok)setSoundStatus("✓ Sound played. Tap 🔊 Listen Again to hear it again.");
   if(done)done();
  }
  function queue(){
   if(token!==speakToken)return;
   liveUtterances=chunks.map(function(chunk,i){
    var u=new SpeechSynthesisUtterance(chunk);
-   u.volume=1;u.rate=rate||0.95;u.pitch=1.05;
-   if(voice){u.voice=voice;u.lang=voice.lang;}
+   u.volume=1;u.rate=rate||0.95;u.pitch=1.0;
+   if(voice){u.voice=voice;u.lang=voice.lang;}else{u.lang="en-US";}
    u.onstart=function(){
     if(token!==speakToken)return;started=true;speechUnlocked=true;
-    setStage("speaking","Speaking · කතා කරනවා");
-    setSoundStatus("🔊 Speaking… Ms. Nimala කතා කරනවා. සද්දේ නැත්නම් silent switch එකයි volume එකයි බලන්න.");
+    setStage("speaking","Speaking");
+    setSoundStatus("🔊 Speaking… Ms. Nimala is speaking. No sound? Check the silent switch and volume.");
     stopKeepAlive();
     keepAliveInt=setInterval(function(){
      try{if(speechSynthesis.speaking)speechSynthesis.resume();}catch(e){}
@@ -946,7 +848,7 @@ function speak(text,rate,done){
     var err=(ev&&ev.error)||"unknown";
     if(err==="canceled"||err==="interrupted")return; /* we replaced it */
     if(token!==speakToken)return;
-    setSoundStatus("🔇 Sound blocked ("+err+") — tap 🔊 Test Sound. සද්දේ block වෙලා: silent switch off කරලා, volume වැඩි කරලා Test Sound ඔබන්න.",true);
+    setSoundStatus("🔇 Sound blocked ("+err+") — silent switch off, volume up, then tap 🔊 Test Voice.",true);
     fin(false);
    };
    return u;
@@ -961,7 +863,7 @@ function speak(text,rate,done){
   /* iOS sometimes accepts speak() and then never starts: say so plainly. */
   setTimeout(function(){
    if(token===speakToken&&!started&&!finished){
-    setSoundStatus("🔇 Sound did not start — tap 🔊 Test Sound. සද්දේ පටන් ගත්තේ නෑ: silent switch off, volume up, ඊට පස්සේ Test Sound ඔබන්න.",true);
+    setSoundStatus("🔇 Sound did not start — silent switch off, volume up, then tap 🔊 Test Voice.",true);
    }
   },1600);
   /* Safety net if onend never fires. */
@@ -981,8 +883,8 @@ function cancelSpeech(){
 /* Test Sound buttons (home hero, home help, interview room) */
 Array.prototype.forEach.call(document.querySelectorAll(".testSoundBtn"),function(b){
  b.onclick=function(){
-  setSoundStatus("🔊 Playing test sound… සද්දේ ඇහෙනවද බලන්න.");
-  speak("Hello, I am Nimala. Can you hear me? I will ask you questions, and you answer with your voice.",0.95);
+  setSoundStatus("🔊 Playing test voice… Can you hear Ms. Nimala?");
+  speak("Hello, I am Nimala. Can you hear me? Tell me about yourself.",0.95);
  };
 });
 if(window.speechSynthesis){
@@ -991,79 +893,126 @@ if(window.speechSynthesis){
 }
 
 /* ---------- Read & Speak teleprompter ---------- */
-var readAlong=true,readWordsArr=[],readMatched={};
+var readAlong=true,readWordsArr=[],readMatched={},altWords=[];
 var NUMWORDS={zero:"0",one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10",eleven:"11",twelve:"12",thirteen:"13",fourteen:"14",fifteen:"15",sixteen:"16",seventeen:"17",eighteen:"18",nineteen:"19",twenty:"20",thirty:"30",forty:"40",fifty:"50",sixty:"60",seventy:"70",eighty:"80",ninety:"90",hundred:"100"};
+/* Words the recogniser often hears wrong for this candidate. */
+var ALIASES={
+ lahiru:["lahiru","lahiro","lahiru's","la","hero","lahir"],
+ madusanka:["madusanka","madhusanka","madusanga","madhu","sanka","madusankar"],
+ lanka:["lanka","langka","lankar","srilanka"],
+ beruwala:["beruwala","berwala","beruwalla","bear","wala","beru"],
+ hettimulla:["hettimulla","hettimula","hetti","mulla","hettymulla"],
+ kalutara:["kalutara","kaluthara","calutara","kalutera"],
+ fifo:["fifo","feefo","fifow"],
+ expiry:["expiry","expire","expires","expired"],
+ supermarket:["supermarket","super","market"],
+ coworkers:["coworkers","coworker","co","workers"],
+ overtime:["overtime","over","time"],
+ supervisor:["supervisor","super","visor"],
+ occupation:["occupation","occupations"],
+ duties:["duties","duty"],
+ arranging:["arranging","arrange","arranged"],
+ restocked:["restocked","restock","restocking"],
+ hygienic:["hygienic","hygiene"]
+};
 function normWord(w){
  w=String(w).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]/g,"");
- var expand={dont:"do not",cant:"cannot",wont:"will not",im:"i am",ive:"i have",ill:"i will",id:"i would",youre:"you are",thats:"that is",its:"it is"};
+ var expand={dont:"do not",cant:"cannot",wont:"will not",im:"i am",ive:"i have",ill:"i will",id:"i would",youre:"you are",thats:"that is",its:"it is",whats:"what is",lets:"let us",didnt:"did not",isnt:"is not"};
  if(expand[w])return expand[w];
  return NUMWORDS[w]||w;
 }
 function spokenWords(text){
+ var s=" "+String(text||"").toLowerCase()+" ";
+ s=s.replace(/\btwenty\s+twenty\s+four\b/g," 2024 ")
+    .replace(/\btwenty\s+twenty\s+five\b/g," 2025 ")
+    .replace(/\btwo\s+thousand\s+(and\s+)?twenty\s+four\b/g," 2024 ")
+    .replace(/\btwo\s+thousand\s+(and\s+)?twenty\s+five\b/g," 2025 ")
+    .replace(/\bsri\s+lanka\b/g," sri lanka ")
+    .replace(/\bsuper\s+city\b/g," super city ");
  var out=[];
- String(text||"").split(/\s+/).forEach(function(w){normWord(w).split(" ").forEach(function(x){if(x)out.push(x);});});
+ s.split(/\s+/).forEach(function(w){normWord(w).split(" ").forEach(function(x){if(x)out.push(x);});});
  return out;
 }
+function editDist(a,b){
+ if(Math.abs(a.length-b.length)>2)return 9;
+ var dp=[];for(var i=0;i<=a.length;i++){dp[i]=[i];}
+ for(var j=0;j<=b.length;j++){dp[0][j]=j;}
+ for(var i2=1;i2<=a.length;i2++)for(var j2=1;j2<=b.length;j2++){
+  dp[i2][j2]=Math.min(dp[i2-1][j2]+1,dp[i2][j2-1]+1,dp[i2-1][j2-1]+(a[i2-1]===b[j2-1]?0:1));
+ }
+ return dp[a.length][b.length];
+}
+function wordMatch(target,heard){
+ if(!target||!heard)return false;
+ if(target===heard)return true;
+ var al=ALIASES[target];
+ if(al&&al.indexOf(heard)>-1)return true;
+ /* partial / prefix while he is still saying a long word */
+ if(target.length>=4&&heard.length>=4&&(target.indexOf(heard)===0||heard.indexOf(target)===0))return true;
+ if(target.length>=8&&heard.length>=6&&editDist(target,heard)<=2)return true;
+ if(target.length>=5&&heard.length>=4&&editDist(target,heard)<=1)return true;
+ /* common endings: work/working, help/helping, clean/cleaning */
+ var stem=function(w){return w.replace(/(ing|ed|es|s)$/,"");};
+ if(target.length>=4&&heard.length>=4&&stem(target)===stem(heard))return true;
+ return false;
+}
 function buildReadWords(q){
- var inBracket=false;
  readWordsArr=q.model.split(/\s+/).filter(Boolean).map(function(raw){
-  var starts=raw.indexOf("[")>-1,ends=raw.indexOf("]")>-1;
-  var optional=inBracket||starts;
-  if(starts&&!ends)inBracket=true;
-  if(ends)inBracket=false;
   var clean=raw.replace(/[\[\]]/g,"");
   var norm=normWord(clean);
-  var numeric=/^[0-9]+$/.test(norm);
-  return {raw:raw,norm:norm,required:!!norm&&!optional&&!numeric,optional:optional||numeric};
+  return {raw:raw,norm:norm,required:!!norm,optional:false};
  });
- readMatched={};
+ readMatched={};altWords=[];
 }
-function readProgress(){
- var req=readWordsArr.filter(function(w){return w.required;});
- if(!req.length)return 100;
- var hit=req.filter(function(w,i){return readMatched[readWordsArr.indexOf(w)];}).length;
- /* indexOf above is O(n^2) on a short answer — fine, but count directly: */
- hit=0;readWordsArr.forEach(function(w,i){if(w.required&&readMatched[i])hit++;});
- return Math.round(hit/req.length*100);
+function readCounts(){
+ var req=0,hit=0;
+ readWordsArr.forEach(function(w,i){if(w.required){req++;if(readMatched[i])hit++;}});
+ return {hit:hit,req:req,pct:req?Math.round(hit/req*100):100};
 }
-function updateReadHighlight(){
- if(!session)return;
- var q=curQ();if(!q)return;
+function readProgress(){return readCounts().pct;}
+function updateReadHighlight(extraText){
+ if(!session)return 0;
+ var q=curQ();if(!q)return 0;
  if(!readWordsArr.length)buildReadWords(q);
- var spoken=spokenWords($("answer").value);
+ if(extraText)altWords=spokenWords(extraText);
+ var spoken=spokenWords($("answer").value).concat(altWords);
  readMatched={};
  var ptr=0;
  spoken.forEach(function(sw){
-  for(var look=0;look<5&&ptr+look<readWordsArr.length;look++){
-   var idx=ptr+look,w=readWordsArr[idx];
-   if(!w.required){continue;}
-   if(w.norm===sw||(w.norm.length>4&&sw.length>4&&(w.norm.indexOf(sw)===0||sw.indexOf(w.norm)===0))){
-    readMatched[idx]=true;ptr=idx+1;return;
+  /* skip-ahead: search a wide window, then anywhere unmatched */
+  var found=-1;
+  for(var look=-2;look<10;look++){
+   var idx=ptr+look;
+   if(idx<0||idx>=readWordsArr.length||readMatched[idx])continue;
+   if(readWordsArr[idx].required&&wordMatch(readWordsArr[idx].norm,sw)){found=idx;break;}
+  }
+  if(found<0){
+   for(var i=0;i<readWordsArr.length;i++){
+    if(!readMatched[i]&&readWordsArr[i].required&&wordMatch(readWordsArr[i].norm,sw)){found=i;break;}
    }
   }
+  if(found>-1){readMatched[found]=true;if(found>=ptr)ptr=found+1;}
  });
- var pct=readProgress();
+ var c=readCounts();
  var nextIdx=-1;
  readWordsArr.forEach(function(w,i){if(nextIdx<0&&w.required&&!readMatched[i])nextIdx=i;});
  $("readWords").innerHTML=readWordsArr.map(function(w,i){
-  var cls="rw"+(readMatched[i]?" done":"")+(i===nextIdx?" current":"")+(w.optional?" optional":"");
+  var cls="rw"+(readMatched[i]?" done":"")+(i===nextIdx?" current":"");
   return '<span class="'+cls+'" data-rw="'+i+'">'+esc(w.raw)+'</span>';
  }).join(" ");
- $("readPct").textContent=pct+"% කියලා ඉවරයි";
- $("readBar").style.width=pct+"%";
+ $("readPct").textContent=c.pct+"%";
+ var rc=$("readCount");if(rc)rc.textContent=c.hit+"/"+c.req+" words";
+ $("readBar").style.width=c.pct+"%";
  var cur=$("readWords").querySelector(".rw.current");
- if(cur){
-  var box=$("readWords");
-  box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2);
- }
- return pct;
+ if(cur){var box=$("readWords");box.scrollTop=Math.max(0,cur.offsetTop-box.clientHeight/2);}
+ return c.pct;
 }
 function renderReadAlong(){
  var q=session?curQ():null;
  $("readToggle").setAttribute("aria-pressed",readAlong?"true":"false");
  $("readToggleSub").textContent=readAlong
-  ?"Answer එක පේනවා — mic එක ඔබලා ඒක බලගෙන හයියෙන් කියන්න. කියන වචන කොළ පාට වෙනවා."
-  :"Real test mode — answer එක පේන්නේ නෑ. ඔයාම මතකයෙන් කියන්න, ඉවර වුනාම answer එක පෙන්නනවා.";
+  ?"The answer is shown — tap the mic and read it aloud. Words turn green as you say them."
+  :"Real test mode — the answer is hidden. Say it from memory.";
  $("readCard").classList.toggle("hidden",!readAlong||!q);
  if(readAlong&&q){
   buildReadWords(q);
@@ -1105,15 +1054,13 @@ function curQ(){return byId(session.ids[session.idx]);}
 function loadQuestion(speakIt){
  var q=curQ();if(!q)return finishSession();
  session.answered=false;qStart=Date.now();
- $("qMetaLeft").textContent=(session.mode==="real"?"Real Interview · ":"")+session.title+" — Question "+(session.idx+1)+" of "+session.ids.length+"  ("+(q.cat==="first"?"":"Q")+displayId(q)+")";
- $("qCat").textContent=(stars(q)?stars(q)+" ":"")+(q.cat==="first"?"":CATS[q.cat].icon+" ")+CATS[q.cat].name;
+ $("qMetaLeft").textContent=session.title+" — Question "+(session.idx+1)+" of "+session.ids.length;
+ $("qCat").textContent="🎯 Main Target "+displayId(q)+" / 17";
  $("qProgress").style.width=(session.idx/session.ids.length*100)+"%";
  $("qText").textContent=q.q;
- $("qSi").textContent=q.si;
- $("qSi").classList.add("hidden");
  $("hintBox").classList.add("hidden");
- $("firstNote").classList.toggle("hidden",q.cat!=="first");
- $("hintBox").innerHTML="💡 <b>Hint:</b> use words like — "+esc(q.keys.slice(0,4).join(", "))+" …<br>මේ වචන උත්තරේට දාන්න උත්සාහ කරන්න.";
+ $("firstNote").classList.toggle("hidden",[1,17,2,3].indexOf(q.id)<0);
+ $("hintBox").innerHTML="💡 <b>Hint:</b> use words like — "+esc(q.keys.slice(0,4).join(", "))+" …";
  $("answer").value="";$("feedbackBox").innerHTML="";$("micMsg").innerHTML="";
  renderReadAlong();
  $("submitBtn").disabled=false;$("submitBtn").style.opacity="1";
@@ -1122,7 +1069,6 @@ function loadQuestion(speakIt){
 }
 $("replayBtn").onclick=function(){if(session)speak(curQ().q,0.95);};
 $("slowBtn").onclick=function(){if(session)speak(curQ().q,0.65);};
-$("siBtn").onclick=function(){$("qSi").classList.toggle("hidden");};
 $("hintBtn").onclick=function(){$("hintBox").classList.toggle("hidden");};
 $("skipBtn").onclick=function(){
  if(!session)return;
@@ -1150,7 +1096,7 @@ $("submitBtn").onclick=function(){
  if(!session||session.answered)return;
  var ans=$("answer").value.trim();
  if(ans.length<3){
-  $("micMsg").innerHTML='<div class="alert info">🎤 First speak or type your answer.<br>මුලින් mic එකෙන් කියන්න, නැත්නම් type කරන්න.</div>';
+  $("micMsg").innerHTML='<div class="alert info">🎤 First speak or type your answer.</div>';
   return;
  }
  stopRecognition();
@@ -1172,18 +1118,18 @@ $("submitBtn").onclick=function(){
   saveStore();
   session.results.push({id:q.id,score:score});
   var praise,si,react;
-  if(score>=80){praise="Excellent! Very good answer.";si="නියමයි! හරිම හොඳ උත්තරයක්.";react="happy";}
-  else if(score>=60){praise="Good answer! Add a little more detail.";si="හොඳයි! තව ටිකක් විස්තර එකතු කරන්න.";react="happy";}
-  else if(score>=40){praise="Good try. Use the missed words below and try again.";si="හොඳ උත්සාහයක්. අඩු වචන දාලා ආයෙ කියන්න.";react="";}
-  else{praise="Don't worry — listen to the model answer, then try again.";si="බය වෙන්න එපා. හරි උත්තරය අහලා ආයෙ උත්සාහ කරන්න.";react="";}
-  setStage(react,"Feedback · ප්‍රතිචාරය");
+  if(score>=80){praise="Excellent! Very good answer.";si="Excellent work.";react="happy";}
+  else if(score>=60){praise="Good answer! Add a little more detail.";si="Nearly perfect.";react="happy";}
+  else if(score>=40){praise="Good try. Use the missed words below and try again.";si="Add the missing words and try again.";react="";}
+  else{praise="Don't worry — listen to the model answer, then try again.";si="Listen to the model answer, then try again.";react="";}
+  setStage(react,"Feedback");
   var color=score>=60?"#5eeaa9":score>=40?"var(--gold2)":"#ff9b9b";
   $("feedbackBox").innerHTML='<div class="feedback">'+
    '<div class="scoreRow"><div class="scoreNum" style="color:'+color+'">'+score+'%</div><div><b>'+praise+'</b><p>'+si+'</p></div></div>'+
-   (readAlong?'<div class="chipLbl">📖 Answer එකෙන් '+score+'% ක් හරියට කියලා තියෙනවා · '+(score>=80?"නියමයි! තව පාරක් කියලා මතක තියාගන්න.":score>=50?"හොඳයි! කොළ පාට නොවුණු වචන බලලා ආයෙ කියන්න.":"බය වෙන්න එපා — answer එක හෙමින් බලගෙන ආයෙ කියන්න.")+'</div>':"")+
-   (!readAlong&&covered.length?'<div class="chipLbl">✓ You said · ඔයා කිව්වා</div><div class="chips">'+covered.map(function(k){return '<span class="chip ok">✓ '+esc(k)+'</span>';}).join("")+'</div>':"")+
-   (!readAlong&&missed.length?'<div class="chipLbl">＋ Add these · මේවා එකතු කරන්න</div><div class="chips">'+missed.map(function(k){return '<span class="chip miss">＋ '+esc(k)+'</span>';}).join("")+'</div>':"")+
-   '<div class="chipLbl">Model answer · හරි උත්තරය</div><div class="model">'+modelHTML(q)+'</div>'+
+   (readAlong?'<div class="chipLbl">📖 You said '+score+'% of the answer words'+(score>=80?" — excellent! Say it once more to remember it.":score>=50?" — good! Look at the words that are not green and say it again.":" — do not worry. Read it slowly and say it again.")+'</div>':"")+
+   (!readAlong&&covered.length?'<div class="chipLbl">✓ You said</div><div class="chips">'+covered.map(function(k){return '<span class="chip ok">✓ '+esc(k)+'</span>';}).join("")+'</div>':"")+
+   (!readAlong&&missed.length?'<div class="chipLbl">＋ Add these</div><div class="chips">'+missed.map(function(k){return '<span class="chip miss">＋ '+esc(k)+'</span>';}).join("")+'</div>':"")+
+   '<div class="chipLbl">Model answer</div><div class="model">'+modelHTML(q)+'</div>'+
    '<div class="row"><button class="btn btnGold btnSmall" id="listenModel">🔊 Listen to Model Answer</button>'+
    '<button class="btn btnGhost btnSmall" id="tryAgain">🔁 Try Again</button>'+
    '<button class="btn btnPrimary btnSmall" id="nextBtn">'+(session.idx+1>=session.ids.length?"Finish ✓":"Next Question →")+'</button></div></div>';
@@ -1192,7 +1138,7 @@ $("submitBtn").onclick=function(){
    session.results.pop();session.answered=false;
    $("feedbackBox").innerHTML="";$("answer").value="";
    renderReadAlong();
-   setStage("","Your turn · ඔයාගේ වාරය");
+   setStage("","Your turn");
    $("readCard").scrollIntoView({behavior:"smooth",block:"center"});
   };
   $("nextBtn").onclick=nextQ;
@@ -1206,12 +1152,12 @@ function finishSession(){
  var best=res.length?Math.max.apply(null,res.map(function(r){return r.score;})):0;
  var isOneShot=session.mode==="oneshot";
  $("reportTitle").textContent=isOneShot
-  ?(avg>=70?"🎯 One Shot Ready!":avg>=50?"🎯 One Shot — ලඟටම ඇවිත්!":"🎯 One Shot — තව පාරක් practice කරමු!")
-  :(avg>=70?"🎉 Great job! You are interview-ready.":avg>=50?"💪 Good progress — keep practicing!":"🌱 Good start — practice makes it easy!");
+  ?(avg>=70?"🎯 One Shot Ready!":avg>=50?"🎯 One Shot — Nearly There!":"🎯 One Shot — Practise Once More!")
+  :(avg>=70?"🎉 Great job! You are interview-ready.":avg>=50?"💪 Good progress — keep practising!":"🌱 Good start — practise makes it easy!");
  $("reportSub").textContent=(isOneShot
-  ?(avg>=70?"නියමයි machan! Service letter answers exact, strong answer එකත් ready. ":avg>=50?"හොඳයි! Weak ප්‍රශ්න ටික ආයෙ practice කරන්න. ":"බය වෙන්න එපා — answer බලගෙන තව පාරක් කියන්න. ")
-    +(session.readStart?"Dan toggle OFF karala, answer nathuwa One Shot eka aye karanna — real interview eka wage.":"Answer nathuwa kala eka niyamai! Interview ekedi me widiyatama, confident widiyata kiyanna.")
-  :(avg>=70?"නියමයි! ඔයා interview එකට සූදානම්.":avg>=50?"හොඳ ප්‍රගතියක්. තව practice කරන්න.":"හොඳ ආරම්භයක්. දුර්වල ප්‍රශ්න ආයෙ practice කරන්න."))
+  ?(avg>=70?"Excellent! Your answers are strong and clear. ":avg>=50?"Good! Practise the weak questions again. ":"Do not worry — read the answers aloud once more. ")
+    +(session.readStart?"Now turn Read & Speak OFF and do One Shot again from memory — like the real interview.":"You did it from memory. In the interview, answer in the same confident way.")
+  :(avg>=70?"Excellent! You are ready for the interview.":avg>=50?"Good progress. Keep practising.":"Good start. Practise the weak questions again."))
   +"  ·  "+session.title+" — "+res.length+" questions";
  $("repAvg").textContent=avg+"%";$("repBest").textContent=best+"%";
  $("repTime").textContent=fmtTime(Math.floor((Date.now()-sessionStart)/1000));
@@ -1226,7 +1172,7 @@ function finishSession(){
  var ao=$("againOneShot");
  ao.classList.toggle("hidden",!isOneShot);
  if(isOneShot){
-  ao.textContent=session.readStart?"🎯 One Shot Aye — Answer Nathuwa (Toggle OFF)":"🎯 One Shot Aye Practice Karanna";
+  ao.textContent=session.readStart?"🎯 One Shot Again — Answers Hidden":"🎯 One Shot Again";
   ao.onclick=function(){startOneShot(!session.readStart);};
  }
  show("viewReport");
@@ -1246,20 +1192,19 @@ function finishSession(){
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var recog=null,listening=false,wantListening=false,restartCount=0,baseText="",finalText="";
-var recogLang="en-IN",recogFailed=false,pendingLangRestart=false;
+var recogLang="en-US",micStartedAt=0,recogFailed=false,pendingLangRestart=false;
 var mediaRec=null,recChunks=[],recUrl=null,recording=false,recStream=null,fallbackReason="",micChecking=false,suppressRecMsg=false;
 function micFixStepsHTML(){
- return '<div class="micFixSteps"><h3>🔧 Mic permission hadanna me steps karanna · Fix mic permission</h3>'+
- '<p><b>Safari eke Microphone = Allow thibbath</b>, uda <b>"..."</b> eke <b>Device permissions</b> wala Microphone = <b>Blocked</b> nam mic wada karanne na — <b>eka reset karanna ona.</b><br>'+
- 'Even if Safari shows Microphone = Allow, if Device permissions shows Blocked, the mic will not work — you must reset it.</p>'+
+ return '<div class="micFixSteps"><h3>🔧 Fix Mic Permission</h3>'+
+ '<p><b>Even if Safari shows Microphone = Allow</b>, if <b>Device permissions</b> shows Microphone = <b>Blocked</b>, the mic will not work — <b>you must reset it.</b></p>'+
  '<ol>'+
- '<li>Uda dakune thiyena <b>"..."</b> (three dots) obanna. <span style="color:var(--mut)">Tap the "..." at the top right.</span></li>'+
- '<li><b>"Device permissions"</b> wala Microphone = <b>Blocked</b> nam, <b>"Reset permissions"</b> obanna. <span style="color:var(--mut)">If Microphone shows Blocked, tap "Reset permissions".</span></li>'+
- '<li>Page eka <b>refresh</b> karanna. <span style="color:var(--mut)">Refresh the page.</span></li>'+
- '<li>Mic eka obala, permission ahanakota <b>"Allow"</b> denna. <span style="color:var(--mut)">Tap the mic and tap "Allow" when asked.</span></li>'+
+ '<li>Tap the <b>"..."</b> (three dots) at the top right.</li>'+
+ '<li>If Microphone shows <b>Blocked</b>, tap <b>"Reset permissions"</b>.</li>'+
+ '<li><b>Refresh</b> the page.</li>'+
+ '<li>Tap the mic and tap <b>"Allow"</b> when asked.</li>'+
  '</ol>'+
- '<p class="also">Thawath balanna · Also check: Safari address bar menu → <b>Website Settings → Microphone → Allow</b>, saha iPhone <b>Settings → Apps → Safari → Microphone → Ask / Allow</b>.<br>'+
- 'Eeta kalin <b>Record my voice</b> obala record karannath, nathnam yatin <b>type</b> karala uththara dennath puluwan. · Until then you can record your voice or type your answer below.</p></div>';
+ '<p class="also">Also check: Safari address bar menu → <b>Website Settings → Microphone → Allow</b>, and iPhone <b>Settings → Apps → Safari → Microphone → Ask / Allow</b>.<br>'+
+ 'Until then, you can <b>record your voice</b> or <b>type</b> your answer below.</p></div>';
 }
 Array.prototype.forEach.call(document.querySelectorAll(".micFixSlot"),function(el){el.innerHTML=micFixStepsHTML();});
 document.addEventListener("click",function(ev){
@@ -1290,19 +1235,19 @@ function setMicUI(live,mode){
  $("micBtn").classList.toggle("live",live);
  $("micBtn").textContent=live?"⏹":"🎤";
  if(mode==="checking"){
-  $("micTitle").textContent="Checking mic… permission බලනවා";
-  $("micSub").textContent="Permission අහුවොත් Allow ඔබන්න.";
+  $("micTitle").textContent="Starting mic…";
+  $("micSub").textContent="If asked, tap Allow. Then speak in English.";
  }else if(mode==="recording"){
-  $("micTitle").textContent="Recording… speak now · දැන් කතා කරන්න";
-  $("micSub").textContent="ඉවර වුනාම ⏹ ඔබන්න. ඊට පස්සේ ▶ අහලා, උත්තරය type කරන්න.";
+  $("micTitle").textContent="Recording… speak now";
+  $("micSub").textContent="Tap ⏹ when you finish. Then listen and type your answer.";
  }else if(live){
-  $("micTitle").textContent="Listening… speak now · දැන් කතා කරන්න";
-  $("micSub").textContent="අහගෙන ඉන්නවා… English වලින් කියන්න. ඉවර වුනාම ⏹ ඔබන්න.";
+  $("micTitle").textContent="Listening… speak now";
+  $("micSub").textContent="Words turn green as you say them. Tap ⏹ when you finish.";
  }else{
   $("micTitle").textContent="Tap the mic & speak";
-  $("micSub").textContent="Mic එක ඔබලා English වලින් උත්තර දෙන්න. ඉවර වුනාම ආයෙ ඔබන්න.";
+  $("micSub").textContent="Tap the mic and answer in English. Tap again when you finish.";
  }
- if(live)setStage("listening","Listening · අහගෙන ඉන්නවා");
+ if(live)setStage("listening","Listening");
 }
 function isBlockedCode(code){
  return code==="not-allowed"||code==="service-not-allowed"||code==="NotAllowedError"||code==="SecurityError";
@@ -1310,21 +1255,21 @@ function isBlockedCode(code){
 function micErrorHTML(code,detail){
  var exact=detail?'<br><span style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px">Error: '+esc(detail)+'</span>':"";
  if(isBlockedCode(code)){
-  return '<b>🎤 Mic permission is blocked.</b> Mic ekata permission na — pahala steps tika karanna.'+
-   '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="micFixRoom">🔧 Mic Permission Hadanna / Fix Mic Permission</button>'+
+  return '<b>🎤 Mic permission is blocked.</b> Follow the steps below.'+
+   '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="micFixRoom">🔧 Fix Mic Permission</button>'+
    micFixStepsHTML()+exact;
  }
  if(code==="no-speech"){
-  return '<b>🔇 I could not hear you.</b> සද්දේ ඇහුනේ නෑ. Phone එක ලඟට අරන්, නිශ්ශබ්ද තැනක ආයෙ mic එක ඔබලා හයියෙන් කියන්න. කියපු දේ box එකේ තියෙනවා.'+exact;
+  return '<b>🔇 I could not hear you.</b> Hold the phone closer, find a quiet place, tap the mic and speak loudly. What you said is saved in the box.'+exact;
  }
  if(code==="audio-capture"||code==="NotFoundError"||code==="NotReadableError"){
-  return '<b>🎤 Microphone could not be opened.</b> Mic එක open කරන්න බැරි වුනා. Headphones ගලවලා, වෙන app එකක් mic එක use කරනවනම් ඒක වහලා, ආයෙ mic එක ඔබන්න. නැත්නම් type කරන්න.'+
-   '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="micFixRoom">🔧 Mic Permission Hadanna / Fix Mic Permission</button>'+exact;
+  return '<b>🎤 Microphone could not be opened.</b> Remove headphones, close any app using the mic, then tap the mic again. Or type your answer.'+
+   '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="micFixRoom">🔧 Fix Mic Permission</button>'+exact;
  }
  if(code==="network"){
-  return '<b>📶 Voice needs internet.</b> Voice එකට internet ඕනේ. Connection එක බලලා ආයෙ උත්සාහ කරන්න, නැත්නම් type කරන්න.'+exact;
+  return '<b>📶 Voice needs internet.</b> Check your connection and try again, or type your answer.'+exact;
  }
- return '<b>🎤 Voice stopped.</b> ආයෙ mic එක ඔබලා කියන්න, නැත්නම් type කරන්න. කියපු දේ box එකේ තියෙනවා.'+exact;
+ return '<b>🎤 Voice stopped.</b> Tap the mic and speak again, or type your answer. What you said is saved in the box.'+exact;
 }
 function showMicError(code,detail){
  lastMicError=detail||code;updateDiag();
@@ -1341,34 +1286,32 @@ function startRecognition(){
  if(!wantListening)return;
  recogFailed=false;
  recog=new SR();
- recog.lang=recogLang; /* en-IN hears Sri Lankan English well; falls back to en-US */
- recog.interimResults=true;
- recog.continuous=!isIOS; /* continuous=true is broken on iOS Safari */
- recog.maxAlternatives=1;
+ recog.lang="en-US";
+ recog.interimResults=true;   /* live words, do not wait for final */
+ recog.continuous=true;       /* keep listening through short pauses */
+ recog.maxAlternatives=5;     /* check every guess for word matches */
  recog.onstart=function(){
   setMicUI(true);
-  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Listening… දැන් කතා කරන්න.</b> කියන දේ යට box එකේ type වෙනවා.</div>';
+  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Listening… speak now.</b> Your words appear below and turn green instantly.</div>';
  };
  recog.onspeechstart=function(){restartCount=0;};
  recog.onresult=function(ev){
-  var interim="";
-  for(var i=ev.resultIndex;i<ev.results.length;i++){
-   var t=ev.results[i][0].transcript;
-   if(ev.results[i].isFinal){finalText+=t+" ";restartCount=0;}
-   else interim+=t;
+  var interim="",alts=[];
+  for(var i=0;i<ev.results.length;i++){
+   var res=ev.results[i];
+   for(var a=0;a<res.length;a++){alts.push(res[a].transcript);}
+   if(i>=ev.resultIndex){
+    if(res.isFinal){finalText+=res[0].transcript+" ";restartCount=0;}
+    else interim+=res[0].transcript;
+   }
   }
   $("answer").value=((baseText?baseText+" ":"")+finalText+interim).trim();
-  if(readAlong)updateReadHighlight();
+  if(readAlong)updateReadHighlight(alts.join(" "));
  };
  recog.onerror=function(ev){
   var code=ev.error||"unknown";
   lastMicError=code;updateDiag();
-  if(code==="language-not-supported"&&recogLang!=="en-US"){
-   recogLang="en-US";pendingLangRestart=true;return;
-  }
   if(isBlockedCode(code)||code==="audio-capture"){
-   /* Recognition blocked here: try recording via getUserMedia next.
-      If that is blocked too, the exact unblock steps are shown. */
    recogFailed=true;wantListening=false;setMicUI(false);
    startFallbackRecording(code);
    return;
@@ -1377,33 +1320,28 @@ function startRecognition(){
    recogFailed=true;wantListening=false;setMicUI(false);
    showMicError("network","network (voice recognition needs internet)");
   }
-  /* no-speech / aborted: onend decides whether to restart */
+  /* no-speech / aborted: onend restarts fast, transcript kept */
  };
  recog.onend=function(){
-  if(recording||recogFailed)return; /* fallback / error already took over */
-  if(pendingLangRestart){
-   pendingLangRestart=false;
-   if(wantListening)setTimeout(startRecognition,250);
-   return;
-  }
-  if(wantListening&&restartCount<6){
-   /* iOS stops on silence — restart, keeping everything said so far. */
+  if(recording||recogFailed)return;
+  if(wantListening&&Date.now()-micStartedAt<180000){
    restartCount++;
    setMicUI(true);
-   $("micTitle").textContent="Still listening… තව කියන්න";
-   setTimeout(startRecognition,300);
+   $("micTitle").textContent="Still listening… keep speaking";
+   setTimeout(startRecognition,60); /* fast restart, minimal gap */
    return;
   }
   var wasWanted=wantListening;
   wantListening=false;setMicUI(false);
   if(wasWanted&&$("answer").value.trim()){
-   $("micMsg").innerHTML='<div class="alert info">✓ Got it! කියපු දේ save වුනා. තව කියන්න ඕනෙනම් mic එක ආයෙ ඔබන්න, නැත්නම් <b>Check My Answer</b> ඔබන්න.</div>';
+   $("micMsg").innerHTML='<div class="alert info">✓ Got it! Tap <b>Check My Answer</b>, or tap the mic to say more.</div>';
   }else if(wasWanted){
    showMicError("no-speech","no-speech (recognition ended with no words)");
   }
  };
  try{recog.start();}
  catch(e){
+  if(wantListening&&Date.now()-micStartedAt<180000){setTimeout(startRecognition,120);return;}
   recogFailed=true;wantListening=false;setMicUI(false);
   lastMicError=(e.name||"Error")+": "+(e.message||e);updateDiag();
   startFallbackRecording(lastMicError);
@@ -1417,20 +1355,19 @@ $("micBtn").onclick=function(){
   if(recog){try{recog.stop();}catch(e){}}
   setMicUI(false);
   if($("answer").value.trim()){
-   $("micMsg").innerHTML='<div class="alert info">✓ Got it! කියපු දේ save වුනා. <b>Check My Answer</b> ඔබන්න.</div>';
+   $("micMsg").innerHTML='<div class="alert info">✓ Got it! Tap <b>Check My Answer</b>.</div>';
   }
   return;
  }
  cancelSpeech();
  unlockAudioContext();
  $("micMsg").innerHTML="";
- baseText=$("answer").value.trim();finalText="";restartCount=0;
+ baseText=$("answer").value.trim();finalText="";restartCount=0;micStartedAt=Date.now();altWords=[];
  if(SR){
-  /* Recognition FIRST, synchronously inside this tap — no getUserMedia
-     before it. Permission ahanakota Allow denna. */
+  /* Recognition FIRST, synchronously inside this tap. */
   wantListening=true;
   setMicUI(true,"checking");
-  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Mic eka on karanawa…</b> Permission ahanakota <b>Allow</b> denna. Ita passe English walin kiyanna.</div>';
+  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Starting the mic…</b> If asked, tap <b>Allow</b>. Then speak in English.</div>';
   startRecognition();
   return;
  }
@@ -1459,11 +1396,11 @@ function startFallbackRecording(reason){
   showMicError(isBlockedCode(reason)?reason:"not-allowed",reason+" — recording is not available either. Type your answer below.");
   return;
  }
- $("micMsg").innerHTML='<div class="alert info">🎤 Voice typing block una wage ('+esc(reason)+'). <b>Record</b> karanna puluwanda balanawa… Permission ahanakota <b>Allow</b> denna.</div>';
+ $("micMsg").innerHTML='<div class="alert info">🎤 Live voice typing is blocked here ('+esc(reason)+'). Checking if recording works… If asked, tap <b>Allow</b>.</div>';
  setMicUI(true,"checking");
  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
   startRecording(stream,reason);
-  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Live voice typing is blocked in this page</b> ('+esc(reason)+'), so I switched to <b>recording</b> — speak now, tap ⏹ when done, then ▶ listen and type your answer.<br>මේ page එක ඇතුලේ voice typing block වෙලා, ඒ නිසා <b>record</b> කරනවා. දැන් කතා කරන්න, ඉවර වුනාම ⏹ ඔබලා, අහලා type කරන්න.</div>';
+  $("micMsg").innerHTML='<div class="alert info">🎤 <b>Live voice typing is blocked in this page</b> ('+esc(reason)+'), so I switched to <b>recording</b> — speak now, tap ⏹ when done, then ▶ listen and type your answer.</div>';
  }).catch(function(err){
   setMicUI(false);
   var detail=(err&&err.name?err.name:"Error")+": "+(err&&err.message?err.message:String(err));
@@ -1494,8 +1431,8 @@ function startRecording(stream,reason){
   recUrl=URL.createObjectURL(new Blob(recChunks,{type:mediaRec.mimeType||"audio/mp4"}));
   $("playRecBtn").classList.remove("hidden");
   $("recBtn").textContent="⏺ Record my voice";
-  setMicUI(false);setStage("","Ready · සූදානම්");
-  if(!suppressRecMsg)$("micMsg").innerHTML='<div class="alert info">✓ Recorded! <b>▶ Play recording</b> ඔබලා ඔයාගේ සද්දේ අහන්න, ඊට පස්සේ උත්තරය type කරලා <b>Check My Answer</b> ඔබන්න.</div>';
+  setMicUI(false);setStage("","Ready");
+  if(!suppressRecMsg)$("micMsg").innerHTML='<div class="alert info">✓ Recorded! Tap <b>▶ Play recording</b> to hear yourself, then type your answer and tap <b>Check My Answer</b>.</div>';
  };
  mediaRec.start();
  recording=true;
@@ -1511,7 +1448,7 @@ $("recBtn").onclick=function(){
  if(recording){stopRecording();return;}
  cancelSpeech();unlockAudioContext();
  if(!navigator.mediaDevices||!window.MediaRecorder){
-  showMicError("audio-capture","Recording is not available here. Type your answer below. · මෙතන record කරන්න බෑ, type කරන්න.");
+  showMicError("audio-capture","Recording is not available here. Type your answer below.");
   return;
  }
  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -1525,7 +1462,7 @@ $("playRecBtn").onclick=function(){
  if(!recUrl)return;
  var a=new Audio(recUrl);
  a.play().catch(function(err){
-  $("micMsg").innerHTML='<div class="alert err">▶ Playback blocked ('+esc((err&&err.name)||"error")+'). Silent switch off කරලා volume වැඩි කරලා ආයෙ ඔබන්න.</div>';
+  $("micMsg").innerHTML='<div class="alert err">▶ Playback blocked ('+esc((err&&err.name)||"error")+'). Silent switch off, volume up, then tap again.</div>';
  });
 };
 /* ---------- Mic Test: live input level meter ---------- */
@@ -1535,7 +1472,7 @@ function stopMicTest(){
  if(micTestTimer)clearTimeout(micTestTimer);micTestTimer=null;
  if(micTestStream)micTestStream.getTracks().forEach(function(t){t.stop();});
  micTestStream=null;
- if(micTestBtnActive)micTestBtnActive.textContent="🎤 Mic Test · Mic එක test කරන්න";
+ if(micTestBtnActive)micTestBtnActive.textContent="🎤 Mic Test";
  micTestBtnActive=null;
  Array.prototype.forEach.call(document.querySelectorAll(".meterFill"),function(el){el.style.width="0%";});
 }
@@ -1548,7 +1485,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".micTestBtn"),function(b
   var fill=box?box.querySelector(".meterFill"):null;
   var status=box?box.querySelector(".micTestStatus"):null;
   if(box)box.classList.remove("hidden");
-  if(status)status.textContent="Checking mic… permission අහුවොත් Allow ඔබන්න.";
+  if(status)status.textContent="Checking mic… if asked, tap Allow.";
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
    lastMicError="getUserMedia not available";updateDiag();
    if(status)status.textContent="🎤 Mic test unavailable: getUserMedia is not available in this browser.";
@@ -1557,7 +1494,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".micTestBtn"),function(b
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
    micTestStream=stream;micTestBtnActive=btn;
    btn.textContent="⏹ Stop Mic Test";
-   if(status)status.innerHTML="✓ <b>Mic works!</b> දැන් කතා කරන්න — bar එක යන්න ඕනේ. Speak now and watch the bar move.";
+   if(status)status.innerHTML="✓ <b>Mic works!</b> Speak now and watch the bar move.";
    try{
     var AC=window.AudioContext||window.webkitAudioContext;
     var ctx=audioCtx||new AC();audioCtx=ctx;
@@ -1574,14 +1511,14 @@ Array.prototype.forEach.call(document.querySelectorAll(".micTestBtn"),function(b
      micTestRAF=requestAnimationFrame(draw);
     })();
    }catch(e){
-    if(status)status.textContent="✓ Mic permission OK, but the level meter failed ("+(e.name||"error")+"). Mic එක වැඩ, meter එක විතරයි බැරි.";
+    if(status)status.textContent="✓ Mic permission OK, but the level meter failed ("+(e.name||"error")+").";
    }
    micTestTimer=setTimeout(stopMicTest,10000);
   }).catch(function(err){
    var detail=(err&&err.name?err.name:"Error")+": "+(err&&err.message?err.message:String(err));
    lastMicError=detail;updateDiag();
-   if(status)status.innerHTML="🎤 <b>Mic test failed.</b> Mic eka block wela — pahala steps karanna."+
-    '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="'+(btn.getAttribute("data-fix-target")||"micFixHome")+'">🔧 Mic Permission Hadanna / Fix Mic Permission</button>'+
+   if(status)status.innerHTML="🎤 <b>Mic test failed.</b> Follow the steps below."+
+    '<button type="button" class="btn btnGold fixMicBtn" data-mic-fix="'+(btn.getAttribute("data-fix-target")||"micFixHome")+'">🔧 Fix Mic Permission</button>'+
     micFixStepsHTML()+
     "<br><span style='font-family:ui-monospace,Menlo,monospace;font-size:12.5px'>Error: "+esc(detail)+"</span>";
   });
@@ -1595,92 +1532,74 @@ $("camBtn").onclick=function(){
  var pip=$("roomStage").querySelector(".pip");
  if(camStream){
   camStream.getTracks().forEach(function(t){t.stop();});camStream=null;
-  pip.classList.remove("on");$("camBtn").textContent="📷 My Camera · මගේ කැමරාව";return;
+  pip.classList.remove("on");$("camBtn").textContent="📷 My Camera";return;
  }
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  $("camMsg").innerHTML='<div class="alert info">Camera is not available in this browser — you can still practice. · කැමරාව නැතුවත් practice කරන්න පුළුවන්.</div>';return;
+  $("camMsg").innerHTML='<div class="alert info">Camera is not available in this browser — you can still practise.</div>';return;
  }
  navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(stream){
   camStream=stream;
   var v=$("roomStage").querySelector("video");v.srcObject=stream;
   pip.classList.add("on");$("camMsg").innerHTML="";
-  $("camBtn").textContent="📷 Camera Off · කැමරාව වහන්න";
+  $("camBtn").textContent="📷 Camera Off";
  }).catch(function(){
-  $("camMsg").innerHTML='<div class="alert info">📷 Camera permission was not given — no problem, practice continues without it.<br>කැමරාවට permission දුන්නේ නෑ — කමක් නෑ, කැමරාව නැතුව practice කරන්න පුළුවන්. ඕනෙනම් Safari <b>AA → Website Settings → Camera → Allow</b>.</div>';
+  $("camMsg").innerHTML='<div class="alert info">📷 Camera permission was not given — no problem, practise continues without it.</div>';
  });
 };
 function stopAll(){
  stopRecognition();stopMicTest();clearInterval(timerInt);
  cancelSpeech();
- setStage("","Ready · සූදානම්");
+ setStage("","Ready");
 }
 
 /* ---------- Flashcards ---------- */
-var activeFilter="first";
+var activeFilter="all";
 function renderFilters(){
- var items=[["first","⭐ First 29"],["top","⭐⭐⭐ අනිවාර්ය 13"],["extra","Extra Supermarket 50 (optional)"]].concat(Object.keys(CATS).filter(function(k){return k!=="first";}).map(function(k){return[k,CATS[k].icon+" "+CATS[k].name];}));
- $("filterChips").innerHTML=items.map(function(it){
-  return '<button class="fchip'+(activeFilter===it[0]?" on":"")+'" data-f="'+it[0]+'">'+it[1]+'</button>';
- }).join("");
- Array.prototype.forEach.call(document.querySelectorAll("[data-f]"),function(b){
-  b.onclick=function(){activeFilter=b.dataset.f;renderFilters();renderCards();};
- });
+ $("filterChips").innerHTML='<button class="fchip on">🎯 Main Target 17</button>';
 }
 function renderCards(){
  var term=$("search").value.trim().toLowerCase();
- var list=Q.filter(function(q){
-  if(activeFilter==="top"&&TOP_IDS.indexOf(q.id)<0)return false;
-  else if(activeFilter==="extra"&&q.cat==="first")return false;
-  else if(activeFilter!=="top"&&activeFilter!=="extra"&&q.cat!==activeFilter)return false;
+ var list=firstQs().filter(function(q){
   if(!term)return true;
-  return (q.q+" "+q.si+" "+q.model+" "+CATS[q.cat].name).toLowerCase().indexOf(term)>-1;
+  return (q.q+" "+q.model).toLowerCase().indexOf(term)>-1;
  });
- if(activeFilter==="first"||activeFilter==="top")list.sort(function(a,b){return FIRST_ORDER.indexOf(a.id)-FIRST_ORDER.indexOf(b.id);});
  $("noResults").classList.toggle("hidden",list.length>0);
  $("qaList").innerHTML=list.map(function(q){
   var best=store.best[q.id];
-  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+displayId(q)+'</span><div><h3>'+(stars(q)?'<span class="starTag">'+stars(q)+'</span> ':"")+esc(q.q)+'</h3><div class="si">'+esc(q.si)+' · '+CATS[q.cat].icon+' '+CATS[q.cat].name+'</div></div>'+
+  return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+displayId(q)+'</span><div><h3>'+esc(q.q)+'</h3><div class="si">🎯 Main Target '+displayId(q)+' / 17</div></div>'+
   (best!=null?'<span class="best">Best '+best+'%</span>':"")+'</div>'+
   '<div class="model hidden" id="model-'+q.id+'">'+modelHTML(q)+'</div>'+
   '<div class="row"><button class="btn btnGhost btnSmall" data-reveal="'+q.id+'">👁 Show Answer</button>'+
   '<button class="btn btnGhost btnSmall" data-listenq="'+q.id+'">🔊 Question</button>'+
   '<button class="btn btnGhost btnSmall" data-listena="'+q.id+'">🔊 Answer</button>'+
-  '<button class="btn btnPrimary btnSmall" data-practice="'+q.id+'">🎤 Practice This</button></div></article>';
+  '<button class="btn btnPrimary btnSmall" data-practice="'+q.id+'">🎤 Practise This</button></div></article>';
  }).join("");
  Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"),function(b){
   b.onclick=function(){var m=$("model-"+b.dataset.reveal);m.classList.toggle("hidden");b.textContent=m.classList.contains("hidden")?"👁 Show Answer":"🙈 Hide Answer";};
  });
  Array.prototype.forEach.call(document.querySelectorAll("[data-listenq]"),function(b){b.onclick=function(){speak(byId(+b.dataset.listenq).q,0.95);};});
- Array.prototype.forEach.call(document.querySelectorAll("[data-listena]"),function(b){b.onclick=function(){speak(byId(+b.dataset.listena).model,0.88);};});
+ Array.prototype.forEach.call(document.querySelectorAll("[data-listena]"),function(b){b.onclick=function(){speak(byId(+b.dataset.listena).model,0.9);};});
  Array.prototype.forEach.call(document.querySelectorAll("[data-practice]"),function(b){
-  b.onclick=function(){startSession([+b.dataset.practice],"practice","Single Question");};
+  b.onclick=function(){startSession([+b.dataset.practice],"practice","Main Target");};
  });
 }
 $("search").addEventListener("input",renderCards);
 
 /* ---------- Home actions ---------- */
 function realInterviewIds(){
- /* Real first interview: 10 questions, First Interview 29 only,
-    tell-me-about-yourself first, weighted to ⭐⭐⭐. */
- var top=shuffle(TOP_IDS.filter(function(id){return id!==66;})).slice(0,6);
- var rest=shuffle(FIRST_ORDER.filter(function(id){return TOP_IDS.indexOf(id)<0;})).slice(0,3);
- return [66].concat(shuffle(top.concat(rest)));
+ return [1].concat(shuffle(FIRST_ORDER.filter(function(id){return id!==1;})));
 }
-$("startReal").onclick=function(){startSession(realInterviewIds(),"real","Real Interview");};
-$("againReal").onclick=function(){startSession(realInterviewIds(),"real","Real Interview");};
+$("startReal").onclick=function(){startSession(realInterviewIds(),"real","Real Test");};
+$("againReal").onclick=function(){startSession(realInterviewIds(),"real","Real Test");};
 Array.prototype.forEach.call(document.querySelectorAll(".startFirstBtn"),function(b){
- b.onclick=function(){startSession(FIRST_ORDER.slice(),"practice","First Interview");};
-});
-Array.prototype.forEach.call(document.querySelectorAll(".startTopBtn"),function(b){
- b.onclick=function(){startSession(TOP_IDS.slice(),"practice","⭐⭐⭐ අනිවාර්ය 13");};
+ b.onclick=function(){startSession(FIRST_ORDER.slice(),"practice","Main Target 17");};
 });
 Array.prototype.forEach.call(document.querySelectorAll(".startOneShotBtn"),function(b){
  b.onclick=function(){startOneShot(true);};
 });
-$("openCards").onclick=function(){activeFilter="first";renderFilters();renderCards();show("viewCards");};
-$("openExtraCards").onclick=function(){activeFilter="extra";renderFilters();renderCards();show("viewCards");};
+$("openCards").onclick=function(){renderFilters();renderCards();show("viewCards");};
 $("resetProgress").onclick=function(){
- store={best:{},attempts:{},latestV2:true,serviceLetterV1:true};saveStore();renderHome();
+ store={best:{},attempts:{}};saveStore();renderHome();
 };
 renderHome();
 </script>
