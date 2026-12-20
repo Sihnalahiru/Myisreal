@@ -677,6 +677,21 @@ textarea#answer{display:none!important}
 .humanRig{animation:none!important;transform:none!important}
 .stage .humanShot{transform:none!important;transition:opacity .35s ease}
 .stage.speaking .humanRig,.stage.listening .humanRig,.stage.happy .humanRig,.stage.thinking .humanRig,.stage.encourage .humanRig{animation:none!important}
+.flashScene{perspective:1200px;margin:6px 0 14px}
+.flashCard{position:relative;width:100%;max-width:560px;margin:0 auto;height:430px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.3,1);cursor:pointer}
+.flashCard.flipped{transform:rotateY(180deg)}
+.flashFace{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border:1px solid rgba(245,184,76,.45);background:linear-gradient(160deg,#0d2b24,#071512);box-shadow:0 22px 50px rgba(0,0,0,.45);overflow:hidden}
+.flashBack{transform:rotateY(180deg);background:linear-gradient(160deg,#2b2110,#141007)}
+.flashFace img{width:100%;height:170px;object-fit:cover;border-radius:16px}
+.flashWord{font-size:clamp(30px,7vw,44px);font-weight:900;line-height:1.15}
+.flashPron{font-size:20px;color:var(--gold2);font-weight:800}
+.flashCat{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8edbc1}
+.flashSi{font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.35}
+.flashEn{font-size:17px;line-height:1.6;color:#e8f3ee}
+.flashTap{color:var(--mut);font-size:13.5px}
+.flashBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.flashBtns .btn{flex:1;min-width:110px}
+@media(max-width:640px){.flashCard{height:460px}.flashFace img{height:150px}}
 </style>
 </head>
 <body>
@@ -951,12 +966,32 @@ textarea#answer{display:none!important}
  <main id="viewWords" class="hidden">
   <div class="secHead"><div><h2>🔤 Words, Techniques &amp; Phrases</h2><p>Supermarket vocabulary (Sinhala pronunciation), interview formulas, body language tips &amp; key phrases.</p></div></div>
   <div class="prepTabs" id="prepTabs" role="tablist" aria-label="Study sections">
-   <button type="button" class="on" data-ptab="words" role="tab" aria-selected="true">🔤 Words</button>
+   <button type="button" class="on" data-ptab="flash" role="tab" aria-selected="true">🃏 Flashcards</button>
+   <button type="button" data-ptab="words" role="tab" aria-selected="false">🔤 Words</button>
    <button type="button" data-ptab="tech" role="tab" aria-selected="false">💡 Techniques</button>
    <button type="button" data-ptab="duties" role="tab" aria-selected="false">🧹 Daily Duties</button>
    <button type="button" data-ptab="phrases" role="tab" aria-selected="false">💬 Key Phrases</button>
   </div>
-  <div id="ptabWords">
+  <div id="ptabFlash">
+   <div class="chipRow" id="flashChips"></div>
+   <p id="flashCount" style="color:var(--mut);font-size:13.5px;margin:0 0 12px"></p>
+   <div class="flashScene"><div class="flashCard" id="flashCard" role="button" tabindex="0" aria-label="Flashcard, tap to flip">
+    <div class="flashFace flashFront" id="flashFront"></div>
+    <div class="flashFace flashBack" id="flashBack"></div>
+   </div></div>
+   <div class="flashBtns">
+    <button class="btn btnGhost" id="flashPrev" type="button">← Prev</button>
+    <button class="btn btnGold" id="flashSay" type="button">🔊 Say It</button>
+    <button class="btn btnGhost" id="flashShuffle" type="button">🔀 Shuffle</button>
+    <button class="btn btnPrimary" id="flashNext" type="button">Next →</button>
+   </div>
+   <div class="flashBtns">
+    <button class="btn" id="flashDont" type="button" style="background:#5a2b2b;color:#ffd7d7">✗ Don't know</button>
+    <button class="btn" id="flashKnow" type="button" style="background:#14532d;color:#bbf7d0">✓ I know this</button>
+   </div>
+   <p id="flashKnown" style="color:var(--mut);font-size:13.5px;text-align:center"></p>
+  </div>
+  <div id="ptabWords" class="hidden">
    <div class="searchRow">
     <input id="wordSearch" type="search" name="word-search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="🔍 Search words… e.g. FIFO, kosher, gloves, expiry, allergen">
     <button class="btn btnGhost" id="wordsHideBtn" type="button" aria-pressed="false">🙈 Hide Meanings</button>
@@ -3301,7 +3336,8 @@ function setPrepTab(tab){
   b.classList.toggle("on",on);
   b.setAttribute("aria-selected",on?"true":"false");
  });
- var w=$("ptabWords"),t=$("ptabTech"),p=$("ptabPhrases"),d=$("ptabDuties");
+ var w=$("ptabWords"),t=$("ptabTech"),p=$("ptabPhrases"),d=$("ptabDuties"),f=$("ptabFlash");
+ if(f)f.classList.toggle("hidden",tab!=="flash");
  if(w)w.classList.toggle("hidden",tab!=="words");
  if(t)t.classList.toggle("hidden",tab!=="tech");
  if(p)p.classList.toggle("hidden",tab!=="phrases");
@@ -3536,6 +3572,48 @@ $("forgotPin").onclick=function(){
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 <script>
 (function(){var a=document.getElementById("answer"),l=document.getElementById("answerLive"),h=document.getElementById("answerLiveHint");if(!a||!l)return;function sync(){var v=(a.value||"").trim();l.textContent=v;if(h)h.style.display=v?"none":"block";}a.addEventListener("input",sync);setInterval(sync,250);sync();})();
+</script>
+<script>
+(function(){
+ var deck=[],idx=0,cat="All",known={};
+ try{known=JSON.parse(localStorage.getItem("flashKnown")||"{}");}catch(e){known={};}
+ function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+ function build(shuffle){
+  deck=WORDS.filter(function(w){return cat==="All"||w[0]===cat;}).slice();
+  if(shuffle){for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t;}}
+  idx=0;render();
+ }
+ function chips(){
+  var cats=["All"];WORDS.forEach(function(w){if(cats.indexOf(w[0])<0)cats.push(w[0]);});
+  var el=document.getElementById("flashChips");if(!el)return;
+  el.innerHTML=cats.map(function(c){return '<button class="fchip'+(cat===c?" on":"")+'" data-fcat="'+esc2(c)+'" type="button">'+esc2(c)+'</button>';}).join("");
+  Array.prototype.forEach.call(el.querySelectorAll("[data-fcat]"),function(b){b.onclick=function(){cat=b.getAttribute("data-fcat");chips();build(false);};});
+ }
+ function render(){
+  var card=document.getElementById("flashCard");if(!card||!deck.length)return;
+  card.classList.remove("flipped");
+  var w=deck[idx],img="";
+  try{img=getWordVisual(w).img;}catch(e){}
+  document.getElementById("flashFront").innerHTML=(img?'<img src="'+img+'" alt="">':"")+'<div class="flashCat">'+esc2(w[0])+'</div><div class="flashWord">'+esc2(w[1])+'</div><div class="flashPron">🗣️ '+esc2(w[2])+'</div><div class="flashTap">Tap card to flip · meaning eka balanna</div>';
+  document.getElementById("flashBack").innerHTML='<div class="flashCat">'+esc2(w[1])+'</div><div class="flashSi">🇱🇰 '+esc2(w[3])+'</div><div class="flashEn">'+esc2(w[4])+'</div><div class="flashPron">🗣️ '+esc2(w[2])+'</div><div class="flashTap">Tap card to flip back</div>';
+  document.getElementById("flashCount").textContent="Card "+(idx+1)+" / "+deck.length+" · "+cat;
+  var k=Object.keys(known).filter(function(x){return known[x];}).length;
+  document.getElementById("flashKnown").textContent="✓ Known: "+k+" / "+WORDS.length+" words";
+ }
+ function move(d){if(!deck.length)return;idx=(idx+d+deck.length)%deck.length;render();}
+ function mark(v){if(!deck.length)return;known[deck[idx][1]]=v;try{localStorage.setItem("flashKnown",JSON.stringify(known));}catch(e){}move(1);}
+ document.addEventListener("DOMContentLoaded",function(){
+  var card=document.getElementById("flashCard");if(!card)return;
+  card.addEventListener("click",function(){card.classList.toggle("flipped");});
+  document.getElementById("flashNext").onclick=function(){move(1);};
+  document.getElementById("flashPrev").onclick=function(){move(-1);};
+  document.getElementById("flashShuffle").onclick=function(){build(true);};
+  document.getElementById("flashKnow").onclick=function(){mark(true);};
+  document.getElementById("flashDont").onclick=function(){mark(false);};
+  document.getElementById("flashSay").onclick=function(){if(deck.length&&typeof speak==="function")speak(deck[idx][1].replace(/\([^)]*\)/g,""),0.75);};
+  chips();build(false);
+ });
+})();
 </script>
 </body>
 </html>
