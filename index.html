@@ -277,8 +277,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
  .dash{grid-template-columns:1fr}
  .brand span{display:none}
  .brand b{font-size:16px}
- .pill{display:none}
- .micBtn{width:76px;height:76px}
+ .pill{padding:6px 11px;font-size:12px}
+ .micBtn{width:64px;height:64px}
 }
 /* One View — plain numbered list, no audio */
 .oneView{margin-top:2px}
@@ -305,7 +305,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 10px 6px;l
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ===== Ultra Pro: login, nav, dashboard, words, themes ===== */
-body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 html[data-theme="ocean"]{--bg:#04121f;--bg2:#07263d;--em:#1cb5e0;--em2:#0e8fbe;--gold:#ffb84c;--gold2:#ffd07a;--mut:#a9c6d8}
 html[data-theme="ocean"] body{background:radial-gradient(900px 520px at 85% -10%,#14507a 0,transparent 60%),radial-gradient(700px 500px at -10% 30%,#0b3552 0,transparent 55%),linear-gradient(180deg,#07263d,#04121f)}
 html[data-theme="royal"]{--bg:#140826;--bg2:#241040;--em:#a06be8;--em2:#7d4fd0;--gold:#f5b84c;--gold2:#ffcf7a;--mut:#c4b2e0}
@@ -315,10 +315,28 @@ html[data-theme="sunset"] body{background:radial-gradient(900px 520px at 85% -10
 .pupils{animation:none;transition:transform .45s ease}
 .stage.jsTalk .mouthG{animation:none}
 #userChip{cursor:pointer;font:inherit}
-.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(4,26,21,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.bottomNav button{background:none;color:var(--mut);font-size:11px;font-weight:750;padding:7px 2px 5px;border-radius:14px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottomNav button .ni{font-size:21px;line-height:1.15}
-.bottomNav button.on{color:#7ee8b8;background:rgba(25,195,125,.15)}
+.bottomNav{display:none!important}
+.top{position:sticky;top:0;z-index:70;flex-wrap:wrap;gap:10px 14px;padding:10px 14px;margin:0 -20px 16px;background:rgba(16,23,24,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topRow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0}
+.topNav{display:flex;align-items:center;gap:6px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 2px}
+.topNav::-webkit-scrollbar{display:none}
+.topNav button{flex:1 0 auto;min-height:40px;padding:0 13px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--mut);font-size:13px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.topNav button .ni{font-size:15px;line-height:1}
+.topNav button.on{background:rgba(77,184,150,.18);color:#b2ebd8;border-color:rgba(77,184,150,.48)}
+.topNav button:active{transform:scale(.97)}
+@media(min-width:980px){
+ .top{flex-wrap:nowrap;margin:0 0 18px;border-radius:0 0 18px 18px;padding:10px 16px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+ .topRow{width:auto;flex:none}
+ .topNav{width:auto;flex:1;justify-content:center}
+ .topNav button{flex:0 0 auto;padding:0 14px}
+}
+@media(max-width:640px){
+ .top{margin:0 -12px 14px;padding:8px 12px 8px;gap:8px}
+ .wrap{padding:0 12px 36px!important}
+ .brand b{font-size:15.5px}
+ .flag{width:38px;height:38px;font-size:17px;border-radius:12px}
+ .topNav button{padding:0 11px;font-size:12.5px;min-height:38px}
+}
 /* Login */
 #loginOverlay{position:fixed;inset:0;z-index:100;overflow-y:auto;background:radial-gradient(800px 480px at 85% -10%,#17614e 0,transparent 60%),radial-gradient(640px 460px at -10% 35%,#0d463a 0,transparent 55%),linear-gradient(180deg,#082e27,#031511);padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .loginBox{max-width:520px;margin:0 auto}
@@ -448,92 +466,81 @@ html[data-theme="sunset"] body{background:radial-gradient(900px 520px at 85% -10
 .stage.lipActive .humanRig{animation:none!important;transform:translate3d(0,calc(var(--talkAmt,0) * -2.5px),0) scale(calc(1.015 + var(--talkAmt,0) * 0.018))!important}
 .stage.lipActive .listenWaves i{animation:none!important;transition:height .055s ease-out}
 
-/* Zero-scroll single-screen Interview Room */
-body.inRoom{overflow:hidden;padding-bottom:0!important;height:100dvh}
-body.inRoom .wrap{max-width:1240px;height:100dvh;padding:8px 10px 8px;display:flex;flex-direction:column;overflow:hidden}
-body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!important}
-#viewRoom{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;gap:7px}
-.roomTopBar{display:flex;align-items:center;gap:8px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px 9px}
-.roomTopBar .backBtn{padding:6px 8px;min-height:36px;font-size:13.5px;color:var(--em);flex:none}
-.roomMetaMid{flex:1;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden;font-size:12px;color:var(--mut);font-weight:700}
-.roomMetaMid #qMetaLeft{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
-.roomMetaMid #timer{flex:none;color:var(--gold2)}
-.roomTopActions{display:flex;gap:5px;flex:none}
-.iconPillBtn{min-height:34px;padding:0 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--txt);font-size:12px;font-weight:750;white-space:nowrap}
+/* Natural long-scroll mobile-friendly Interview Room */
+body.inRoom{overflow-y:auto;height:auto}
+#viewRoom{display:flex;flex-direction:column;gap:12px}
+.roomTopBar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:8px 12px}
+.roomTopBar .backBtn{padding:6px 8px;min-height:38px;font-size:14px;color:var(--em);flex:none}
+.roomMetaMid{flex:1;min-width:140px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:700;flex-wrap:wrap}
+.roomMetaMid #qMetaLeft{color:var(--txt)}
+.roomMetaMid #timer{color:var(--gold2);flex:none}
+.roomTopActions{display:flex;gap:6px;flex:none}
+.iconPillBtn{min-height:38px;padding:0 12px;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--txt);font-size:12.5px;font-weight:750;white-space:nowrap}
 .iconPillBtn.danger{color:#efb0b0;border-color:rgba(224,122,122,.32)}
-.roomProgressThin{height:4px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;flex:none}
+.roomProgressThin{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
 .roomProgressThin i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold));width:0;transition:width .35s}
-.roomShell{flex:1;min-height:0;display:grid;gap:9px;overflow:hidden}
-.roomLeft{min-height:0;display:flex;flex-direction:column;gap:7px;overflow:hidden}
-.roomRight{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.roomQHeader{flex:none;padding:10px 12px 8px;border-bottom:1px solid var(--line);background:rgba(16,23,24,.45)}
-.roomQHeader .qCatBadge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
-.roomQHeader .qText{font-size:clamp(15.5px,2.3vw,20px);line-height:1.3;font-weight:780;margin:0;color:var(--txt)}
-.qVisRow{display:flex;align-items:center;gap:9px;margin-top:7px;background:rgba(16,23,24,.62);border:1px solid var(--line);border-radius:11px;padding:5px 8px}
-.qVisThumb{width:64px;height:38px;border-radius:7px;object-fit:cover;flex:none;border:1px solid var(--line);background:#1b282a}
-.qVisMeta{min-width:0;flex:1;line-height:1.3}
-.qVisMeta b{display:block;font-size:11.5px;color:var(--gold2);font-weight:800}
-.qVisMeta span{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.siTipBox{margin-top:6px;background:rgba(217,176,102,.11);border:1px solid rgba(217,176,102,.32);color:#ebd7ad;border-radius:10px;padding:6px 9px;font-size:12px;line-height:1.42}
-.roomAudioRow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
-.miniActionBtn{min-height:32px;padding:0 10px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:var(--txt);font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:4px}
+.roomShell{display:grid;gap:16px;align-items:start}
+.roomLeft{display:flex;flex-direction:column;gap:10px}
+.roomRight{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:visible}
+.roomQHeader{padding:16px 16px 13px;border-bottom:1px solid var(--line);background:rgba(16,23,24,.4);border-radius:20px 20px 0 0}
+.roomQHeader .qCatBadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--em);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.roomQHeader .qText{font-size:clamp(19px,4.5vw,24px);line-height:1.34;font-weight:800;margin:0;color:var(--txt)}
+.qVisRow{display:flex;align-items:center;gap:12px;margin-top:12px;background:rgba(16,23,24,.62);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.qVisThumb{width:104px;height:62px;border-radius:9px;object-fit:cover;flex:none;border:1px solid var(--line);background:#1b282a}
+.qVisMeta{min-width:0;flex:1;line-height:1.4}
+.qVisMeta b{display:block;font-size:12.5px;color:var(--gold2);font-weight:800}
+.qVisMeta span{display:block;font-size:12.5px;color:var(--mut)}
+.siTipBox{margin-top:10px;background:rgba(217,176,102,.11);border:1px solid rgba(217,176,102,.32);color:#ebd7ad;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.52}
+.roomAudioRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.miniActionBtn{min-height:40px;padding:0 14px;border-radius:11px;background:var(--card2);border:1px solid var(--line);color:var(--txt);font-size:13.5px;font-weight:750;display:inline-flex;align-items:center;gap:5px}
 .miniActionBtn.on{background:rgba(77,184,150,.18);border-color:rgba(77,184,150,.48);color:#a7e3ce}
-.roomScroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:9px 12px;display:flex;flex-direction:column;gap:8px}
-.roomScroll .firstNote,.roomScroll .hint,.roomScroll .soundStatus,.roomScroll .alert{margin-top:0!important;font-size:12.5px;padding:9px 11px;line-height:1.45}
-.roomScroll .readToggle{margin-top:0;padding:8px 11px;border-radius:12px}
-.roomScroll .readToggle b{font-size:13.5px}
-.roomScroll .readToggle span{font-size:11.5px}
-.roomScroll .switch{width:46px;height:26px}
-.roomScroll .switch i{width:18px;height:18px;top:4px;left:4px}
-.roomScroll .readToggle[aria-pressed="true"] .switch i{left:24px}
-.roomScroll .tele{margin-top:0;padding:10px 12px}
+.roomScroll{padding:14px 16px;display:flex;flex-direction:column;gap:12px;overflow:visible}
+.roomScroll .firstNote,.roomScroll .hint,.roomScroll .soundStatus,.roomScroll .alert{margin-top:0!important;font-size:13.5px;padding:11px 13px;line-height:1.55}
+.roomScroll .readToggle{margin-top:0;padding:12px 14px;border-radius:14px}
+.roomScroll .readToggle b{font-size:15px}
+.roomScroll .readToggle span{font-size:12.5px}
+.roomScroll .switch{width:50px;height:28px}
+.roomScroll .switch i{width:20px;height:20px;top:4px;left:4px}
+.roomScroll .readToggle[aria-pressed="true"] .switch i{left:26px}
+.roomScroll .tele{margin-top:0;padding:14px 15px}
+.roomScroll .teleWords{font-size:clamp(18px,4.2vw,22px);line-height:1.68;max-height:none;overflow:visible}
 .roomScroll .answerBox{margin-top:0}
-.roomScroll .answerBox label{font-size:11.5px;margin-bottom:4px}
-.roomScroll textarea{min-height:66px;max-height:120px;font-size:14px;padding:9px 11px;border-radius:12px}
-.roomScroll .feedback{margin-top:0;padding:12px 13px;font-size:13.5px}
-.roomScroll .scoreNum{font-size:32px}
-.roomScroll .model{font-size:13.5px;padding:10px 12px;line-height:1.5}
-.roomScroll details.helpDetails{margin-top:0;padding:8px 11px}
-.roomScroll details.helpDetails summary{font-size:12.5px;min-height:22px}
-.roomDock{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(16,23,24,.95);border-top:1px solid var(--line)}
-.roomDock .micBtn{width:52px;height:52px;font-size:22px;flex:none}
-.roomDock .micTxt{flex:1;min-width:0}
-.roomDock .micTxt b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.roomDock .micTxt span{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
-.roomDockActions{display:flex;gap:6px;flex:none}
-.roomDockActions .btn{min-height:42px;padding:0 13px;font-size:13px;border-radius:12px}
+.roomScroll .answerBox label{font-size:13px;margin-bottom:6px}
+.roomScroll textarea{min-height:104px;max-height:none;font-size:16px;padding:12px 14px;border-radius:14px}
+.roomScroll .feedback{margin-top:0;padding:16px;font-size:14.5px}
+.roomScroll .scoreNum{font-size:38px}
+.roomScroll .model{font-size:15px;padding:13px 15px;line-height:1.6}
+.roomScroll details.helpDetails{margin-top:0;padding:12px 14px}
+.roomScroll details.helpDetails summary{font-size:14px;min-height:26px}
+.roomDock{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;background:rgba(16,23,24,.78);border-top:1px solid var(--line);border-radius:0 0 20px 20px}
+.roomDock .micBtn{width:62px;height:62px;font-size:26px;flex:none}
+.roomDock .micTxt{flex:1;min-width:140px}
+.roomDock .micTxt b{font-size:15px}
+.roomDock .micTxt span{font-size:12.5px;display:block;color:var(--mut)}
+.roomDockActions{display:flex;gap:8px;flex:1 1 200px}
+.roomDockActions .btn{min-height:48px;padding:0 16px;font-size:14.5px;border-radius:13px;flex:1}
+.roomMobileStage{display:none!important}
 
-/* Desktop split layout inside zero-scroll room */
+/* Desktop split layout with sticky interviewer beside scrollable Q&A */
 @media(min-width:900px){
- .roomShell{grid-template-columns:340px 1fr}
- .roomLeft .stage.roomStage{flex:1;min-height:0;max-height:none;aspect-ratio:auto;height:100%}
- .roomLeft .moodCaption{margin-top:0;padding:7px 10px;font-size:11.5px}
- .roomMobileStage{display:none!important}
+ .roomShell{grid-template-columns:360px 1fr;gap:20px}
+ .roomLeft{position:sticky;top:76px}
+ .roomLeft .stage.roomStage{aspect-ratio:3/4;max-height:500px;min-height:380px}
+ .roomLeft .moodCaption{margin-top:0;padding:9px 12px;font-size:12.5px}
 }
-/* Mobile single-screen layout: interviewer beside question */
+/* Mobile stacked long-scroll layout: clear full portrait + full Q&A */
 @media(max-width:899px){
- body.inRoom .wrap{padding:6px 7px 6px}
- .roomShell{grid-template-columns:1fr}
- .roomLeft{display:none!important}
- .roomMobileHead{display:flex;gap:9px;align-items:stretch}
- .roomMobileStage{width:96px;min-width:96px;height:122px!important;min-height:122px!important;max-height:122px!important;border-radius:13px!important;flex:none}
- .roomMobileStage .namePlate{left:4px;right:4px;bottom:4px;padding:3px 5px;border-radius:7px}
- .roomMobileStage .namePlate b{font-size:10px}
- .roomMobileStage .namePlate span{display:none}
- .roomMobileStage .statusPill{top:4px;left:4px;padding:2px 6px;font-size:9.5px;gap:4px}
- .roomMobileStage .dot{width:6px;height:6px}
- .roomMobileStage .listenWaves{right:4px;bottom:24px;height:18px;padding:2px 5px;gap:2px}
- .roomMobileStage .listenWaves i{width:2.5px}
- .roomMobileStage .pip{width:42px;right:4px;bottom:24px;border-radius:8px;border-width:1px}
- .roomMobileStage .pip span{display:none}
- .roomQMain{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
- .roomQHeader{padding:8px 9px 7px}
- .roomQHeader .qText{font-size:14.5px;line-height:1.28}
- .qVisThumb{width:54px;height:34px}
- .roomDock{gap:7px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))}
- .roomDock .micBtn{width:48px;height:48px;font-size:21px}
- .roomDockActions .btn{padding:0 11px;font-size:12.5px}
- #roomCamRow{display:flex!important}
+ .roomShell{grid-template-columns:1fr;gap:12px}
+ .roomLeft .stage.roomStage{aspect-ratio:3/4;max-height:390px;min-height:300px;width:100%;max-width:360px;margin:0 auto}
+ .roomLeft .moodCaption{max-width:360px;width:100%;margin:0 auto;padding:8px 11px;font-size:12px}
+ .roomLeft .row{max-width:360px;width:100%;margin:0 auto!important}
+ .roomQHeader{padding:14px 13px 12px}
+ .roomScroll{padding:12px 13px}
+ .qVisRow{flex-direction:column;align-items:stretch;gap:8px}
+ .qVisThumb{width:100%;height:150px;border-radius:10px}
+ .roomDock{padding:12px 13px}
+ .roomDock .micBtn{width:58px;height:58px;font-size:24px}
+ .roomDockActions{width:100%}
 }
 
 /* Visual Memory Guide & Card Thumbnails */
@@ -553,13 +560,46 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
 .wordThumbWrap img{width:100%;height:100%;object-fit:cover;display:block}
 .wordThumbBadge{position:absolute;left:7px;bottom:6px;background:rgba(16,23,24,.82);color:var(--gold2);border:1px solid rgba(255,255,255,.14);font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px}
 .qa .cardSiTip{margin-top:8px;font-size:12.5px;color:#ebd7ad;background:rgba(217,176,102,.1);border:1px solid rgba(217,176,102,.28);border-radius:10px;padding:6px 9px;line-height:1.45}
+
+/* ===== Bespoke Per-Item SVG Illustrations & Nimala /10 Feedback ===== */
+.illSvgBox{width:100%;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#142022;display:block;line-height:0}
+.illSvgBox svg{width:100%;height:auto;display:block;max-height:142px}
+.qIllWrap{margin-top:10px;border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#142022}
+.qIllWrap svg{width:100%;height:auto;display:block;max-height:132px}
+.qIllCaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:rgba(16,23,24,.78);border-top:1px solid var(--line);font-size:12px;line-height:1.35}
+.qIllCaption b{color:var(--gold2);font-weight:800}
+.qIllCaption span{color:var(--mut)}
+.wordSvgWrap{border-radius:12px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line);background:#142022;line-height:0}
+.wordSvgWrap svg{width:100%;height:auto;display:block;max-height:112px}
+.techSvgWrap{border-radius:12px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line);background:#142022;line-height:0}
+.techSvgWrap svg{width:100%;height:auto;display:block;max-height:116px}
+.cardSvgWrap{margin-top:10px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#142022}
+.cardSvgWrap svg{width:100%;height:auto;display:block;max-height:126px}
+.cardSvgCap{padding:6px 10px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);background:rgba(16,23,24,.65);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cardSvgCap b{color:var(--gold2)}
+.grammarBox{margin-top:10px;background:rgba(111,168,220,.1);border:1px solid rgba(111,168,220,.32);color:#cfe4f7;border-radius:11px;padding:9px 11px;font-size:13px;line-height:1.5}
+.grammarBox b{color:#9cc9f0}
+.scoreTen{display:inline-flex;align-items:baseline;gap:2px;font-size:36px;font-weight:900;line-height:1}
+.scoreTen small{font-size:15px;color:var(--mut);font-weight:700}
+.weakCats{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 6px}
+.weakCatChip{background:rgba(224,122,122,.14);border:1px solid rgba(224,122,122,.35);color:#f3baba;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:750}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="top">
-  <div class="brand"><div class="flag" aria-hidden="true">✡</div><div><b>Israel Interview Practice</b><span>Third Interview · Supermarket</span></div></div>
-  <button class="pill" id="userChip" type="button">👤 Login</button>
+  <div class="topRow">
+   <div class="brand"><div class="flag" aria-hidden="true">✡</div><div><b>Israel Interview Practice</b><span>Third Interview · Supermarket</span></div></div>
+   <button class="pill" id="userChip" type="button">👤 Login</button>
+  </div>
+  <nav class="topNav" aria-label="Main navigation">
+   <button type="button" data-nav="viewHome"><span class="ni">🏠</span>Home</button>
+   <button type="button" data-nav="viewRoom"><span class="ni">🎤</span>Interview</button>
+   <button type="button" data-nav="viewPractice"><span class="ni">📚</span>Practice</button>
+   <button type="button" data-nav="viewWords"><span class="ni">🔤</span>Words</button>
+   <button type="button" data-nav="viewProgress"><span class="ni">📈</span>Progress</button>
+   <button type="button" data-nav="viewSettings"><span class="ni">⚙️</span>Profile</button>
+  </nav>
  </header>
 
  <!-- HOME -->
@@ -584,7 +624,7 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
    <div class="glass heroCopy">
     <div class="kicker">🎯 Main Target · Real Interview Questions · 28 Only</div>
     <h1>Pass the interview in <em>one shot.</em></h1>
-    <p class="lead">These are the <b>28 main questions</b> — combined so nothing repeats. Meet <b>Ms. Shimalie</b>, a realistic Sri Lankan HR interviewer with a natural human English voice. Read aloud into the mic and watch words turn <b style="color:#7ee8b8">green</b>.</p>
+    <p class="lead">These are the <b>essential questions</b> — combined so nothing repeats. Meet <b>Nimala</b>, a realistic Sri Lankan HR interviewer with a natural human English voice. Read aloud into the mic and watch words turn <b style="color:#7ee8b8">green</b>.</p>
     <div class="heroBtns">
      <button class="btn btnOneShot startOneShotBtn" type="button">🎯 One Shot Interview (Main)</button>
      <button class="btn btnPrimary startFirstBtn" type="button">📖 Read &amp; Speak Practice</button>
@@ -606,7 +646,7 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
     </div>
     <div class="row" id="continueRow"></div>
    </div>
-   <div class="stage" id="homeStage" aria-label="Interviewer Ms. Shimalie"></div>
+   <div class="stage" id="homeStage" aria-label="Interviewer Nimala"></div>
   </div>
 
   <section><div class="secHead"><div><h2>📚 Categories</h2><p>Tap a category — 20 questions, face to face.</p></div></div><div class="catGrid2" id="homeCats"></div></section>
@@ -755,7 +795,7 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
  <!-- CARDS -->
  <main id="viewCards" class="hidden">
   <button class="backBtn" data-home>← Back</button>
-  <div class="secHead"><div><h2>🎯 Main Target — 28 Questions &amp; Answers</h2><p>Real interview order. Short answers only.</p></div></div>
+  <div class="secHead"><div><h2>🎯 All 42 Essential Questions &amp; Answers</h2><p>Real interview order. Short answers only.</p></div></div>
   <div class="searchRow"><input id="search" type="search" placeholder="🔍 Search… e.g. PPE, fire, gloves, certificate, duties, overtime"></div>
   <div class="qaList" id="qaList"></div>
   <p id="noResults" class="hidden" style="color:var(--mut);text-align:center;padding:26px">No questions found</p>
@@ -789,11 +829,11 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
   <div class="secHead"><div><h2>🎤 Practice — Unlimited</h2><p>Visual memory cards + unlimited sessions. Real test eke English witharai; Practice eke Sinhala tips ekka.</p></div></div>
   <div id="visGuideSlot"></div>
   <div class="modeGrid" id="modeGrid" style="margin-top:14px">
-   <button class="glass modeCard hot" id="modeMarathon" type="button"><span class="ic">♾️</span><b>Unlimited Marathon</b><span>Face-to-face with Ms. Shimalie. Questions keep coming for hours — no repeat until the whole bank is done.</span></button>
+   <button class="glass modeCard hot" id="modeMarathon" type="button"><span class="ic">♾️</span><b>Unlimited Marathon</b><span>Face-to-face with Nimala. Questions keep coming for hours — no repeat until the whole bank is done.</span></button>
    <button class="glass modeCard" id="modeDaily" type="button"><span class="ic">📅</span><b>Daily Mix · 30</b><span>Your weak questions + new questions + a smart mix for today.</span></button>
-   <button class="glass modeCard" id="modeOneShot" type="button"><span class="ic">🎯</span><b id="oneShotModeTitle">One Shot · Main 28</b><span>Combined main questions in interview order, answers shown to read aloud.</span></button>
+   <button class="glass modeCard" id="modeOneShot" type="button"><span class="ic">🎯</span><b id="oneShotModeTitle">One Shot · Core 8</b><span>Combined main questions in interview order, answers shown to read aloud.</span></button>
    <button class="glass modeCard" id="modeOneShotHidden" type="button"><span class="ic">🙈</span><b>One Shot · Hidden</b><span>Same main questions from memory — like the real interview.</span></button>
-   <button class="glass modeCard" id="modeReal" type="button"><span class="ic">🎬</span><b>Real Test · 20</b><span>Mixed questions from every category, answers hidden, scored.</span></button>
+   <button class="glass modeCard" id="modeReal" type="button"><span class="ic">🎬</span><b>Real Interview · 12</b><span>Mixed questions from every category, answers hidden, scored.</span></button>
    <button class="glass modeCard" id="modeWeak" type="button"><span class="ic">🔁</span><b>Retry Weak</b><span id="weakCountLbl">Questions scoring under 60%.</span></button>
   </div>
   <section>
@@ -950,8 +990,8 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
   <div class="kicker" style="margin-top:16px">🎯 Third Interview · Supermarket</div>
   <h1>Israel Interview<br><em style="font-style:normal;color:#5eeaa9">Practice Pro</em></h1>
   <div class="loginInterviewer">
-   <img src="/src/assets/images/nimala_ready_1797750818973.jpg" alt="Ms. Shimalie, Senior HR Interviewer" referrerpolicy="no-referrer" onerror="this.style.display='none'">
-   <div><b>Ms. Shimalie · Senior HR Interviewer</b><span>Photorealistic face-to-face practice with natural human English voice.</span></div>
+   <img src="/src/assets/images/nimala_ready_1797750818973.jpg" alt="Nimala, Senior HR Interviewer" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+   <div><b>Nimala · Senior HR Interviewer</b><span>Photorealistic face-to-face practice with natural human English voice.</span></div>
   </div>
   <p class="lead" style="margin-top:14px">153 combined questions, 146 words, techniques &amp; progress tracking. <b style="color:#fff">Who is practising today?</b></p>
   <div class="userGrid">
@@ -982,14 +1022,7 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
   </div>
  </div>
 </div>
-<nav class="bottomNav" aria-label="Main navigation">
- <button type="button" data-nav="viewHome"><span class="ni">🏠</span>Home</button>
- <button type="button" data-nav="viewRoom"><span class="ni">🎤</span>Interview</button>
- <button type="button" data-nav="viewPractice"><span class="ni">📚</span>Practice</button>
- <button type="button" data-nav="viewWords"><span class="ni">🔤</span>Words</button>
- <button type="button" data-nav="viewProgress"><span class="ni">📈</span>Progress</button>
- <button type="button" data-nav="viewSettings"><span class="ni">⚙️</span>Profile</button>
-</nav>
+
 
 <script>
 "use strict";
@@ -997,36 +1030,16 @@ body.inRoom .top,body.inRoom .bottomNav,body.inRoom footer{display:none!importan
    [id, cat, question, note, model answer, keywords|, confirm, duties;, checkTitle, also] ---------- */
 var CATS={main:{name:"Main Target",si:"",icon:"🎯"}};
 var Q=[
-[1,"main","Tell me about yourself.","","My name is Lahiru Madusanka. I am from Matara, Sri Lanka. I am hardworking, honest and responsible, and I have experience as a Store Assistant in a supermarket.","Lahiru Madusanka|Matara|Sri Lanka|hardworking|honest|responsible|experience|Store Assistant|supermarket","","","", "What is your full name? · Where are you from?"],
-[2,"main","Where did you work, what was your job, and how long did you work there?","","I worked as a Store Assistant at Lanka Super City in Hettimulla, Beruwala, from 10 June 2024 to 15 November 2025 — one year and five months. My service letter was signed by Dilupa Yamasinghe, the HR Manager.","Store Assistant|Lanka Super City|Hettimulla|Beruwala|10 June 2024|15 November 2025|one year and five months|service letter|Dilupa Yamasinghe|HR Manager","","","", "What is your occupation? · How long did you work there? · Tell me about your work experience."],
-[3,"main","Where is your workplace located?","","Lanka Super City is at 372 Galle Road, Hettimulla, Beruwala, in the Kalutara District of Sri Lanka.","372|Galle Road|Hettimulla|Beruwala|Kalutara District|Sri Lanka","","","", "Where exactly is Lanka Super City?"],
-[19,"main","What are your responsibilities according to the experience certificate?","","According to my certificate, my duties are stocking shelves, checking stock and expiry dates, helping customers, keeping the area clean, and working as a team. I also helped with receiving and counting stock, and followed hygiene and safety rules.","according to my certificate|duties|stocking shelves|checking stock|expiry dates|helping customers|keeping the area clean|working as a team|receiving|counting stock|hygiene|safety rules","","Stocking shelves;Checking stock and expiry dates;Helping customers;Keeping the area clean and working as a team;Receiving and counting stock — hygiene and safety rules","", "What were your main duties?"],
-[20,"main","If you had a previous job, why did you leave?","","I left my previous job to get a better opportunity and to support my family. I want to work hard in Israel and earn more.","left my previous job|better opportunity|support my family|work hard in Israel|earn more","⚠️ Say only if this is your real reason.","","",""],
-[4,"main","Why do you want to go to Israel?","","I want to go to Israel to work hard, earn money and support my family. I also want to improve my skills and gain international work experience.","work hard|earn money|support my family|improve my skills|international work experience","","","", "Why do you want this supermarket job?"],
-[21,"main","What challenges do you expect if you are selected to go to Israel?","","I think the weather will be hot, and the language will be new. But I am ready to learn Hebrew and I am mentally and physically ready to work hard for my family.","weather|hot|language|new|ready to learn Hebrew|mentally|physically ready|work hard|my family","","","", "Working abroad is hard — are you ready?"],
-[5,"main","What are your strengths?","","My strengths are hard work, honesty and responsibility. I learn quickly, follow instructions and work well with a team.","hard work|honesty|responsibility|learn quickly|follow instructions|team","","","", ""],
-[6,"main","What is your weakness?","","Sometimes I feel nervous when I do something new. But I learn quickly and improve myself.","nervous|something new|learn quickly|improve myself","","","", ""],
-[7,"main","How do you handle an angry or shouting customer?","","I stay calm, listen carefully, apologise politely, and try to understand and solve the problem. I never shout back, and I call my supervisor if the customer does not calm down.","stay calm|listen carefully|apologise|politely|solve|never shout back|supervisor","","","", "What if a customer is shouting at you? · A customer angrily asks for the manager."],
-[8,"main","What will you do if you make a mistake at work or at the till?","","I will accept my mistake honestly, inform my supervisor immediately, and correct it. I will never hide a mistake or a money error.","accept my mistake|honestly|inform my supervisor|immediately|correct it|never hide","","","", "What if you make a mistake at the till?"],
-[9,"main","Can you work under pressure?","","Yes. I can work under pressure. I stay calm and focus on my work.","yes|work under pressure|stay calm|focus","","","", "What if the store is very busy?"],
-[10,"main","Can you work with a team?","","Yes. I respect my coworkers and help them when they need support.","yes|respect|coworkers|help|support","","","", ""],
-[11,"main","Can you work long hours, overtime, night shifts, and weekends?","","Yes. I am flexible with my schedule. I can work long hours, overtime, night shifts and weekends when necessary.","yes|flexible|schedule|long hours|overtime|night shifts|weekends|necessary","⚠️ Say only if true","","", "Are you willing to work overtime? · Can you work night shifts and weekends?"],
-[13,"main","If you don't get a supermarket job, can you do another job role?","","Yes, definitely. I am willing to do any job in the commerce and service sector — shelf stocking, packing, warehouse, kitchen helper, laundry, cleaning, gardening or recycling collection. I came to work, not to choose. I learn fast and I will accept the job given to me and do it well.","yes|definitely|willing|any job|shelf stocking|packing|warehouse|kitchen helper|laundry|cleaning|gardening|recycling|learn fast","⚠️ Say only if true","","", "What if you must work in a warehouse, cleaning, or laundry?"],
-[14,"main","Why should we select you for Israel?","","You should select me because I have real supermarket experience as a Store Assistant, and I am honest, hardworking, punctual and follow safety and hygiene rules. I will stay committed and do my best for the company.","select me|supermarket experience|Store Assistant|honest|hardworking|punctual|safety|hygiene|committed|do my best","","","", "Why are you the right person for Israel? · Why are you suitable for this job?"],
-[15,"main","Why do you check expiry dates, and how do you use FIFO and food hygiene?","","I check expiry dates daily to protect the customer's health and the store's good name. If a product is expired, I remove it at once and tell my manager. I wash my hands, keep cold food cold, use FIFO — first in, first out — and keep my area clean.","expiry dates|protect|health|expired|remove|tell my manager|wash my hands|cold food|FIFO|first in first out|clean","","","", "What about food hygiene?"],
-[22,"main","What is PPE, and what PPE do supermarket workers use?","","PPE means Personal Protective Equipment. Workers wear it to protect themselves and keep food safe. Supermarket workers use safety shoes, gloves, an apron, a hairnet, a face mask and a safety vest.","Personal Protective Equipment|protect themselves|keep food safe|safety shoes|gloves|apron|hairnet|face mask|safety vest","","Safety shoes;Gloves;Apron;Hairnet;Face mask;Safety vest","🦺 PPE items — quick check", "What is PPE? · What PPE do supermarket workers use?"],
-[24,"main","Will you wear PPE and follow safety rules every day?","","Yes. I will wear the PPE given to me, keep aisles clear, clean spills immediately, lift safely, and follow all safety and hygiene rules. Safety is very important for workers and customers.","yes|wear|PPE|aisles clear|clean spills|lift safely|safety and hygiene rules|workers|customers","","","", "What safety rules will you follow every day?"],
-[25,"main","What will you do if something spills or the entrance floor is wet?","","I will put a wet floor warning sign first, keep customers away, and clean or mop the floor quickly so it stays dry and safe.","wet floor|warning sign|keep customers away|clean|mop|dry|safe","","","", "What if it is raining and the entrance is slippery?"],
-[26,"main","What will you do if a glass bottle or jar breaks?","","I will keep customers away from the broken glass, wear gloves, clean it carefully, and inform my supervisor.","keep customers away|broken glass|wear gloves|clean|carefully|inform my supervisor","","","", "A customer drops and breaks a jar. What will you do?"],
-[27,"main","How will you lift heavy boxes (15–25 kg) safely?","","Yes, I can lift safely. I will bend my knees, keep my back straight, lift with my legs, use a trolley when possible, and ask for help if a box is too heavy.","bend my knees|back straight|lift with my legs|trolley|ask for help|too heavy","","","", "Can you lift heavy boxes of 15 to 25 kilograms?"],
-[28,"main","What will you do if you see a hazard or get injured (even a small injury)?","","I will inform my supervisor immediately and make the area safe. I will never hide any hazard or injury, because reporting helps me get proper help and stops the same accident from happening again.","inform my supervisor|immediately|make the area safe|never hide|hazard|injury|proper help|accident","","","", "Why must you report every injury, even a small one?"],
-[29,"main","What will you do in a fire, smoke, or gas emergency?","","I will stay calm, inform my supervisor immediately, help customers leave safely, and go to the emergency exit. I will not use the lift.","stay calm|inform my supervisor|immediately|help customers|leave safely|emergency exit|not use the lift","","","", "What will you do if you smell gas or smoke?"],
-[30,"main","Why must aisles and emergency exits be kept clear?","","So customers and workers can move safely and leave quickly in an emergency. I will not block aisles or exits with boxes.","move safely|leave quickly|emergency|not block|aisles|exits|boxes","","","", ""],
-[31,"main","What will you do if equipment is damaged or not working?","","I will stop using it, inform my supervisor, and keep others away until it is repaired.","stop using it|inform my supervisor|keep others away|repaired","","","", ""],
-[32,"main","How will you use cleaning chemicals safely?","","I will wear gloves, follow the instructions, keep chemicals away from food, and wash my hands after cleaning.","wear gloves|follow the instructions|away from food|wash my hands|after cleaning","","","", "Why must cleaning chemicals be kept away from food?"],
-[16,"main","Do you have any questions for us?","","Yes. What does training look like for new employees? Thank you very much.","yes|training|new employees|thank you","","","", ""]
-].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|").map(function(k){return k.trim();}).filter(Boolean),confirm:r[6]||"",duties:r[7]?r[7].split(";"):[],checkTitle:r[8]||"",also:r[9]||""};});
-var ONESHOT_IDS=[1,2,3,19,20,4,21,5,6,7,8,9,10,11,13,14,15,22,24,25,26,27,28,29,30,31,32,16];
+[1,"main","Tell me about yourself.","","My name is Lahiru Madusanka. I am from Matara, Sri Lanka. I am hardworking, honest and responsible, and I have experience as a Store Assistant in a supermarket.","Lahiru Madusanka|Matara|Sri Lanka|hardworking|honest|responsible|experience|Store Assistant|supermarket","","","", "Name · Hometown · Experience","නම, ගම, සුපර්මාර්කට් පළපුරුද්ද සහ ඔබේ හොඳ ගුණාංග කෙටියෙන් කියන්න."],
+[4,"main","Why do you want to work in Israel?","","I want to work in Israel to earn a better income, support my family, improve my skills, and gain international supermarket experience.","Israel|work hard|earn|support my family|skills|international experience","","","", "Why Israel?","පවුලට උදව් කරන්න, කුසලතා වැඩි කරගන්න, ජාත්‍යන්තර පළපුරුද්දක් ගන්න."],
+[5,"main","What are your strengths and weaknesses?","","My strengths are hard work, honesty, punctuality and teamwork. Sometimes I feel slightly nervous with new tasks, but I learn fast and improve quickly.","hard work|honesty|punctuality|teamwork|nervous|new tasks|learn fast|improve","","","", "Strengths & Weakness","Strengths: hard work, honest, team. Weakness: new tasks වලට පොඩ්ඩක් nervous, නමුත් ඉක්මනින් ඉගෙන ගන්නවා."],
+[14,"main","Why should we select you for this supermarket job?","","You should select me because I have real supermarket experience as a Store Assistant, and I am honest, hardworking, punctual, and follow safety and hygiene rules.","select me|experience|Store Assistant|honest|hardworking|punctual|safety|hygiene","","","", "Why hire you?","ඇත්ත සුපර්මාර්කට් පළපුරුද්ද + අවංකකම + ආරක්ෂාව/පිරිසිදුකම."],
+[19,"main","What were your main duties as a Store Assistant?","","My main duties were stocking shelves, checking expiry dates and prices, rotating stock with FIFO, helping customers, counting stock, and keeping the store clean and safe.","stocking shelves|expiry dates|prices|FIFO|helping customers|counting stock|clean|safe","","Stocking shelves;Checking expiry dates & prices;FIFO stock rotation;Helping customers politely;Counting stock & cleaning","📋 Main duties — quick check", "Responsibilities","රාක්ක පිරවීම, Expiry/මිල බැලීම, FIFO, පාරිභෝගික උදව්, පිරිසිදුකම."],
+[11,"main","Can you work long hours, shifts, weekends, and overtime?","","Yes. I am flexible and physically fit. I can stand for long hours and work shifts, weekends, and overtime when the store needs me.","yes|flexible|stand|long hours|shifts|weekends|overtime","⚠️ Say only if true","","", "Shift flexibility","Shift, weekend, overtime සහ දිගු වෙලාවක් හිටගෙන වැඩ කරන්න පුළුවන් බව."],
+[21,"main","Do you have any medical problems, and are you ready to live in Israel?","","I am healthy and physically fit with no medical problems. I know the weather can be hot and Hebrew is new, but I am ready to learn and work hard.","healthy|fit|no medical|weather|hot|Hebrew|ready to learn|work hard","","","", "Health & readiness","සෞඛ්‍ය සම්පන්නයි; උණුසුම් කාලගුණය සහ හීබ්‍රු ඉගෙන ගන්න සූදානම්."],
+[16,"main","Do you have any questions for us?","","Yes, thank you. What does training look like for new employees, and when can I start?","yes|training|new employees|start|thank you","","","", "Final question","Training ගැන සහ වැඩ පටන් ගන්න දිනය ගැන කෙටියෙන් අහන්න."]
+].map(function(r){return{id:r[0],cat:r[1],q:r[2],si:r[3],model:r[4],keys:r[5].split("|").map(function(k){return k.trim();}).filter(Boolean),confirm:r[6]||"",duties:r[7]?r[7].split(";"):[],checkTitle:r[8]||"",also:r[9]||"",siTip:r[10]||""};});
+var ONESHOT_IDS=[1,4,5,14,19,11,21,16];
 var FIRST_ORDER=ONESHOT_IDS.slice();
 var TOP_IDS=ONESHOT_IDS.slice();
 function stars(q){return "";}
@@ -1038,7 +1051,7 @@ function alsoHTML(q){return q&&q.also?'<div class="alsoTag"><b>Also asked as:</b
 function dutyCheckHTML(q){if(!q.duties||!q.duties.length)return "";var t=q.checkTitle||"📋 My 5 duties — quick check";return '<div class="dutyCheck'+(/PPE/.test(t)?" ppe":"")+'"><b>'+esc(t)+'</b><ul>'+q.duties.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")+"</ul></div>";}
 function modelHTML(q){return (q.confirm?'<span class="confirmChip">'+esc(q.confirm)+"</span>":"")+esc(q.model)+dutyCheckHTML(q);}
 
-/* ---------- Interviewer: Photorealistic 8K Sri Lankan HR Interviewer (Ms. Shimalie) ---------- */
+/* ---------- Interviewer: Photorealistic 8K Sri Lankan HR Interviewer (Nimala) ---------- */
 var INTERVIEWER_SHOTS={
  ready:"/src/assets/images/nimala_ready_1797750818973.jpg",
  speaking:"/src/assets/images/nimala_speaking_1797750817888.jpg",
@@ -1051,17 +1064,17 @@ Object.keys(INTERVIEWER_SHOTS).forEach(function(k){
  var im=new Image();im.src=INTERVIEWER_SHOTS[k];
 });
 function personSVG(uid){
- return '<div class="stageFallback" aria-hidden="true">Ms. Shimalie · HR</div>'+
+ return '<div class="stageFallback" aria-hidden="true">Nimala · HR</div>'+
  '<div class="humanRig">'+
-  '<img class="humanShot active" data-shot="ready" src="'+INTERVIEWER_SHOTS.ready+'" alt="Ms. Shimalie, Sri Lankan HR interviewer ready" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
-  '<img class="humanShot" data-shot="speaking" src="'+INTERVIEWER_SHOTS.speaking+'" alt="Ms. Shimalie speaking warmly" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
-  '<img class="humanShot" data-shot="listening" src="'+INTERVIEWER_SHOTS.listening+'" alt="Ms. Shimalie listening and taking notes" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
-  '<img class="humanShot" data-shot="thinking" src="'+INTERVIEWER_SHOTS.thinking+'" alt="Ms. Shimalie thinking thoughtfully" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
-  '<img class="humanShot" data-shot="happy" src="'+INTERVIEWER_SHOTS.happy+'" alt="Ms. Shimalie smiling warmly" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
+  '<img class="humanShot active" data-shot="ready" src="'+INTERVIEWER_SHOTS.ready+'" alt="Nimala, Sri Lankan HR interviewer ready" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
+  '<img class="humanShot" data-shot="speaking" src="'+INTERVIEWER_SHOTS.speaking+'" alt="Nimala speaking warmly" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
+  '<img class="humanShot" data-shot="listening" src="'+INTERVIEWER_SHOTS.listening+'" alt="Nimala listening and taking notes" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
+  '<img class="humanShot" data-shot="thinking" src="'+INTERVIEWER_SHOTS.thinking+'" alt="Nimala thinking thoughtfully" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
+  '<img class="humanShot" data-shot="happy" src="'+INTERVIEWER_SHOTS.happy+'" alt="Nimala smiling warmly" referrerpolicy="no-referrer" onerror="this.style.opacity=0">'+
  '</div>'+
  '<div class="statusPill"><span class="dot"></span><span class="statusTxt">Ready</span></div>'+
  '<div class="listenWaves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>'+
- '<div class="namePlate"><b>Ms. Shimalie</b><span>Senior HR Interviewer · Sri Lanka</span></div>'+
+ '<div class="namePlate"><b>Nimala</b><span>Senior HR Interviewer · Sri Lanka</span></div>'+
  '<div class="pip" id="pip-'+uid+'"><video autoplay playsinline muted></video><span>You</span></div>';
 }
 $("homeStage").innerHTML=personSVG("home");
@@ -1133,6 +1146,283 @@ function getVisualForText(text,cat){
  if(cat==="cashier")return {key:"pos",img:ILL_IMAGES.pos,code:"POS & Checkout",labelEn:"Accurate scanning, polite smile & receipt",labelSi:"නිවැරදිව scan කරන්න · සිනාවෙන් රිසිට් දෙන්න"};
  if(cat==="stock")return {key:"stock",img:ILL_IMAGES.stock,code:"Stock & Shelves",labelEn:"FIFO stock rotation & neat shelf facing",labelSi:"FIFO ක්‍රමයට පිළිවෙලට රාක්ක පුරවන්න"};
  return {key:"packing",img:ILL_IMAGES.packing,code:"Teamwork & Standards",labelEn:"Calm, honest, fast & accurate teamwork",labelSi:"calm, honest, team එකත් එක්ක නිවැරදිව වැඩ කරන්න"};
+}
+
+/* ---------- Bespoke Custom SVG Visual Memory Illustrations (Every Q, Word & Technique) ---------- */
+function svgWrap(inner,title,accent){
+ accent=accent||"#4db896";
+ return '<svg viewBox="0 0 360 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(title||"illustration")+'">'+
+  '<rect width="360" height="118" rx="12" fill="#142123"/>'+
+  '<circle cx="322" cy="18" r="56" fill="'+accent+'" fill-opacity="0.09"/>'+
+  '<circle cx="34" cy="108" r="46" fill="#d9b066" fill-opacity="0.07"/>'+
+  inner+
+ '</svg>';
+}
+function getSvgKind(text,cat){
+ var t=String(text||"").toLowerCase();
+ if(/body language|posture|eye contact/.test(t))return "body";
+ if(/star method/.test(t))return "star";
+ if(/prep method/.test(t))return "prep";
+ if(/4-step safety/.test(t))return "safety4";
+ if(/l.a.s.t|last complaint/.test(t))return "last";
+ if(/thinking-time|repeat phrase/.test(t))return "pause";
+ if(/common mistake/.test(t))return "mistakes_no";
+ if(/hebrew|shalom|toda|bevakasha|slicha|kosher|ta'arich|heshbonit|kama|efo|ken|lo/.test(t))return "hebrew";
+ if(/fefo/.test(t))return "fefo";
+ if(/lifo/.test(t))return "lifo";
+ if(/fifo|rotation/.test(t))return "fifo";
+ if(/mfg|bbd|best before|exp|expiry date|date code/.test(t))return "dates";
+ if(/damaged|broken box|expired or damaged/.test(t))return "damaged";
+ if(/shelf filling|restock|shelves|duties/.test(t))return "restock";
+ if(/sku|oos|out of stock/.test(t))return "sku_oos";
+ if(/stock check|inventory|counting/.test(t))return "inventory";
+ if(/cross-contamination|cross contamination|raw meat|germs/.test(t))return "cross";
+ if(/separate food|non-food|chemicals|detergent|bleach/.test(t))return "separate";
+ if(/wash.*hand|hand washing|20 second/.test(t))return "wash";
+ if(/frozen|cold chain|cold|chiller|freezer|temperature/.test(t))return "cold";
+ if(/hygiene|hairnet|clean uniform|allergen|sanitize/.test(t))return "hygiene";
+ if(/ppe|pep|safety shoe|glove|vest|mask|apron/.test(t))return "ppe";
+ if(/spill|wet floor|slippery|glass/.test(t))return "spill";
+ if(/manual handling|lift|heavy|knees|back straight/.test(t))return "lift";
+ if(/sop|msds|sds|safety data/.test(t))return "sop_msds";
+ if(/fire exit|fire|evacuat|emergency/.test(t))return "fire";
+ if(/shrink wrap/.test(t))return "shrink";
+ if(/vacuum pack/.test(t))return "vacuum";
+ if(/pick|pack|fragile|egg/.test(t))return "pick_pack";
+ if(/barcode|scanner|label/.test(t))return "scanner";
+ if(/grn|purchase order|po|delivery|truck/.test(t))return "grn_po";
+ if(/pos|receipt|checkout|cash|till/.test(t))return "pos";
+ if(/angry|shout|complain/.test(t))return "angry";
+ if(/pressure|busy|kpi|pick rate|speed/.test(t))return "pressure";
+ if(/team|coworker/.test(t))return "team";
+ if(/mistake|honest|error/.test(t))return "mistake";
+ if(/service letter|dilupa|hr manager|signed|job title|working dates/.test(t))return "letter";
+ if(/address|located|galle road|beruwala|store is/.test(t))return "address";
+ if(/shift|weekend|overtime|long hour|flexible/.test(t))return "clock";
+ if(/medical|healthy|fit/.test(t))return "health";
+ if(/israel|why do you want|live in israel/.test(t))return "israel";
+ if(/strength|weakness|select you|hire/.test(t))return "strengths";
+ if(/tell me about yourself|intro/.test(t))return "intro";
+ if(cat==="letter")return "letter";
+ if(cat==="stock")return "fifo";
+ if(cat==="food")return "hygiene";
+ if(cat==="safety")return "ppe";
+ if(cat==="cashier")return "pos";
+ if(cat==="team")return "team";
+ if(cat==="hebrew")return "hebrew";
+ return "intro";
+}
+function renderSvgByKind(kind,label,sub){
+ var L=esc(label||""),S=esc(sub||"");
+ var head='<text x="16" y="24" fill="#ecc989" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" letter-spacing="0.5">'+L.slice(0,34)+'</text>'+
+          '<text x="16" y="40" fill="#9fb2ad" font-size="10.2" font-family="Plus Jakarta Sans,Noto Sans Sinhala,sans-serif">'+S.slice(0,44)+'</text>';
+ var body="";
+ switch(kind){
+  case "fifo":
+   body='<rect x="20" y="56" width="54" height="44" rx="8" fill="#d9b066" fill-opacity="0.26" stroke="#d9b066" stroke-width="2"/><text x="47" y="76" text-anchor="middle" fill="#ecc989" font-size="10" font-weight="800">OLD</text><text x="47" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">1st OUT</text>'+
+   '<path d="M84 78h40m-8-7 8 7-8 7" stroke="#4db896" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+   '<rect x="136" y="56" width="54" height="44" rx="8" fill="#4db896" fill-opacity="0.22" stroke="#4db896" stroke-width="2"/><text x="163" y="76" text-anchor="middle" fill="#93e2c8" font-size="10" font-weight="800">NEW</text><text x="163" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">BACK</text>'+
+   '<rect x="218" y="56" width="122" height="44" rx="8" fill="#1d2f32" stroke="rgba(220,238,232,.15)"/>'+
+   '<text x="279" y="74" text-anchor="middle" fill="#e3ece9" font-size="10.5" font-weight="800">FIRST IN → FIRST OUT</text>'+
+   '<text x="279" y="90" text-anchor="middle" fill="#9fb2ad" font-size="9">Front: Old · Back: Fresh</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "fefo":
+   body='<rect x="20" y="54" width="84" height="48" rx="9" fill="#e07a7a" fill-opacity="0.18" stroke="#e07a7a" stroke-width="2"/><text x="62" y="72" text-anchor="middle" fill="#f3b6b6" font-size="9.5" font-weight="800">EXP: 2 DAYS</text><text x="62" y="89" text-anchor="middle" fill="#e3ece9" font-size="10" font-weight="800">SELL FIRST!</text>'+
+   '<path d="M114 78h34m-7-7 7 7-7 7" stroke="#d9b066" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+   '<rect x="158" y="54" width="84" height="48" rx="9" fill="#4db896" fill-opacity="0.16" stroke="#4db896" stroke-width="2"/><text x="200" y="72" text-anchor="middle" fill="#95e2c9" font-size="9.5" font-weight="800">EXP: 30 DAYS</text><text x="200" y="89" text-anchor="middle" fill="#e3ece9" font-size="10">BACK SHELF</text>'+
+   '<circle cx="298" cy="78" r="24" fill="#1e3133" stroke="#d9b066" stroke-width="2"/><path d="M298 65v13l9 6" stroke="#ecc989" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "lifo":
+   body='<rect x="34" y="54" width="70" height="20" rx="5" fill="#4db896" fill-opacity="0.25" stroke="#4db896"/><text x="69" y="68" text-anchor="middle" fill="#e3ece9" font-size="9" font-weight="800">NEW (OUT)</text>'+
+   '<rect x="34" y="78" width="70" height="22" rx="5" fill="#1f3033" stroke="rgba(220,238,232,.2)"/><text x="69" y="93" text-anchor="middle" fill="#9fb2ad" font-size="9">OLD (WAIT)</text>'+
+   '<circle cx="166" cy="78" r="22" fill="#e07a7a" fill-opacity="0.2" stroke="#e07a7a" stroke-width="2.5"/><path d="M156 68l20 20m0-20l-20 20" stroke="#e07a7a" stroke-width="3" stroke-linecap="round"/>'+
+   '<text x="210" y="74" fill="#f3b6b6" font-size="11.5" font-weight="800">NOT FOR FOOD!</text><text x="210" y="90" fill="#9fb2ad" font-size="9.5">Use FIFO or FEFO</text>';
+   return svgWrap(head+body,label,"#e07a7a");
+  case "dates":
+   body='<rect x="18" y="56" width="98" height="46" rx="9" fill="#1d3033" stroke="#6fa8dc" stroke-width="1.8"/><text x="67" y="74" text-anchor="middle" fill="#9cc9f0" font-size="11" font-weight="900">MFG</text><text x="67" y="91" text-anchor="middle" fill="#e3ece9" font-size="9.2">Made Date</text>'+
+   '<rect x="131" y="56" width="98" height="46" rx="9" fill="#1d3033" stroke="#d9b066" stroke-width="1.8"/><text x="180" y="74" text-anchor="middle" fill="#ecc989" font-size="11" font-weight="900">BBD / BB</text><text x="180" y="91" text-anchor="middle" fill="#e3ece9" font-size="9.2">Best Quality</text>'+
+   '<rect x="244" y="56" width="98" height="46" rx="9" fill="#3a2022" stroke="#e07a7a" stroke-width="2"/><text x="293" y="74" text-anchor="middle" fill="#f5b7b7" font-size="11" font-weight="900">EXP</text><text x="293" y="91" text-anchor="middle" fill="#e3ece9" font-size="9.2">Remove After!</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "damaged":
+   body='<rect x="26" y="54" width="58" height="46" rx="7" fill="#3a2422" stroke="#e07a7a" stroke-width="2"/><path d="M40 54l12 18-10 12 14 16" stroke="#e07a7a" stroke-width="2.5" fill="none"/>'+
+   '<path d="M98 78h34m-7-6 7 6-7 6" stroke="#d9b066" stroke-width="2.5" fill="none"/>'+
+   '<circle cx="164" cy="77" r="20" fill="#e07a7a" fill-opacity="0.2" stroke="#e07a7a" stroke-width="2"/><text x="164" y="81" text-anchor="middle" fill="#f5b7b7" font-size="10" font-weight="900">STOP</text>'+
+   '<path d="M196 78h34m-7-6 7 6-7 6" stroke="#4db896" stroke-width="2.5" fill="none"/>'+
+   '<rect x="240" y="55" width="102" height="44" rx="9" fill="#1d3330" stroke="#4db896" stroke-width="1.8"/><text x="291" y="74" text-anchor="middle" fill="#8fe0c5" font-size="10" font-weight="800">MOVE ASIDE</text><text x="291" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">Tell Supervisor</text>';
+   return svgWrap(head+body,label,"#e07a7a");
+  case "restock":
+   body='<rect x="22" y="56" width="316" height="6" rx="3" fill="#4db896" fill-opacity="0.5"/>'+
+   '<rect x="22" y="96" width="316" height="6" rx="3" fill="#4db896" fill-opacity="0.5"/>'+
+   [34,76,118,160,202,244,286].map(function(x,i){return '<rect x="'+x+'" y="'+(i%2?66:64)+'" width="30" height="'+(i%2?28:30)+'" rx="5" fill="'+(i<3?"#d9b066":"#4db896")+'" fill-opacity="'+(i<3?0.3:0.25)+'" stroke="'+(i<3?"#d9b066":"#4db896")+'"/>';}).join("");
+   return svgWrap(head+body,label,"#4db896");
+  case "sku_oos":
+   body='<rect x="22" y="56" width="128" height="44" rx="9" fill="#1e3134" stroke="#6fa8dc" stroke-width="1.8"/><text x="86" y="75" text-anchor="middle" fill="#9cc9f0" font-size="11.5" font-weight="900">SKU-4029</text><text x="86" y="91" text-anchor="middle" fill="#9fb2ad" font-size="9">Unique Item Code</text>'+
+   '<rect x="174" y="56" width="164" height="44" rx="9" fill="#3a2323" stroke="#e07a7a" stroke-dasharray="5 3" stroke-width="2"/><text x="256" y="75" text-anchor="middle" fill="#f3b6b6" font-size="11" font-weight="900">OOS · EMPTY SHELF</text><text x="256" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">Report to Supervisor</text>';
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "inventory":
+   body='<rect x="26" y="52" width="66" height="52" rx="7" fill="#1e3233" stroke="#4db896" stroke-width="2"/><rect x="42" y="48" width="34" height="10" rx="4" fill="#d9b066"/>'+
+   '<path d="M38 69h10m6 0h26M38 82h10m6 0h26M38 94h10m6 0h22" stroke="#9be3cb" stroke-width="2.2" stroke-linecap="round"/>'+
+   '<text x="116" y="74" fill="#e3ece9" font-size="12" font-weight="800">COUNT → SCAN → MATCH</text>'+
+   '<text x="116" y="91" fill="#9fb2ad" font-size="9.8">Shelf count = System count</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "cross":
+   body='<rect x="22" y="56" width="110" height="44" rx="9" fill="#3b2323" stroke="#e07a7a" stroke-width="2"/><text x="77" y="76" text-anchor="middle" fill="#f3b6b6" font-size="11" font-weight="800">RAW MEAT</text><text x="77" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">Bottom Shelf</text>'+
+   '<line x1="180" y1="50" x2="180" y2="106" stroke="#d9b066" stroke-width="3" stroke-dasharray="5 4"/>'+
+   '<circle cx="180" cy="78" r="14" fill="#142123" stroke="#d9b066" stroke-width="2"/><text x="180" y="82" text-anchor="middle" fill="#ecc989" font-size="12" font-weight="900">✕</text>'+
+   '<rect x="228" y="56" width="110" height="44" rx="9" fill="#1c342f" stroke="#4db896" stroke-width="2"/><text x="283" y="76" text-anchor="middle" fill="#92e1c7" font-size="11" font-weight="800">READY FOOD</text><text x="283" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">Top Shelf</text>';
+   return svgWrap(head+body,label,"#e07a7a");
+  case "separate":
+   body='<rect x="24" y="56" width="116" height="44" rx="9" fill="#1d352f" stroke="#4db896" stroke-width="2"/><text x="82" y="75" text-anchor="middle" fill="#92e1c7" font-size="11" font-weight="800">🍞 FOOD ITEMS</text><text x="82" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">Bread · Fruit · Veg</text>'+
+   '<rect x="172" y="50" width="16" height="56" rx="4" fill="#d9b066" fill-opacity="0.35" stroke="#d9b066"/>'+
+   '<rect x="220" y="56" width="116" height="44" rx="9" fill="#232c3d" stroke="#6fa8dc" stroke-width="2"/><text x="278" y="75" text-anchor="middle" fill="#a2cdf2" font-size="11" font-weight="800">🧴 NON-FOOD</text><text x="278" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">Soap · Bleach</text>';
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "wash":
+   body='<circle cx="62" cy="76" r="24" fill="#1c343d" stroke="#6fa8dc" stroke-width="2"/><path d="M62 58c8 11 11 16 11 21a11 11 0 0 1-22 0c0-5 3-10 11-21z" fill="#6fa8dc" fill-opacity="0.5"/>'+
+   '<rect x="110" y="58" width="228" height="38" rx="9" fill="#1b3030" stroke="#4db896"/><text x="224" y="75" text-anchor="middle" fill="#93e2c8" font-size="11" font-weight="800">SOAP + WATER · 20 SECONDS</text><text x="224" y="90" text-anchor="middle" fill="#9fb2ad" font-size="9.2">Before food · After breaks · After toilet</text>';
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "cold":
+   body='<rect x="38" y="50" width="16" height="42" rx="8" fill="#1d2f36" stroke="#6fa8dc" stroke-width="2"/><circle cx="46" cy="95" r="10" fill="#6fa8dc"/><rect x="43" y="68" width="6" height="22" rx="3" fill="#6fa8dc"/>'+
+   '<rect x="86" y="56" width="118" height="44" rx="9" fill="#1a2f39" stroke="#6fa8dc" stroke-width="1.8"/><text x="145" y="75" text-anchor="middle" fill="#9cc9f0" font-size="11" font-weight="800">CHILLER 0–4°C</text><text x="145" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">Dairy & Fresh</text>'+
+   '<rect x="220" y="56" width="118" height="44" rx="9" fill="#162833" stroke="#9cc9f0" stroke-width="1.8"/><text x="279" y="75" text-anchor="middle" fill="#c7e3fa" font-size="11" font-weight="800">FREEZER -18°C</text><text x="279" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">Frozen Goods</text>';
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "hygiene":
+   body=['HAIRNET','GLOVES','APRON','CLEAN'].map(function(w,i){return '<rect x="'+(20+i*82)+'" y="58" width="74" height="40" rx="9" fill="#1b322e" stroke="#4db896" stroke-width="1.8"/><text x="'+(57+i*82)+'" y="82" text-anchor="middle" fill="#98e4cb" font-size="9.8" font-weight="800">'+w+'</text>';}).join("");
+   return svgWrap(head+body,label,"#4db896");
+  case "ppe":
+   body=['SHOES','GLOVES','HAIRNET','VEST','MASK','APRON'].map(function(w,i){var x=20+(i%3)*110,y=52+Math.floor(i/3)*27;return '<rect x="'+x+'" y="'+y+'" width="98" height="22" rx="6" fill="#20312d" stroke="#d9b066" stroke-width="1.5"/><text x="'+(x+49)+'" y="'+(y+14)+'" text-anchor="middle" fill="#ecc989" font-size="9.3" font-weight="800">✓ '+w+'</text>';}).join("");
+   return svgWrap(head+body,label,"#d9b066");
+  case "spill":
+   body='<polygon points="56,52 90,102 22,102" fill="#d9b066" fill-opacity="0.28" stroke="#d9b066" stroke-width="2.5"/><text x="56" y="92" text-anchor="middle" fill="#ecc989" font-size="22" font-weight="900">!</text>'+
+   '<ellipse cx="144" cy="92" rx="34" ry="10" fill="#6fa8dc" fill-opacity="0.45" stroke="#6fa8dc"/>'+
+   '<rect x="200" y="56" width="140" height="44" rx="9" fill="#1e312f" stroke="#4db896"/><text x="270" y="74" text-anchor="middle" fill="#93e2c8" font-size="10" font-weight="800">1. SIGN → 2. GLOVES</text><text x="270" y="90" text-anchor="middle" fill="#e3ece9" font-size="9.2">3. CLEAN → 4. REPORT</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "lift":
+   body='<circle cx="58" cy="57" r="7" fill="#4db896"/><path d="M58 64l-8 18 14 2m-14-2l-6 18m20-16l6 16" stroke="#4db896" stroke-width="3.2" fill="none" stroke-linecap="round"/><rect x="64" y="68" width="22" height="18" rx="3" fill="#d9b066" fill-opacity="0.4" stroke="#d9b066"/>'+
+   '<text x="108" y="67" fill="#93e2c8" font-size="11" font-weight="900">✓ BEND KNEES</text>'+
+   '<text x="108" y="83" fill="#e3ece9" font-size="10.2">✓ BACK STRAIGHT</text>'+
+   '<text x="108" y="99" fill="#ecc989" font-size="9.8">✓ TROLLEY / ASK HELP</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "sop_msds":
+   body='<rect x="24" y="54" width="142" height="48" rx="9" fill="#1c3133" stroke="#4db896" stroke-width="1.8"/><text x="95" y="74" text-anchor="middle" fill="#93e2c8" font-size="11.5" font-weight="900">SOP</text><text x="95" y="91" text-anchor="middle" fill="#e3ece9" font-size="9.2">Step-by-step Rules</text>'+
+   '<rect x="192" y="54" width="146" height="48" rx="9" fill="#2c261d" stroke="#d9b066" stroke-width="1.8"/><text x="265" y="74" text-anchor="middle" fill="#ecc989" font-size="11.5" font-weight="900">MSDS / SDS</text><text x="265" y="91" text-anchor="middle" fill="#e3ece9" font-size="9.2">Chemical Safety Sheet</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "fire":
+   body='<rect x="24" y="52" width="52" height="54" rx="5" fill="#1b4338" stroke="#4db896" stroke-width="2.5"/><text x="50" y="82" text-anchor="middle" fill="#93e2c8" font-size="10" font-weight="900">EXIT</text>'+
+   '<path d="M88 79h48m-9-8 9 8-9 8" stroke="#4db896" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+   '<rect x="156" y="56" width="184" height="44" rx="9" fill="#3a2323" stroke="#e07a7a"/><text x="248" y="74" text-anchor="middle" fill="#f3b6b6" font-size="10.2" font-weight="800">KEEP CLEAR · NO BOXES</text><text x="248" y="90" text-anchor="middle" fill="#e3ece9" font-size="9.2">Do NOT use the lift!</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "pick_pack":
+   body='<rect x="34" y="76" width="90" height="28" rx="6" fill="#213537" stroke="#4db896" stroke-width="2"/><text x="79" y="94" text-anchor="middle" fill="#93e2c8" font-size="10" font-weight="800">HEAVY BOTTOM</text>'+
+   '<rect x="46" y="50" width="66" height="24" rx="6" fill="#3a2d1d" stroke="#d9b066" stroke-width="2"/><text x="79" y="66" text-anchor="middle" fill="#ecc989" font-size="9.5" font-weight="800">FRAGILE TOP</text>'+
+   '<rect x="156" y="56" width="182" height="44" rx="9" fill="#1b2d30" stroke="rgba(220,238,232,.18)"/><text x="247" y="75" text-anchor="middle" fill="#e3ece9" font-size="10.5" font-weight="800">CHECK LIST → PACK SAFE</text><text x="247" y="91" text-anchor="middle" fill="#9fb2ad" font-size="9.2">Zero damage · Right qty</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "shrink":
+   body='<rect x="28" y="58" width="90" height="42" rx="6" fill="#203235" stroke="#6fa8dc" stroke-width="2"/><path d="M28 70l90 8M28 84l90 6M28 96l90-22" stroke="#9cc9f0" stroke-width="2" stroke-opacity="0.75"/>'+
+   '<text x="142" y="74" fill="#9cc9f0" font-size="11.5" font-weight="800">SHRINK WRAPPING</text><text x="142" y="91" fill="#9fb2ad" font-size="9.5">Plastic film locks boxes on pallet</text>';
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "vacuum":
+   body='<rect x="28" y="56" width="96" height="44" rx="14" fill="#1b3430" stroke="#4db896" stroke-width="2"/><rect x="44" y="66" width="64" height="24" rx="8" fill="#4db896" fill-opacity="0.28"/><path d="M132 70h26m-6-5 6 5-6 5M132 86h26m-6-5 6 5-6 5" stroke="#ecc989" stroke-width="2" fill="none"/>'+
+   '<text x="174" y="74" fill="#93e2c8" font-size="11.5" font-weight="800">AIR OUT → SEALED</text><text x="174" y="91" fill="#9fb2ad" font-size="9.5">Meat, cheese & fresh food last longer</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "scanner":
+   body=[28,34,42,48,54,64,70,76,84,92].map(function(x,i){return '<rect x="'+x+'" y="58" width="'+(i%3===0?4:2)+'" height="38" fill="#e3ece9"/>';}).join("")+
+   '<line x1="20" y1="77" x2="108" y2="77" stroke="#e07a7a" stroke-width="2.5"/>'+
+   '<text x="132" y="74" fill="#e3ece9" font-size="11.5" font-weight="800">SCAN → SKU · PRICE · LABEL</text><text x="132" y="91" fill="#9fb2ad" font-size="9.5">Zero mistakes at picking & shelf</text>';
+   return svgWrap(head+body,label,"#e07a7a");
+  case "grn_po":
+   body='<rect x="20" y="56" width="96" height="44" rx="8" fill="#1e3038" stroke="#6fa8dc" stroke-width="1.8"/><text x="68" y="75" text-anchor="middle" fill="#9cc9f0" font-size="11" font-weight="900">PO</text><text x="68" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">Ordered List</text>'+
+   '<path d="M126 78h28m-6-6 6 6-6 6" stroke="#d9b066" stroke-width="2.5" fill="none"/>'+
+   '<rect x="164" y="64" width="44" height="28" rx="5" fill="#d9b066" fill-opacity="0.25" stroke="#d9b066"/><text x="186" y="82" text-anchor="middle" fill="#ecc989" font-size="10" font-weight="800">TRUCK</text>'+
+   '<path d="M218 78h28m-6-6 6 6-6 6" stroke="#4db896" stroke-width="2.5" fill="none"/>'+
+   '<rect x="256" y="56" width="84" height="44" rx="8" fill="#1a3430" stroke="#4db896" stroke-width="1.8"/><text x="298" y="75" text-anchor="middle" fill="#93e2c8" font-size="11" font-weight="900">GRN</text><text x="298" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">Signed Receipt</text>';
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "pos":
+   body='<rect x="26" y="54" width="76" height="48" rx="7" fill="#1c3035" stroke="#4db896" stroke-width="2"/><rect x="36" y="62" width="56" height="20" rx="3" fill="#4db896" fill-opacity="0.25"/><rect x="44" y="88" width="40" height="8" rx="2" fill="#d9b066"/>'+
+   '<rect x="122" y="52" width="46" height="52" rx="4" fill="#e3ece9"/><path d="M130 64h30M130 74h24M130 84h28M130 94h18" stroke="#1f2e30" stroke-width="2.5"/>'+
+   '<text x="188" y="74" fill="#93e2c8" font-size="11.2" font-weight="800">SCAN → PAY → RECEIPT</text><text x="188" y="91" fill="#9fb2ad" font-size="9.5">Always smile & thank customer</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "angry":
+   body=['L','A','S','T'].map(function(ch,i){var t=['Listen','Apologize','Solve','Thank'][i];return '<rect x="'+(20+i*82)+'" y="56" width="74" height="44" rx="9" fill="#1e3133" stroke="#d9b066" stroke-width="1.8"/><text x="'+(57+i*82)+'" y="75" text-anchor="middle" fill="#ecc989" font-size="12" font-weight="900">'+ch+'</text><text x="'+(57+i*82)+'" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">'+t+'</text>';}).join("");
+   return svgWrap(head+body,label,"#d9b066");
+  case "pressure":
+   body='<path d="M36 96a38 38 0 0 1 76 0" fill="none" stroke="#2f4346" stroke-width="10" stroke-linecap="round"/><path d="M36 96a38 38 0 0 1 56-33" fill="none" stroke="#4db896" stroke-width="10" stroke-linecap="round"/><line x1="74" y1="96" x2="94" y2="68" stroke="#ecc989" stroke-width="3" stroke-linecap="round"/>'+
+   '<text x="136" y="74" fill="#93e2c8" font-size="11.5" font-weight="800">FAST + ACCURATE + CALM</text><text x="136" y="91" fill="#9fb2ad" font-size="9.5">High KPI pick rate, zero mistakes</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "team":
+   body=[54,104,154].map(function(cx){return '<circle cx="'+cx+'" cy="66" r="10" fill="#4db896" fill-opacity="0.35" stroke="#4db896" stroke-width="2"/><path d="M'+(cx-16)+' 100c0-14 32-14 32 0" fill="#4db896" fill-opacity="0.2" stroke="#4db896" stroke-width="2"/>';}).join("")+
+   '<text x="198" y="74" fill="#e3ece9" font-size="11.2" font-weight="800">RESPECT & SUPPORT</text><text x="198" y="91" fill="#9fb2ad" font-size="9.5">Help coworkers during rush</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "mistake":
+   body='<circle cx="58" cy="77" r="22" fill="#1d352e" stroke="#4db896" stroke-width="2.5"/><path d="M48 77l7 7 14-16" stroke="#93e2c8" stroke-width="3.2" fill="none" stroke-linecap="round"/>'+
+   '<text x="104" y="74" fill="#93e2c8" font-size="11.5" font-weight="800">HONEST · TELL SUPERVISOR</text><text x="104" y="91" fill="#9fb2ad" font-size="9.5">Never hide any error — fix it fast</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "hebrew":
+   body=[['שלום','Shalom'],['תודה','Toda'],['בבקשה','Bevakasha']].map(function(pair,i){return '<rect x="'+(20+i*110)+'" y="54" width="100" height="48" rx="9" fill="#1d2f3b" stroke="#6fa8dc" stroke-width="1.8"/><text x="'+(70+i*110)+'" y="75" text-anchor="middle" fill="#e3ece9" font-size="14" font-weight="800">'+pair[0]+'</text><text x="'+(70+i*110)+'" y="92" text-anchor="middle" fill="#9cc9f0" font-size="9.5">'+pair[1]+'</text>';}).join("");
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "letter":
+   body='<rect x="26" y="52" width="66" height="52" rx="6" fill="#e3ece9" fill-opacity="0.1" stroke="#d9b066" stroke-width="2"/><path d="M36 66h46M36 76h46M36 86h30" stroke="#e3ece9" stroke-opacity="0.7" stroke-width="2"/><circle cx="78" cy="92" r="7" fill="#d9b066"/>'+
+   '<text x="114" y="74" fill="#ecc989" font-size="11.5" font-weight="800">EXACT LETTER DETAILS</text><text x="114" y="91" fill="#9fb2ad" font-size="9.5">Company · Title · Dates · HR Manager</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "address":
+   body='<circle cx="58" cy="70" r="14" fill="#4db896" fill-opacity="0.28" stroke="#4db896" stroke-width="2.5"/><circle cx="58" cy="70" r="5" fill="#ecc989"/><path d="M58 84v18" stroke="#4db896" stroke-width="3" stroke-linecap="round"/>'+
+   '<text x="98" y="74" fill="#e3ece9" font-size="11" font-weight="800">372 GALLE ROAD, BERUWALA</text><text x="98" y="91" fill="#9fb2ad" font-size="9.5">Hettimulla · Kalutara District</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "clock":
+   body='<circle cx="58" cy="78" r="24" fill="#1b3033" stroke="#d9b066" stroke-width="2.5"/><path d="M58 64v14l11 6" stroke="#ecc989" stroke-width="2.8" fill="none" stroke-linecap="round"/>'+
+   '<text x="104" y="74" fill="#ecc989" font-size="11.5" font-weight="800">SHIFTS · WEEKENDS · OT</text><text x="104" y="91" fill="#9fb2ad" font-size="9.5">Flexible schedule & physically fit</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "health":
+   body='<path d="M58 54l22 9v17c0 13-9 21-22 26-13-5-22-13-22-26V63z" fill="#1b362f" stroke="#4db896" stroke-width="2.2"/><path d="M44 79h8l4-8 6 15 4-7h6" stroke="#93e2c8" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+   '<text x="104" y="74" fill="#93e2c8" font-size="11.5" font-weight="800">HEALTHY & PHYSICALLY FIT</text><text x="104" y="91" fill="#9fb2ad" font-size="9.5">Ready for hot weather & active work</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "israel":
+   body='<circle cx="52" cy="78" r="20" fill="#1d323e" stroke="#6fa8dc" stroke-width="2"/><text x="52" y="83" text-anchor="middle" fill="#9cc9f0" font-size="10" font-weight="900">LK</text>'+
+   '<path d="M78 72q36-26 74 0" fill="none" stroke="#d9b066" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="176" cy="78" r="20" fill="#1b3530" stroke="#4db896" stroke-width="2"/><text x="176" y="83" text-anchor="middle" fill="#93e2c8" font-size="10" font-weight="900">IL</text>'+
+   '<text x="214" y="74" fill="#e3ece9" font-size="10.5" font-weight="800">SUPPORT FAMILY</text><text x="214" y="90" fill="#9fb2ad" font-size="9">Skills · Global Exp</text>';
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "body":
+   body='<circle cx="58" cy="60" r="9" fill="#4db896"/><path d="M58 69v24M44 79h28M58 93l-10 12M58 93l10 12" stroke="#4db896" stroke-width="3" stroke-linecap="round"/>'+
+   '<text x="104" y="73" fill="#93e2c8" font-size="11.2" font-weight="800">EYE CONTACT · SMILE · NOD</text><text x="104" y="90" fill="#9fb2ad" font-size="9.5">Straight posture · Calm hands · Clear voice</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "star":
+   body=[['S','Situation'],['T','Task'],['A','Action'],['R','Result']].map(function(p,i){return '<rect x="'+(20+i*82)+'" y="56" width="74" height="44" rx="9" fill="#1b322e" stroke="#4db896" stroke-width="1.8"/><text x="'+(57+i*82)+'" y="75" text-anchor="middle" fill="#93e2c8" font-size="12" font-weight="900">'+p[0]+'</text><text x="'+(57+i*82)+'" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">'+p[1]+'</text>';}).join("");
+   return svgWrap(head+body,label,"#4db896");
+  case "prep":
+   body=[['P','Point'],['R','Reason'],['E','Example'],['P','Point']].map(function(p,i){return '<rect x="'+(20+i*82)+'" y="56" width="74" height="44" rx="9" fill="#2c281c" stroke="#d9b066" stroke-width="1.8"/><text x="'+(57+i*82)+'" y="75" text-anchor="middle" fill="#ecc989" font-size="12" font-weight="900">'+p[0]+'</text><text x="'+(57+i*82)+'" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">'+p[1]+'</text>';}).join("");
+   return svgWrap(head+body,label,"#d9b066");
+  case "safety4":
+   body=[['1','Protect'],['2','PPE'],['3','Act Safe'],['4','Report']].map(function(p,i){return '<rect x="'+(20+i*82)+'" y="56" width="74" height="44" rx="9" fill="#1e3133" stroke="#e07a7a" stroke-width="1.8"/><text x="'+(57+i*82)+'" y="75" text-anchor="middle" fill="#f3b6b6" font-size="12" font-weight="900">'+p[0]+'</text><text x="'+(57+i*82)+'" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">'+p[1]+'</text>';}).join("");
+   return svgWrap(head+body,label,"#e07a7a");
+  case "last":
+   body=[['L','Listen'],['A','Apologize'],['S','Solve'],['T','Thank']].map(function(p,i){return '<rect x="'+(20+i*82)+'" y="56" width="74" height="44" rx="9" fill="#1d2f3b" stroke="#6fa8dc" stroke-width="1.8"/><text x="'+(57+i*82)+'" y="75" text-anchor="middle" fill="#9cc9f0" font-size="12" font-weight="900">'+p[0]+'</text><text x="'+(57+i*82)+'" y="91" text-anchor="middle" fill="#e3ece9" font-size="9">'+p[1]+'</text>';}).join("");
+   return svgWrap(head+body,label,"#6fa8dc");
+  case "pause":
+   body='<circle cx="58" cy="78" r="22" fill="#2c261d" stroke="#d9b066" stroke-width="2"/><text x="58" y="83" text-anchor="middle" fill="#ecc989" font-size="16">?</text>'+
+   '<text x="102" y="74" fill="#ecc989" font-size="11" font-weight="800">ASK POLITE REPEAT</text><text x="102" y="91" fill="#9fb2ad" font-size="9.2">“Could you please repeat slowly?”</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  case "mistakes_no":
+   body='<rect x="20" y="56" width="150" height="44" rx="9" fill="#3a2323" stroke="#e07a7a"/><text x="95" y="75" text-anchor="middle" fill="#f3b6b6" font-size="10.2" font-weight="800">✕ LONG / FAKE / HIDE</text><text x="95" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">Avoid these errors</text>'+
+   '<rect x="190" y="56" width="150" height="44" rx="9" fill="#1b342f" stroke="#4db896"/><text x="265" y="75" text-anchor="middle" fill="#93e2c8" font-size="10.2" font-weight="800">✓ SHORT / TRUE / CALM</text><text x="265" y="90" text-anchor="middle" fill="#e3ece9" font-size="9">1–3 clear sentences</text>';
+   return svgWrap(head+body,label,"#4db896");
+  case "strengths":
+   body='<polygon points="58,52 65,70 84,70 69,81 74,99 58,88 42,99 47,81 32,70 51,70" fill="#d9b066" fill-opacity="0.32" stroke="#d9b066" stroke-width="2"/>'+
+   '<text x="104" y="74" fill="#ecc989" font-size="11.2" font-weight="800">HONEST · PUNCTUAL · FAST</text><text x="104" y="91" fill="#9fb2ad" font-size="9.5">Team player · Real experience</text>';
+   return svgWrap(head+body,label,"#d9b066");
+  default:
+   body='<circle cx="58" cy="66" r="11" fill="#4db896" fill-opacity="0.35" stroke="#4db896" stroke-width="2"/><path d="M38 102c0-17 40-17 40 0" fill="#4db896" fill-opacity="0.2" stroke="#4db896" stroke-width="2"/>'+
+   '<text x="104" y="74" fill="#93e2c8" font-size="11.2" font-weight="800">WARM, CLEAR INTRO</text><text x="104" y="91" fill="#9fb2ad" font-size="9.5">Name · Hometown · Role · Strengths</text>';
+   return svgWrap(head+body,label,"#4db896");
+ }
+}
+function getQuestionVisual(q){
+ var kind=getSvgKind((q.q||"")+" "+(q.also||"")+" "+(q.keys||[]).join(" "),q.cat);
+ var catName=(CATS[q.cat]&&CATS[q.cat].name)||"Interview";
+ var label=(q.also&&q.also.length<=28)?q.also:catName;
+ return {kind:kind,svg:renderSvgByKind(kind,label,q.q.slice(0,42)),label:label,si:q.siTip||""};
+}
+function getWordVisual(w){
+ var kind=getSvgKind(w[1]+" "+w[4],w[0]);
+ return renderSvgByKind(kind,w[1],w[0]);
 }
 
 var MOOD_CAPTIONS={
@@ -1339,7 +1629,7 @@ function renderVoicePickers(){
    savedVoiceName=sel.value;
    try{localStorage.setItem("israelVoiceName",savedVoiceName);}catch(e){}
    renderVoicePickers();updateDiag();
-   speak("Hello, I am Shimalie. This is my natural English voice. Let us practise your interview.",0.95);
+   speak("Hello, I am Nimala. This is my natural English voice. Let us practise your interview.",0.95);
   };
  });
 }
@@ -1413,7 +1703,7 @@ function browserSpeak(text,rate,token,done){
     if(token!==speakToken)return;started=true;speechUnlocked=true;
     setStage("speaking","Speaking","Live speaking · natural lip-sync cadence");
     startCadenceLipSync();
-    setSoundStatus("Speaking (device voice)… Ms. Shimalie is asking your question.");
+    setSoundStatus("Speaking (device voice)… Nimala is asking your question.");
     stopKeepAlive();
     keepAliveInt=setInterval(function(){
      try{if(speechSynthesis.speaking)speechSynthesis.resume();}catch(e){}
@@ -1542,8 +1832,8 @@ function cancelSpeech(){
 /* Test Sound buttons (home hero, home help, interview room) */
 Array.prototype.forEach.call(document.querySelectorAll(".testSoundBtn"),function(b){
  b.onclick=function(){
-  setSoundStatus("🔊 Testing natural English voice… Can you hear Ms. Shimalie?");
-  speak("Hello, I am Shimalie. Welcome to your supermarket interview. Tell me about yourself.",0.95);
+  setSoundStatus("🔊 Testing natural English voice… Can you hear Nimala?");
+  speak("Hello, I am Nimala. Welcome to your supermarket interview. Tell me about yourself.",0.95);
  };
 });
 if(window.speechSynthesis){
@@ -1706,7 +1996,7 @@ function startSession(ids,mode,title,opts){
      inside the Start tap. (Previously the question was spoken from the
      greeting's onend callback — iOS Safari silently drops that.) */
   loadQuestion(false);
-  speak("Hello! Welcome to your interview. I am Shimalie. Let us begin. "+curQ().q,0.95);
+  speak("Hello! Welcome to your interview. I am Nimala. Let us begin. "+curQ().q,0.95);
  }else{loadQuestion(true);}
  startTimer();
 }
@@ -1792,13 +2082,20 @@ $("submitBtn").onclick=function(){
   else if(score>=40){praise="Good try. Use the missed words below and try again.";si="Add the missing words and try again.";react="encourage";lbl="Good try";}
   else{praise="Don't worry — listen to the model answer, then try again.";si="Listen to the model answer, then try again.";react="encourage";lbl="Keep going!";}
   setStage(react,lbl);
-  var color=score>=60?"#5eeaa9":score>=40?"var(--gold2)":"#ff9b9b";
+  var score10=Math.round(score/10);
+  var gTips=[];
+  if(ans.split(/\s+/).length<5)gTips.push("Try speaking a full short sentence (at least 6–10 words).");
+  if(/\bi\s/.test(ans)&&!/\bI\b/.test(ans))gTips.push('Write/say pronoun "I" clearly as a subject (e.g., "I will…", "I am…").');
+  if(missed.length)gTips.push("Add key word(s): "+missed.slice(0,3).join(", ")+".");
+  var gMsg=gTips.length?gTips.join(" "):"Clear, natural English sentence!";
+  var color=score>=60?"#83dfbf":score>=40?"var(--gold2)":"#eea0a0";
   $("feedbackBox").innerHTML='<div class="feedback">'+
-   '<div class="scoreRow"><div class="scoreNum" style="color:'+color+'">'+score+'%</div><div><b>'+praise+'</b><p>'+si+'</p></div></div>'+
-   (readAlong?'<div class="chipLbl">📖 You said '+score+'% of the answer words'+(score>=80?" — excellent! Say it once more to remember it.":score>=50?" — good! Look at the words that are not green and say it again.":" — do not worry. Read it slowly and say it again.")+'</div>':"")+
-   (!readAlong&&covered.length?'<div class="chipLbl">✓ You said</div><div class="chips">'+covered.map(function(k){return '<span class="chip ok">✓ '+esc(k)+'</span>';}).join("")+'</div>':"")+
+   '<div class="scoreRow"><div class="scoreTen" style="color:'+color+'">'+score10+'<small>/10</small></div><div><b>'+praise+' ('+score+'%)</b><p>'+si+'</p></div></div>'+
+   '<div class="grammarBox"><b>✍️ Nimala&rsquo;s Quick Tip:</b> '+esc(gMsg)+'</div>'+
+   (readAlong?'<div class="chipLbl">📖 You said '+score+'% of the answer words</div>':"")+
+   (!readAlong&&covered.length?'<div class="chipLbl">✓ Key points hit</div><div class="chips">'+covered.map(function(k){return '<span class="chip ok">✓ '+esc(k)+'</span>';}).join("")+'</div>':"")+
    (!readAlong&&missed.length?'<div class="chipLbl">＋ Add these</div><div class="chips">'+missed.map(function(k){return '<span class="chip miss">＋ '+esc(k)+'</span>';}).join("")+'</div>':"")+
-   '<div class="chipLbl">Model answer</div><div class="model">'+modelHTML(q)+'</div>'+
+   '<div class="chipLbl">✨ Better Answer (Easy to memorize)</div><div class="model">'+modelHTML(q)+'</div>'+
    '<div class="row"><button class="btn btnGold btnSmall" id="listenModel">🔊 Listen to Model Answer</button>'+
    '<button class="btn btnGhost btnSmall" id="tryAgain">🔁 Try Again</button>'+
    '<button class="btn btnPrimary btnSmall" id="nextBtn">'+(session.idx+1>=session.ids.length?"Finish ✓":"Next Question →")+'</button></div></div>';
@@ -1812,7 +2109,7 @@ $("submitBtn").onclick=function(){
    if(target&&!target.classList.contains("hidden"))target.scrollIntoView({behavior:"smooth",block:"center"});
   };
   $("nextBtn").onclick=nextQ;
-  speak(praise,0.95);
+  speak("You scored "+score10+" out of 10. "+praise,0.95);
   $("feedbackBox").scrollIntoView({behavior:"smooth",block:"nearest"});
 };
 function finishSession(){
@@ -1829,7 +2126,7 @@ function finishSession(){
     +(session.readStart?"Now turn Read & Speak OFF and do One Shot again from memory — like the real interview.":"You did it from memory. In the interview, answer in the same confident way.")
   :(avg>=70?"Excellent! You are ready for the interview.":avg>=50?"Good progress. Keep practising.":"Good start. Practise the weak questions again."))
   +"  ·  "+session.title+" — "+res.length+" questions";
- $("repAvg").textContent=avg+"%";$("repBest").textContent=best+"%";
+ $("repAvg").textContent=Math.round(avg/10)+"/10 ("+avg+"%)";$("repBest").textContent=Math.round(best/10)+"/10";
  $("repTime").textContent=fmtTime(Math.floor((Date.now()-sessionStart)/1000));
  $("reportList").innerHTML=res.map(function(r){
   var q=byId(r.id);
@@ -2256,7 +2553,13 @@ $("search").addEventListener("input",renderCards);
 
 /* ---------- Home actions ---------- */
 function realInterviewIds(){
- return [1].concat(shuffle(FIRST_ORDER.filter(function(id){return id!==1;})));
+ var picks=[1];
+ ["letter","stock","food","safety","cashier","team","hebrew"].forEach(function(cat){
+  var arr=shuffle(catQs(cat));
+  if(arr[0])picks.push(arr[0].id);
+  if(arr[1]&&(cat==="stock"||cat==="safety"||cat==="food"||cat==="cashier"))picks.push(arr[1].id);
+ });
+ return picks.slice(0,12);
 }
 $("startReal").onclick=function(){startSession(realInterviewIds(),"real","Real Test");};
 $("againReal").onclick=function(){startSession(realInterviewIds(),"real","Real Test");};
@@ -2292,9 +2595,9 @@ renderOneView();
 renderHome();
 </script>
 <script>
-var WORDS=[["Health & Safety","Health and safety","හෙල්ත් ඇන්ඩ් සේෆ්ටි","සෞඛ්‍ය සහ ආරක්ෂාව","Rules to keep workers and customers safe. \"Health and safety is very important in a supermarket.\""],["Health & Safety","PPE (Personal Protective Equipment)","පී-පී-ඊ","පුද්ගලික ආරක්ෂිත ඇඳුම්/උපකරණ (Safety shoes, gloves, hairnet, jacket) — \"PEP\" කියලා අහන්නේ PPE ගැන!","Safety gear you wear at work (gloves, safety shoes, hairnet, high-vis jacket). Note: often mistyped as \"PEP\"."],["Health & Safety","Safety shoes","සේෆ්ටි ෂූස්","ආරක්ෂක සපත්තු","Strong shoes to protect your feet."],["Health & Safety","Gloves","ග්ලව්ස්","අත් වැසුම්","Cover your hands for hygiene and safety."],["Health & Safety","Apron","ඒප්‍රන්","ඒප්‍රනය","Cloth worn over clothes to keep them clean."],["Health & Safety","Hairnet","හෙයාර්නෙට්","කොණ්ඩ දැල","Keeps hair away from food."],["Health & Safety","Face mask","ෆේස් මාස්ක්","මුහුණු ආවරණය","Covers nose and mouth."],["Health & Safety","Safety vest","සේෆ්ටි වෙස්ට්","ආරක්ෂක කබාය (දිලිසෙන)","Bright vest so others can see you, e.g. in the warehouse."],["Health & Safety","Hazard","හැසර්ඩ්","අනතුරුදායක දෙයක්","Something that can cause injury. \"A wet floor is a hazard.\""],["Health & Safety","Risk","රිස්ක්","අවදානම","Chance of harm. \"We must reduce the risk.\""],["Health & Safety","Wet floor sign","වෙට් ෆ්ලෝර් සයින්","තෙත් බිම ලකුණ","Warning sign for a slippery floor."],["Health & Safety","Slippery","ස්ලිපරි","ලිස්සන සුළු","Easy to fall on. \"The floor is slippery.\""],["Health & Safety","Spill","ස්පිල්","හැලීම / ඉහිරීම","Liquid or food fallen on the floor. \"Clean the spill immediately.\""],["Health & Safety","Emergency exit","ඉමර්ජන්සි එක්සිට්","හදිසි පිටවීමේ දොර","Door to leave quickly in danger."],["Health & Safety","Fire extinguisher","ෆයර් එක්ස්ටින්ග්විෂර්","ගිනි නිවන උපකරණය","Tool to put out a small fire."],["Health & Safety","First aid","ෆර්ස්ට් ඒඩ්","ප්‍රථමාධාර","First help for an injured person."],["Health & Safety","Injury","ඉන්ජරි","තුවාලය","Harm to the body. \"Report every injury to the manager.\""],["Health & Safety","Report","රිපෝර්ට්","වාර්තා කරන්න","Tell the manager officially. \"I will report the problem.\""],["Health & Safety","Manual handling","මැනුවල් හැන්ඩ්ලින්","අතින් බර එසවීම","Lifting and carrying by hand, safely."],["Health & Safety","Lift with your legs","ලිෆ්ට් විත් යෝ ලෙග්ස්","කකුල් වලින් බර උස්සන්න","Bend your knees, keep your back straight."],["Health & Safety","Heavy box","හෙවි බොක්ස්","බර පෙට්ටිය","\"I will ask for help with a heavy box.\""],["Health & Safety","Trolley / Cart","ට්‍රොලි / කාට්","කරත්තය","For moving goods or shopping."],["Health & Safety","Pallet jack","පැලට් ජැක්","පැලට් එසවෙන උපකරණය","Tool to move pallets in the warehouse."],["Health & Safety","Ladder","ලැඩර්","ඉණිමග","For reaching high shelves safely."],["Health & Safety","Blocked aisle","බ්ලොක්ට් අයිල්","අවහිර වූ මාර්ගය","Aisle you cannot walk through — keep aisles clear."],["Food Safety & Hygiene","Hygiene","හයිජීන්","සනීපාරක්ෂාව","Keeping clean to stop germs."],["Food Safety & Hygiene","Wash your hands","වොෂ් යෝ හැන්ඩ්ස්","අත් සෝදන්න","\"I wash my hands before work and after breaks.\""],["Food Safety & Hygiene","Expiry date","එක්ස්පයරි ඩේට්","කල් ඉකුත් වන දිනය","Last date to sell/use a product."],["Food Safety & Hygiene","Expired","එක්ස්පයර්ඩ්","කල් ඉකුත් වූ","\"Expired products must be removed.\""],["Food Safety & Hygiene","FIFO (First In, First Out)","ෆී-ෆෝ","මුලින් ආපු එක මුලින් විකුණන්න","Old stock in front, new stock behind."],["Food Safety & Hygiene","Rotate stock","රොටේට් ස්ටොක්","තොග මාරු කර තබන්න","Move older products to the front."],["Food Safety & Hygiene","Temperature","ටෙම්පරේචර්","උෂ්ණත්වය","Fridge/freezer must stay cold."],["Food Safety & Hygiene","Refrigerator / Fridge","රිෆ්‍රිජරේටර් / ෆ්‍රිජ්","ශීතකරණය","Keeps food cold."],["Food Safety & Hygiene","Freezer","ෆ්‍රීසර්","අධි ශීතකරණය","Keeps food frozen."],["Food Safety & Hygiene","Chiller","චිලර්","සිසිල් කරන උපකරණය","Cold display for dairy/meat."],["Food Safety & Hygiene","Cold chain","කෝල්ඩ් චේන්","සිසිල් දාමය","Keeping food cold from delivery to shelf."],["Food Safety & Hygiene","Contamination","කන්ටැමිනේෂන්","දූෂණය වීම (විෂබීජ)","Germs getting into food."],["Food Safety & Hygiene","Cross-contamination","ක්‍රොස්-කන්ටැමිනේෂන්","එකකින් තව එකකට විෂබීජ යාම","Raw meat germs reaching ready food."],["Food Safety & Hygiene","Raw meat","රෝ මීට්","අමු මස්","Uncooked meat — keep separate."],["Food Safety & Hygiene","Cooked food","කුක්ට් ෆුඩ්","පිසූ ආහාර","Ready-to-eat food."],["Food Safety & Hygiene","Cleaning schedule","ක්ලීනින් ෂෙඩියුල්","පිරිසිදු කිරීමේ කාලසටහන","Plan of what to clean and when."],["Food Safety & Hygiene","Sanitizer","සැනයිටයිසර්","විෂබීජ නාශකය","Liquid that kills germs on surfaces."],["Food Safety & Hygiene","Pest","පෙස්ට්","පළිබෝධකයා (මීයන්/කෘමීන්)","Rats/insects — report immediately."],["Food Safety & Hygiene","Damaged packaging","ඩැමේජ්ඩ් පැක්කේජින්","හානි වූ ඇසුරුම","Broken packet — do not sell."],["Food Safety & Hygiene","Quality check","ක්වොලිටි චෙක්","තත්ත්ව පරීක්ෂාව","Checking product is good and safe."],["Store Operations","Shelf","ෂෙල්ෆ්","රාක්කය","Where products are displayed."],["Store Operations","Aisle","අයිල්","රාක්ක අතර මාර්ගය","Walkway between shelves."],["Store Operations","Restock / Replenish","රීස්ටොක් / රිප්ලෙනිෂ්","නැවත පුරවන්න","Fill the shelf again."],["Store Operations","Display","ඩිස්ප්ලේ","ප්‍රදර්ශනය","Arranging products nicely."],["Store Operations","Price tag / Label","ප්‍රයිස් ටැග් / ලේබල්","මිල ලේබලය","Shows the price."],["Store Operations","Barcode","බාර්කෝඩ්","බාර්කෝඩ් එක","Lines scanned at the till."],["Store Operations","Scanner","ස්කැනර්","ස්කෑනරය","Machine that reads barcodes."],["Store Operations","Promotion / Offer","ප්‍රමෝෂන් / ඔෆර්","විශේෂ දීමනාව","Special price to sell more."],["Store Operations","Discount","ඩිස්කවුන්ට්","වට්ටම","Price reduction."],["Store Operations","Stock count / Inventory","ස්ටොක් කවුන්ට් / ඉන්වෙන්ටරි","තොග ගණන් කිරීම","Counting all products."],["Store Operations","Delivery","ඩිලිවරි","භාණ්ඩ ලැබීම","Goods arriving at the store."],["Store Operations","Receiving","රිසීවින්","භාණ්ඩ භාර ගැනීම","Checking and accepting delivery."],["Store Operations","Warehouse / Storeroom","වේර්හවුස් / ස්ටෝර්රූම්","ගබඩාව","Where extra stock is kept."],["Store Operations","Supplier","සප්ලයර්","සැපයුම්කරු","Company that delivers goods."],["Store Operations","Shortage","ෂෝර්ටේජ්","හිඟය","Not enough stock."],["Store Operations","Out of stock","අවුට් ඔෆ් ස්ටොක්","තොග ඉවරයි","Product is finished."],["Store Operations","Facing up","ෆේසින් අප්","ඉදිරිපසට පිළිවෙලට තැබීම","Pull products to the front, neat and tidy."],["Store Operations","Planogram","ප්ලැනොග්‍රෑම්","රාක්ක සැලැස්ම","Diagram showing where each product goes."],["Cashier","Cashier","කැෂියර්","මුදල් අයකැමි","Person at the till."],["Cashier","Till / Cash register","ටිල් / කෑෂ් රෙජිස්ටර්","මුදල් යන්ත්‍රය","Machine for payments."],["Cashier","POS (Point of Sale)","පී-ඕ-එස්","විකුණුම් ස්ථානය/පද්ධතිය","Computer till system."],["Cashier","Cash","කෑෂ්","මුදල්","Notes and coins."],["Cashier","Change","චේන්ජ්","ඉතිරි මුදල","Money back to the customer."],["Cashier","Receipt","රිසීට්","ලදුපත / බිල","Paper proof of payment."],["Cashier","Refund","රීෆන්ඩ්","මුදල් ආපසු දීම","Giving money back."],["Cashier","Card payment","කාඩ් පේමන්ට්","කාඩ්පතින් ගෙවීම","Paying by bank card."],["Cashier","Counterfeit money","කවුන්ටර්ෆීට් මනි","ව්‍යාජ මුදල්","Fake money — tell the manager."],["Cashier","Queue","කියු","පෝලිම","Line of customers waiting."],["Cashier","Bagging","බැගින්","බෑග් වලට දැමීම","Packing shopping into bags."],["Cashier","Loyalty card","ලෝයල්ටි කාඩ්","සාමාජික කාඩ්පත","Card for points/discounts."],["Cashier","Age-restricted product","ඒජ්-රිස්ට්‍රික්ටඩ් ප්‍රොඩක්ට්","වයස් සීමා ඇති භාණ්ඩය","Alcohol/tobacco — check ID."],["Cashier","ID check","අයි-ඩී චෙක්","හැඳුනුම්පත් පරීක්ෂාව","Checking customer's age document."],["Customer & Teamwork","Customer","කස්ටමර්","පාරිභෝගිකයා","Person buying in the shop."],["Customer & Teamwork","Complaint","කම්ප්ලේන්ට්","පැමිණිල්ල","Customer is unhappy. \"I will listen calmly.\""],["Customer & Teamwork","Apologise","ඇපොලොජයිස්","සමාව ඉල්ලන්න","Say sorry politely."],["Customer & Teamwork","Alternative","ඔල්ටර්නේටිව්","විකල්පය","Another product to suggest."],["Customer & Teamwork","Shift","ෂිෆ්ට්","වැඩ මුරය","Your working hours, e.g. morning shift."],["Customer & Teamwork","Overtime","ඕවර්ටයිම්","අතිකාල වැඩ","Extra hours after your shift."],["Customer & Teamwork","Supervisor","සුපර්වයිසර්","අධීක්ෂක","Person in charge of your work."],["Customer & Teamwork","Manager","මැනේජර්","කළමනාකරු","Boss of the store/department."],["Customer & Teamwork","Teamwork","ටීම්වර්ක්","කණ්ඩායම් වැඩ","Working well with others."],["Customer & Teamwork","Training","ට්‍රේනින්","පුහුණුව","Learning the job. \"I am ready for training.\""],["Customer & Teamwork","Uniform","යුනිෆෝම්","නිල ඇඳුම","Work clothes given by the company."],["Customer & Teamwork","Punctual","පන්ක්චුවල්","වෙලාවට පැමිණෙන","Always on time. \"I am punctual.\""],["Customer & Teamwork","Honest","ඔනස්ට්","අවංක","\"I am honest with money and products.\""],["Customer & Teamwork","Hardworking","හාඩ්වර්කින්","මහන්සි වී වැඩ කරන","\"I am hardworking.\""],["Customer & Teamwork","Quick learner","ක්වික් ලර්නර්","ඉක්මනට ඉගෙන ගන්නා","\"I learn fast.\""],["Israel & Interview","Kosher","කෝෂර්","කෝෂර් (යුදෙව් ආහාර නීති)","Food prepared according to Jewish dietary rules."],["Israel & Interview","Shabbat","ෂබාත්","ෂබාත් (සෙනසුරාදා නිවාඩු දිනය)","Weekly rest day from Friday evening to Saturday evening."],["Israel & Interview","Hebrew","හීබෲ","හීබෲ භාෂාව","Main language spoken in Israel."],["Israel & Interview","Contract","කොන්ට්‍රැක්ට්","ගිවිසුම","Written agreement for your job period."],["Israel & Interview","Accommodation","ඇකොමඩේෂන්","නවාතැන් පහසුකම්","Place where workers live."],["Israel & Interview","Salary / Wage","සැලරි / වේජ්","වැටුප","Money earned for your work."],["Israel & Interview","Flexible","ෆ්ලෙක්සිබල්","නම්‍යශීලී","Ready to change shifts or tasks when needed."],["Israel & Interview","Reliable","රිලයබල්","විශ්වාසදායක","Someone the boss can always depend on."],["Israel & Interview","Committed","කමිටඩ්","කැපවී සිටින","Serious about finishing your contract and doing well."],["Israel & Interview","Confident","කොන්ෆිඩන්ට්","ආත්ම විශ්වාසයෙන්","Speaking calmly and clearly."],["Israel & Interview","Eye contact","අයි කොන්ටැක්ට්","ඇස් දෙස බලා කතා කිරීම","Looking politely at the interviewer."],["Israel & Interview","Body language","බොඩි ලැන්ගුවේජ්","ශරීර භාෂාව","Posture, smile, nods and polite hand gestures."],["Israel & Interview","Physically fit","ෆිසිකලි ෆිට්","ශාරීරිකව යෝග්‍ය","Healthy and strong for lifting and standing work."],["Israel & Interview","Mentally ready","මෙන්ටලි රෙඩි","මානසිකව සූදානම්","Prepared to live abroad and work hard."],["Israel & Interview","Medical check","මෙඩිකල් චෙක්","වෛද්‍ය පරීක්ෂණය","Doctor test before working abroad."],["Health & Safety","First aid kit","ෆස්ට් ඒඩ් කිට්","ප්‍රථමාධාර පෙට්ටිය","Box with bandages and antiseptics for injuries."],["Health & Safety","Assembly point","ඇසෙම්බ්ලි පොයින්ට්","රැස්වන ආරක්ෂිත ස්ථානය","Safe place outside to gather in a fire."],["Health & Safety","Emergency drill","ඉමර්ජන්සි ඩ්‍රිල්","හදිසි පෙරහුරුව","Practice for fire or emergency exit."],["Health & Safety","Ergonomic","අර්ගොනොමික්","ශරීරයට හිතකර / ආරක්ෂිත","Working posture that avoids back strain."],["Health & Safety","Back strain","බැක් ස්ට්‍රේන්","කොන්දේ ආතතිය / තුවාලය","Injury from lifting wrongly."],["Health & Safety","Electric shock","ඉලෙක්ට්‍රික් ෂොක්","විදුලි සැර වැදීම","Danger from broken cables or wet plugs."],["Health & Safety","Warning sign","වෝර්නින් සයින්","අනතුරු ඇඟවීමේ ලකුණ","Sign placed near spills or hazards."],["Health & Safety","Roll cage","රෝල් කේජ්","රෝද සහිත තොග රාක්කය","Wheeled metal cage for moving stock safely."],["Health & Safety","Step ladder","ස්ටෙප් ලැඩර්","පියගැට ඉනිමග","Short ladder for reaching high shelves."],["Health & Safety","Fragile","ෆ්‍රැජයිල්","බිඳෙනසුලු","Breaks easily like glass or eggs — handle gently."],["Health & Safety","Incident report","ඉන්සිඩන්ට් රිපෝට්","සිදුවීම් වාර්තාව","Written note about an accident or hazard."],["Food Safety & Hygiene","Use-by date","යූස්-බයි ඩේට්","භාවිතා කළ යුතු අවසන් දිනය","Safety date — never sell after this date."],["Food Safety & Hygiene","Best-before date","බෙස්ට්-බිෆෝ ඩේට්","හොඳම තත්ත්වයේ දිනය","Quality date — product tastes best before this."],["Food Safety & Hygiene","Allergen","ඇලර්ජන්","අසාත්මිකතා කාරකය","Foods like nuts, milk, eggs, gluten that can harm people."],["Food Safety & Hygiene","Chiller / Cold room","චිලර් / කෝල්ඩ් රූම්","ශීතකරණ කාමරය","Cold room for fresh food — wear a jacket."],["Food Safety & Hygiene","Freezer burn","ෆ්‍රීසර් බර්න්","අධික ශීතලෙන් ආහාර නරක් වීම","Dry icy damage on poorly sealed frozen food."],["Food Safety & Hygiene","Deep clean","ඩීප් ක්ලීන්","ගැඹුරු පිරිසිදු කිරීම","Thorough cleaning of shelves, drains and corners."],["Food Safety & Hygiene","Handwashing","හෑන්ඩ්වොෂින්","අත් සේදීම","Wash with soap and warm water for 20 seconds."],["Food Safety & Hygiene","Food poisoning","ෆුඩ් පොයිසනින්","ආහාර විෂ වීම","Sickness caused by germs or expired food."],["Food Safety & Hygiene","Dairy","ඩෙයරි","කිරි ආශ්‍රිත නිෂ්පාදන","Milk, cheese, yoghurt — keep chilled."],["Food Safety & Hygiene","Produce","ප්‍රොඩියුස්","එළවළු සහ පළතුරු","Fresh fruits and vegetables section."],["Food Safety & Hygiene","Poultry","පෝල්ට්‍රි","කුකුල් මස් වර්ග","Chicken/turkey — keep separate from cooked food."],["Food Safety & Hygiene","Ambient stock","ඇම්බියන්ට් ස්ටොක්","සාමාන්‍ය උෂ්ණත්වයේ භාණ්ඩ","Dry goods like rice, pasta and tins."],["Food Safety & Hygiene","Seal / Tamper","සීල් / ටැම්පර්","මුද්‍රාව / කඩා ඇති බව","Check packet seal is closed and safe."],["Store Operations","Shrinkage","ෂ්‍රින්කේජ්","තොග හානිය / නාස්තිය","Stock lost by theft, damage or expiry."],["Store Operations","Wastage","වේස්ටේජ්","අපතේ යාම","Unsellable or expired food thrown away."],["Store Operations","Markdown","මාර්ක්ඩවුන්","මිල අඩු කිරීම","Lower price to sell stock near expiry."],["Store Operations","Backroom","බැක්රූම්","පසුපස ගබඩා කාමරය","Storage area behind the shop floor."],["Store Operations","Stocktake / Audit","ස්ටොක්ටේක් / ඕඩිට්","තොග පරීක්ෂාව","Full count to verify stock numbers."],["Store Operations","Shift handover","ෂිෆ්ට් හෑන්ඩ්ඕවර්","වැඩ මුරය භාර දීම","Passing tasks cleanly to the next worker."],["Store Operations","Breakage","බ්‍රේකේජ්","කැඩුණු භාණ්ඩ","Broken items like jars or bottles."],["Cashier","PLU code","පී-එල්-යූ කෝඩ්","භාණ්ඩ අංක කේතය","Number typed for loose fruit/veg without barcode."],["Cashier","Weighing scale","වේයින් ස්කේල්","තරාදිය","Scale used to weigh fruits, vegetables or meat."],["Cashier","Float","ෆ්ලෝට්","ආරම්භක ඉතිරි මුදල","Starting cash inside the till drawer."],["Customer & Teamwork","Active listening","ඇක්ටිව් ලිසනින්","හොඳින් ඇහුම්කන් දීම","Focusing fully on what the customer or boss says."],["Customer & Teamwork","De-escalate","ඩී-එස්කලේට්","සන්සුන් කිරීම","Helping an angry customer calm down politely."],["Customer & Teamwork","Empathy","එම්පති","අනෙකාගේ තත්ත්වය තේරුම් ගැනීම","Understanding how the customer feels."],["Customer & Teamwork","Integrity","ඉන්ටෙග්‍රිටි","අවංකභාවය / ප්‍රතිපත්තිගරුක බව","Doing the right thing even when nobody watches."],["Customer & Teamwork","Initiative","ඉනිෂියේටිව්","ස්වයං ක්‍රියාශීලී බව","Seeing helpful work and doing it without being told."],["Store Operations","FEFO (First Expired, First Out)","එෆ්-ඊ-එෆ්-ඕ","මුලින්ම කල් ඉකුත් වෙන බඩු මුලින්ම විකිණීම","Place items with the nearest expiry date at the front so they sell first."],["Store Operations","LIFO (Last In, First Out)","එල්-අයි-එෆ්-ඕ","අන්තිමට ආපු බඩු මුලින්ම ගැනීම (කෑම වලට පාවිච්චි කරන්නේ නෑ)","Newest stock taken out first. Not used for food — interviewers may ask the difference from FIFO/FEFO."],["Food Safety & Hygiene","BBD / BB (Best Before Date)","බෙස්ට් බිෆෝර් ඩේට් (බී-බී-ඩී)","හොඳම ගුණාත්මකභාවය තියෙන අවසාන දිනය","Food is best eaten before this date for top taste and quality."],["Food Safety & Hygiene","MFG (Manufacturing Date)","එම්-එෆ්-ජී (මැනුෆැක්චරින් ඩේට්)","නිෂ්පාදිත දිනය (බඩු හදපු දිනය)","The date a product was made or produced at the factory."],["Health & Safety","SOP (Standard Operating Procedure)","එස්-ඕ-පී","වැඩක් කරන්න ඕනේ නිවැරදි පිළිවෙළ / නීති රීති","Step-by-step workplace rules showing the safe, correct way to do each task."],["Health & Safety","MSDS / SDS (Safety Data Sheet)","එම්-එස්-ඩී-එස් / එස්-ඩී-එස්","සබන්/ඩිටර්ජන්ට් වැනි රසායනික ද්‍රව්‍යවල ආරක්ෂක තොරතුරු පත්‍රිකාව","Information sheet explaining chemical hazards, safe handling, gloves needed, and first aid."],["Store Operations","SKU (Stock Keeping Unit)","එස්-කේ-යූ","හැම භාණ්ඩයකටම දෙන විශේෂ අංකය/කේතය","Unique product code used to track each exact item in the store and warehouse."],["Store Operations","OOS (Out of Stock)","ඕ-ඕ-එස් (අවුට් ඔෆ් ස්ටොක්)","රාක්කයේ හෝ ගබඩාවේ බඩු ඉවර වෙලා තියෙන එක","When a product has run out on the shelf or in the backroom. Report it to your supervisor."],["Store Operations","GRN (Goods Received Note)","ජී-ආර්-එන්","ලොරියෙන් බඩු ගබඩාවට ගත්තම අත්සන් කරන රිසිට්පත","Signed document confirming items delivered from the truck match the order and condition."],["Store Operations","PO (Purchase Order)","පී-ඕ (පර්චේස් ඕඩර්)","බඩු ඇණවුම් කරපු ලිස්ට් එක","Official list sent to a supplier showing what stock and quantities the store ordered."],["Israel & Interview","KPI (Key Performance Indicator)","කේ-පී-අයි","ඔබේ වැඩවල වේගය සහ නිවැරදි බව මනින ක්‍රමය","Measures like pick rate (boxes per hour), accuracy, attendance, and safety compliance."],["Store Operations","Shelf Filling / Restocking","ෂෙල්ෆ් ෆිලින් / රීස්ටොකින්","රාක්ක නැවත පිරවීම","Bringing stock from the backroom to fill empty shelves neatly with labels facing forward."],["Store Operations","Stock Check / Inventory","ස්ටොක් චෙක් / ඉන්වෙන්ටරි","ගබඩාවේ තියෙන බඩු ප්‍රමාණය පරීක්ෂා කිරීම","Counting products on shelves and in storage to keep system stock numbers accurate."],["Store Operations","Damaged Box / Damaged Item","ඩැමේජ්ඩ් බොක්ස් / අයිටම්","කැඩුණු හෝ හානි වූ පෙට්ටියක් / භාණ්ඩයක්","Broken, leaking, or torn packaging. Never place on sale — move aside and inform supervisor."],["Store Operations","Order Picking","ඕඩර් පිකින්","ලිස්ට් එක බලාගෙන බඩු එකතු කිරීම","Selecting the exact items and quantities listed on an order ticket accurately and fast."],["Store Operations","Shrink Wrapping","ෂ්‍රින්ක් රැපින්","පැලට් හෝ පෙට්ටි ප්ලාස්ටික් ෆිල්ම් එකෙන් තදින් එතීම","Wrapping boxes or pallets tightly with plastic stretch film so goods stay secure during transport."],["Food Safety & Hygiene","Vacuum Packing","වැකියුම් පැකින්","වාතය ඉවත් කරලා කෑම ආරක්ෂිතව පැක් කිරීම","Removing air from a food pouch before sealing so meat, fish, or cheese stays fresh longer."],["Store Operations","Barcode Scanner","බාර්කෝඩ් ස්කෑනර්","බාර්කෝඩ් කියවන උපකරණය","Handheld or counter device that reads product barcodes to check price, SKU, or stock."],["Store Operations","Labeling","ලේබලින්","මිල, කල් ඉකුත් වන දිනය සහ අයිටම් ලේබල් ඇලවීම","Putting clear, accurate price tags, expiry stickers, or barcode labels on products and shelves."],["Food Safety & Hygiene","Separate Food and Non-Food","සෙපරේට් ෆුඩ් ඇන්ඩ් නොන්-ෆුඩ්","කෑම වර්ග සහ සබන්/රසායනික වෙනම තැබීම","Always pack and store chemicals, soap, and cleaning goods away from food items."],["Health & Safety","Fire Exit","ෆයර් එක්සිට්","ගින්නක් ආවම එළියට යන ආරක්ෂිත දොරටුව","Emergency exit route — keep it completely clear and unblocked at all times."],["Food Safety & Hygiene","Hygiene Standards","හයිජීන් ස්ටෑන්ඩර්ඩ්ස්","පිරිසිදුකම පිළිබඳ නීති රීති","Clean hands, clean uniform, hairnet, gloves, and sanitized surfaces around food."],["Israel & Interview","Pick Rate / Speed & Accuracy","පික් රේට් / ස්පීඩ් ඇන්ඩ් ඇකියුරසි","පැයකට පැක් කරන වේගය සහ නිවැරදි බව","Working fast while making zero mistakes when picking or packing customer orders."],["Customer & Teamwork","Work Under Pressure","වර්ක් අන්ඩර් ප්‍රෙෂර්","කාර්යබහුල වෙලාවට කලබල නොවී වැඩ කිරීම","Staying calm, focused, and polite during busy hours and tight deadlines."]];
+var WORDS=[["Stock Rotation","FIFO (First In, First Out)","ෆයි-ෆෝ","පළමුවෙන් ආපු බඩු පළමුවෙන් විකිණීම (පරණ බඩු ඉස්සරහට, අලුත් බඩු පිටිපස්සට)","Older stock at the front, fresh stock at the back."],["Stock Rotation","FEFO (First Expired, First Out)","එෆ්-ඊ-එෆ්-ඕ","මුලින්ම කල් ඉකුත් වෙන බඩු මුලින්ම විකිණීම","Items with the nearest expiry date sell first."],["Stock Rotation","LIFO (Last In, First Out)","එල්-අයි-එෆ්-ඕ","අන්තිමට ආපු බඩු මුලින්ම ගැනීම (කෑම වලට පාවිච්චි කරන්නේ නෑ)","Newest stock out first — not used for food."],["Stock Rotation","EXP (Expiry Date)","එක්ස්පයරි ඩේට්","කල් ඉකුත් වන දිනය (මේ දිනේට පස්සේ විකුණන්න බෑ)","After EXP, never sell it — remove and inform supervisor."],["Stock Rotation","BBD / BB (Best Before Date)","බෙස්ට් බිෆෝර් ඩේට්","හොඳම ගුණාත්මකභාවය තියෙන දිනය","Best taste and quality before this date."],["Stock Rotation","MFG (Manufacturing Date)","එම්-එෆ්-ජී","නිෂ්පාදිත දිනය (හදපු දිනය)","Date the product was made at the factory."],["Stock Rotation","Shelf Filling / Restocking","ෂෙල්ෆ් ෆිලින් / රීස්ටොකින්","රාක්ක නැවත පිරවීම","Bring stock from storage and face labels neatly forward."],["Stock Rotation","OOS (Out of Stock)","ඕ-ඕ-එස්","රාක්කයේ හෝ ගබඩාවේ බඩු ඉවර වෙලා","Product finished — report to supervisor."],["Stock Rotation","Stock Check / Inventory","ස්ටොක් චෙක් / ඉන්වෙන්ටරි","බඩු ප්‍රමාණය ගණන් කර පරීක්ෂා කිරීම","Counting stock accurately so records match."],["Stock Rotation","Damaged Box / Item","ඩැමේජ්ඩ් බොක්ස්","කැඩුණු හෝ හානි වූ පෙට්ටියක්/භාණ්ඩයක්","Never sell damaged goods — move aside and report."],["Food Hygiene","Cross-contamination","ක්‍රොස්-කන්ටැමිනේෂන්","එකකින් තව එකකට විෂබීජ යාම","Keep raw meat separate from ready-to-eat food."],["Food Hygiene","Separate Food & Non-Food","සෙපරේට් ෆුඩ්","කෑම වර්ග සහ සබන්/රසායනික වෙනම තැබීම","Never store soap or bleach near food."],["Food Hygiene","Hand Washing","හෑන්ඩ් වොෂින්","නිවැරදිව සබන් දාලා අත් සේදීම","Wash hands with soap for 20 seconds before handling food."],["Food Hygiene","Frozen / Cold Items","ෆ්‍රෝසන් / කෝල්ඩ්","ශීත කළ බඩු ඉක්මනින් ෆ්‍රීසරයට දැමීම","Move chilled/frozen food straight into cold storage."],["Food Hygiene","Cold Chain / Temp Check","කෝල්ඩ් චේන් / ටෙම්ප් චෙක්","උෂ්ණත්වය ආරක්ෂිතව පවත්වා ගැනීම","Check fridge and freezer temperatures regularly."],["Food Hygiene","Hygiene Standards","හයිජීන් ස්ටෑන්ඩර්ඩ්ස්","පිරිසිදුකම පිළිබඳ නීති","Clean uniform, hairnet, gloves, and sanitized surfaces."],["Food Hygiene","Kosher","කෝෂර්","යුදෙව් ආහාර නීති (මස් සහ කිරි වෙනම)","Israeli food rules separating meat and dairy."],["Food Hygiene","Allergen","ඇලජන්","අසාත්මිකතා ඇති කරන ආහාර (උදා: Nuts, Milk)","Keep allergen foods clearly labeled and separate."],["Safety & PPE","PPE (Personal Protective Equipment)","පී-පී-ඊ","ආරක්ෂිත ඇඳුම්/උපකරණ — 'PEP' කියලා අහන්නෙත් PPE ගැන!","Safety shoes, gloves, hairnet, vest, mask, apron."],["Safety & PPE","Safety Shoes","සේෆ්ටි ෂූස්","කකුල් ආරක්ෂා කරන සපත්තු","Steel-toe shoes protect feet from falling boxes."],["Safety & PPE","Gloves & Hairnet","ග්ලව්ස් / හෙයාර්නෙට්","අත්වැසුම් සහ හිස් ආවරණය","Prevent cuts, chemical contact, and hair in food."],["Safety & PPE","Safety Vest & Mask","වෙස්ට් / මාස්ක්","ආරක්ෂක ජැකට් සහ මුඛ ආවරණය","High-visibility vest for warehouse/receiving safety."],["Safety & PPE","SOP (Standard Operating Procedure)","එස්-ඕ-පී","වැඩක් කරන නිවැරදි පිළිවෙළ / නීති","Step-by-step official rules for each task."],["Safety & PPE","MSDS / SDS (Safety Data Sheet)","එම්-එස්-ඩී-එස් / එස්-ඩී-එස්","රසායනික ද්‍රව්‍යවල ආරක්ෂක තොරතුරු පත්‍රිකාව","Shows chemical hazards, gloves needed, and first aid."],["Safety & PPE","Wet Floor / Spill","වෙට් ෆ්ලෝර් / ස්පිල්","තෙත් බිම හෝ දියර ඉසිරීම","Place warning sign first, keep customers away, mop dry."],["Safety & PPE","Manual Handling","මැනුවල් හැන්ඩ්ලින්","බර පෙට්ටි ආරක්ෂිතව ඔසවා ගැනීම","Bend knees, keep back straight, use a trolley if heavy."],["Safety & PPE","Fire Exit","ෆයර් එක්සිට්","හදිසි අවස්ථාවක එළියට යන දොරටුව","Always keep fire exits clear — never block with boxes."],["Packing & POS","Order Picking","ඕඩර් පිකින්","ලිස්ට් එක බලාගෙන බඩු එකතු කිරීම","Pick exact items and quantities quickly and accurately."],["Packing & POS","Packing / Wrapping","පැකින් / රැපින්","බඩු ආරක්ෂිතව පැක් කිරීම","Heavy items at the bottom, light/fragile on top."],["Packing & POS","Fragile Items","ෆ්‍රැජයිල් අයිටම්ස්","ඉක්මනින් කැඩෙන දේවල් (වීදුරු, බිත්තර)","Handle gently and always place on top."],["Packing & POS","Shrink Wrapping","ෂ්‍රින්ක් රැපින්","පැලට්/පෙට්ටි ප්ලාස්ටික් ෆිල්ම් එකෙන් තදින් එතීම","Wrap tightly so goods stay secure during transport."],["Packing & POS","Vacuum Packing","වැකියුම් පැකින්","වාතය ඉවත් කර කෑම සීල් කිරීම","Removes air so fresh food stays good longer."],["Packing & POS","Barcode Scanner","බාර්කෝඩ් ස්කෑනර්","බාර්කෝඩ් කියවන උපකරණය","Scan items to verify SKU, price, and quantity."],["Packing & POS","Labeling","ලේබලින්","මිල, කල් ඉකුත් වන දිනය සහ බාර්කෝඩ් ලේබල්","Clear, accurate labels on shelves and packed boxes."],["Packing & POS","SKU (Stock Keeping Unit)","එස්-කේ-යූ","හැම භාණ්ඩයකටම දෙන විශේෂ කේතය","Unique product code used to track every item."],["Packing & POS","GRN (Goods Received Note)","ජී-ආර්-එන්","ලොරියෙන් බඩු ගත්තම අත්සන් කරන රිසිට්පත","Receipt confirming delivered goods match the order."],["Packing & POS","PO (Purchase Order)","පී-ඕ","බඩු ඇණවුම් කරපු ලිස්ට් එක","Official list of products ordered from supplier."],["Packing & POS","POS (Point of Sale) & Receipt","පී-ඕ-එස් / රිසිට්","කැෂියර් බිල් දමන මැෂිම සහ රිසිට්පත","Scan items, take payment accurately, hand receipt politely."],["Service & Team","KPI / Pick Rate","කේ-පී-අයි / පික් රේට්","වැඩ වේගය සහ නිවැරදි බව මනින ක්‍රමය","Boxes packed per hour with zero mistakes."],["Service & Team","Work Under Pressure","වර්ක් අන්ඩර් ප්‍රෙෂර්","කාර්යබහුල වෙලාවට කලබල නොවී වැඩ කිරීම","Stay calm, focused, and polite during rush hours."],["Service & Team","Teamwork","ටීම්වර්ක්","කණ්ඩායමක් ලෙස එකට වැඩ කිරීම","Respect coworkers and help when needed."],["Service & Team","Supervisor","සුපර්වයිසර්","වැඩ බලන ප්‍රධානියා","Always inform supervisor about hazards, expiry, or mistakes."],["Service & Team","Honesty & Punctuality","ඔනෙස්ටි / පන්ක්චුවැලිටි","අවංකකම සහ වෙලාවට වැඩට ඒම","Arrive on time and never hide any mistake."],["Hebrew","Shalom","ෂලෝම්","ආයුබෝවන් / හෙලෝ / සාමය","Friendly greeting for customers and staff."],["Hebrew","Toda / Toda Raba","තෝදා / තෝදා රබා","ස්තූතියි / බොහොම ස්තූතියි","Say thank you politely after helping."],["Hebrew","Bevakasha","බෙවකෂා","කරුණාකර / ඔබව සාදරයෙන් පිළිගනිමු","Please / You're welcome."],["Hebrew","Slicha","ස්ලීහා","සමාවෙන්න","Excuse me / Sorry."],["Hebrew","Ken / Lo","කෙන් / ලෝ","ඔව් / නැහැ","Yes / No."],["Hebrew","Efo / Kama?","එෆෝ / කමා?","කොහෙද? / කීයද?","Where is it? / How much does it cost?"],["Hebrew","Heshbonit","හෙෂ්බොනිත්","රිසිට්පත (බිල්පත)","Receipt at checkout."],["Hebrew","Ta'arich / Kar / Chum","තා-රීක් / කාර් / හූම්","දිනය (Expiry) / සීතල / උණුසුම්","Useful date and temperature words."]];
 /* ===== Question bank: [category, question, model answer, keywords, confirm?] ===== */
-var BANK_RAW=[["safety","What does health and safety mean in a supermarket?","Health and safety means following rules to protect workers and customers from injury. I will follow safety rules at all times.","health and safety|rules|protect|workers|customers|injury|follow"],["safety","What will you do before you start work each day?","I will wear my uniform and PPE, wash my hands, and check my work area for any hazard.","uniform|PPE|wash my hands|check|work area|hazard"],["safety","What is a hazard? Give an example.","A hazard is something that can cause injury. A wet floor is a hazard because customers can slip and fall.","hazard|cause injury|wet floor|slip|fall"],["safety","A customer slips and falls in your aisle. What will you do?","I will stay calm, help the customer, call my supervisor immediately, and make the area safe.","stay calm|help the customer|call my supervisor|immediately|make the area safe"],["safety","Why are safety shoes important?","Safety shoes protect my feet from heavy boxes and falling products.","safety shoes|protect my feet|heavy boxes|falling products"],["safety","When will you wear gloves?","I will wear gloves when handling food, cleaning, touching chemicals, or cleaning broken glass.","gloves|handling food|cleaning|chemicals|broken glass"],["safety","What will you do if you cut your hand at work?","I will stop work, wash and cover the cut, and inform my supervisor immediately. I will not touch food with an uncovered cut.","stop work|cover the cut|inform my supervisor|immediately|not touch food"],["safety","How do you use a ladder safely?","I will check the ladder is stable, climb slowly, hold on with one hand, and never stand on the top step.","ladder|stable|climb slowly|hold on|never|top step"],["safety","What will you do if a shelf is overloaded or unstable?","I will not add more products. I will inform my supervisor and make the area safe for customers.","not add|inform my supervisor|make the area safe|customers"],["safety","Why must you keep the warehouse tidy?","A tidy warehouse prevents trips and falls, and we can find products quickly and safely.","tidy|prevents|trips|falls|find products|quickly|safely"],["safety","What will you do if you see a child running in the store?","I will politely ask the parent to keep the child close, because running in the aisle is dangerous.","politely|parent|keep the child close|running|dangerous"],["safety","Where is the fire extinguisher used, and when?","A fire extinguisher is used only for a very small fire, if it is safe. First I will inform my supervisor and help customers leave.","fire extinguisher|small fire|if it is safe|inform my supervisor|help customers leave"],["safety","What is first aid, and what is in a first aid kit?","First aid is the first help given to an injured person before medical help arrives. A first aid kit has bandages, plasters, gloves and antiseptic.","first aid|first help|injured person|medical help|bandages|plasters|antiseptic"],["safety","How will you move heavy stock or a pallet safely in the warehouse?","I will wear safety shoes, use a pallet jack or trolley, check the load is stable, move slowly, and watch for customers.","safety shoes|pallet jack|trolley|load|stable|move slowly|watch for customers","","How do you handle heavy stock in the warehouse?"],["safety","What will you do if a box is leaking?","I will wear gloves, move the box away from food and customers, clean the area, and inform my supervisor.","wear gloves|away from food|customers|clean|inform my supervisor"],["safety","Why should you not run in the supermarket?","Running can cause slips, falls and accidents with customers. I will walk quickly but safely.","running|slips|falls|accidents|walk|safely"],["safety","How will you stack boxes safely?","I will put heavy boxes at the bottom, stack them straight and stable, and not stack too high.","heavy boxes|bottom|straight|stable|not too high"],["safety","How do you work safely inside a cold room or chiller?","I wear a warm jacket and safety shoes, check the door latch works, keep the floor dry, and never stay inside longer than needed.","cold room|chiller|warm jacket|safety shoes|door latch|floor dry"],["safety","Follow-up: Your supervisor is busy and you see a hazard. What will you do?","I will make the area safe first, for example with a warning sign, and then inform my supervisor as soon as possible.","make the area safe|warning sign|inform my supervisor|as soon as possible"],["food","What is FIFO, and how do you rotate stock on a shelf?","FIFO means First In, First Out. I move older products to the front and put new stock behind them, checking every expiry date so nothing expires on the shelf.","FIFO|First In First Out|older products|front|new stock|behind|expiry date|rotate","","How do you rotate stock on a shelf? · Why is FIFO important?"],["food","What is the difference between a use-by date and a best-before date?","Use-by is about food safety — never sell or eat food after it. Best-before is about quality, like taste or freshness.","use-by|safety|never sell|best-before|quality|taste"],["food","What will you do if you find an expired product on the shelf?","I will remove it immediately, check the products around it, and inform my supervisor.","remove|immediately|check|around it|inform my supervisor"],["food","Follow-up: A product expires tomorrow. What will you do?","I will put it at the front so it sells first, following FIFO, and tell my supervisor if there is too much stock so we can consider a markdown.","front|sells first|FIFO|tell my supervisor|too much stock|markdown"],["food","Why must raw meat be kept separate from cooked food?","Raw meat has germs that can contaminate cooked food and make customers sick. They must be kept separate.","raw meat|germs|contaminate|cooked food|sick|separate"],["food","What is cross-contamination?","Cross-contamination is when germs move from one food to another, for example from raw meat to ready-to-eat food.","cross-contamination|germs|one food to another|raw meat|ready-to-eat"],["food","What is a food allergen, and how do you handle it?","An allergen, like nuts, milk, eggs or gluten, can cause a serious reaction. I keep allergen foods separated, check labels, and ask my supervisor if a customer asks.","allergen|nuts|milk|eggs|gluten|separate|check labels|supervisor"],["food","What do you know about Kosher rules in an Israeli supermarket?","I respect all local food rules. Kosher means keeping meat and dairy separate and following store instructions carefully. I am ready to learn in training.","Kosher|meat and dairy|separate|store instructions|ready to learn|training"],["food","When must you wash your hands at work?","I wash my hands before work, after breaks, after using the toilet, after cleaning, and after touching raw meat or rubbish.","wash my hands|before work|after breaks|toilet|cleaning|raw meat|rubbish"],["food","Why is temperature important for food? What if a fridge or freezer is warm?","Cold food must stay cold to stop germs growing. If a fridge or freezer is warm, I keep the door closed, inform my supervisor immediately, and do not sell unsafe food.","cold food|stay cold|germs|door closed|inform my supervisor|immediately|unsafe","","What will you do if a freezer is not cold?"],["food","What is the cold chain?","The cold chain means keeping food cold from delivery to the shelf, without a break.","cold chain|keeping food cold|delivery|shelf|without a break"],["food","How do you check stock condition, and what about damaged packaging?","I check for damaged packaging, leaks, bad smell, broken seals and expiry dates. I never sell damaged products — I remove them and inform my supervisor.","damaged packaging|leaks|bad smell|broken seals|expiry dates|never sell|remove|inform my supervisor","","What will you do with damaged packaging?"],["food","How do you check the quality of fruits and vegetables?","I check they are fresh, not damaged or rotten, and I remove bad ones so customers get good quality.","fresh|not damaged|rotten|remove|good quality"],["food","What will you do if you see a pest, like a rat or insects?","I will inform my supervisor immediately and keep food covered and clean. Pests spread germs.","inform my supervisor|immediately|food covered|clean|pests|germs"],["food","Why do supermarket workers wear a hairnet and apron?","A hairnet keeps hair away from food, and an apron keeps clothes and food clean. It is for hygiene.","hairnet|hair away from food|apron|clean|hygiene"],["food","What will you do if a customer opens a food packet in the store?","I will politely inform my supervisor. Opened food cannot be sold because it may be contaminated.","politely|inform my supervisor|opened food|cannot be sold|contaminated"],["food","How often should expiry dates be checked?","Expiry dates should be checked every day, especially for milk, meat and other fresh food.","every day|milk|meat|fresh food"],["food","What will you do if milk is left outside the fridge?","I will put it back in the fridge quickly if it is still cold, or inform my supervisor if it is warm and unsafe.","back in the fridge|quickly|still cold|inform my supervisor|warm|unsafe"],["food","What is a cleaning schedule?","A cleaning schedule is a plan of what to clean and when, so the store stays hygienic every day.","cleaning schedule|plan|what to clean|when|hygienic"],["food","How will you keep your section and shelves clean and hygienic?","I will dust and clean shelves regularly, face up products, remove expired or damaged goods, wash my hands, and follow the cleaning schedule.","clean shelves|regularly|face up|remove|expired|damaged|wash my hands|cleaning schedule","","How will you keep shelves clean and tidy?"],["customer","How will you greet a customer?","I will smile and say, Good morning, welcome. How can I help you today?","smile|good morning|welcome|how can I help you"],["customer","A customer cannot find a product. What will you do?","I will take the customer to the product myself, not only point. If it is out of stock, I will suggest an alternative.","take the customer|product|out of stock|suggest|alternative"],["customer","A customer asks about a product you do not know. What will you do?","I will politely ask my supervisor or a coworker, and then help the customer. I will not give wrong information.","politely|ask my supervisor|coworker|help the customer|not give wrong information"],["customer","A customer says the price on the shelf is lower or wrong at the till. What will you do?","I will listen calmly, apologise politely, check the shelf label and price, and inform my supervisor to correct it.","listen calmly|apologise|check|shelf label|price|inform my supervisor","","A product price on the shelf is lower than at the till."],["customer","An elderly customer needs help with heavy bags. What will you do?","I will help carry the bags or bring a trolley, and make sure the customer is comfortable and safe.","help|carry|bags|trolley|comfortable|safe"],["customer","A customer wants to return a product. What will you do?","I will listen politely, check the receipt if needed, and direct the customer to my supervisor or the service desk.","listen politely|receipt|supervisor|service desk"],["customer","Why is good customer service important?","Good service makes customers happy, they come back, and the store gets a good name.","customers happy|come back|good name"],["customer","What will you do if the store is very busy and many customers need help?","I will stay calm, help customers one by one politely, and ask my supervisor for support if needed.","stay calm|one by one|politely|supervisor|support"],["customer","How will you help a customer who does not speak your language?","I will smile, speak slowly with simple words, show the product, and ask a coworker for help if needed.","smile|speak slowly|simple words|show|coworker|help"],["customer","What does 'the customer comes first' mean to you?","It means I stop other work, listen to the customer, and solve their problem politely and quickly.","stop|listen|customer|solve|politely|quickly"],["customer","A customer asks for a discount. What will you say?","I will politely explain the price and any promotion, and ask my supervisor if I am not sure.","politely|explain|price|promotion|ask my supervisor"],["customer","Follow-up: The customer is still unhappy after your help. What next?","I will apologise again and call my supervisor, because the supervisor can solve bigger problems.","apologise|call my supervisor|solve|bigger problems"],["customer","What will you do if you see a lost child in the store?","I will stay with the child, inform my supervisor immediately, and help find the parents.","stay with the child|inform my supervisor|immediately|find the parents"],["cashier","Have you worked as a cashier? Can you learn the till?","I am ready to learn the till and POS system during training. I am careful, honest and good with numbers.","ready to learn|till|POS|training|careful|honest|numbers"],["cashier","What will you do if the barcode does not scan?","I will try again, type the barcode or PLU code carefully, or ask my supervisor. I will stay polite with the customer.","try again|PLU|code|carefully|ask my supervisor|polite"],["cashier","How do you weigh fruits and vegetables at the till or produce scale?","I place the item cleanly on the scale, select the right PLU code or item name, check the weight and price label, and stick it neatly.","scale|PLU|weight|price label|neatly"],["cashier","How will you give change to a customer?","I will count the change carefully and give it with the receipt, and say thank you.","count|change|carefully|receipt|thank you"],["cashier","What will you do if a customer gives you fake money?","I will not accept it. I will politely inform my supervisor immediately.","not accept|politely|inform my supervisor|immediately"],["cashier","The queue at your till is very long. What will you do?","I will work quickly but carefully, stay polite, and ask my supervisor to open another till if possible.","quickly|carefully|polite|supervisor|another till"],["cashier","Why must a cashier be honest and accurate?","A cashier handles money, so honesty and accuracy protect the customer and the company.","handles money|honesty|accuracy|protect|customer|company"],["cashier","What will you do if you make a mistake with cash at the till?","I will inform my supervisor immediately and correct it honestly. I will never hide a money mistake.","inform my supervisor|immediately|correct|honestly|never hide"],["cashier","A customer wants to pay by card but the machine fails. What will you do?","I will apologise, try again, and ask my supervisor for help or another payment option.","apologise|try again|supervisor|help|payment option"],["cashier","How will you pack a customer's shopping bags?","I will put heavy items at the bottom, keep raw meat separate, and protect eggs and bread on top.","heavy items|bottom|raw meat separate|eggs|bread|top"],["cashier","What is a receipt and why is it important?","A receipt is proof of payment. The customer needs it for returns and to check prices.","receipt|proof of payment|returns|check prices"],["cashier","What will you do about age-restricted products?","I will check the customer's ID, follow the law and store policy, and ask my supervisor if I am not sure.","check|ID|law|store policy|supervisor"],["cashier","A customer says you gave wrong change. What will you do?","I will stay calm, check the receipt and till with my supervisor, and correct it politely if I made a mistake.","stay calm|check|receipt|till|supervisor|correct|politely"],["cashier","Follow-up: Why should we trust you with money?","I am honest and responsible. I count carefully, follow procedures, and report every problem to my supervisor.","honest|responsible|count carefully|procedures|report|supervisor"],["cashier","What is a loyalty card?","A loyalty card gives customers points or discounts, and helps the store keep regular customers.","loyalty card|points|discounts|regular customers"],["stock","How do you arrange products on a shelf?","I arrange products neatly by category, facing the front, with correct price labels, following merchandising standards.","neatly|by category|facing the front|price labels|merchandising standards"],["stock","What does 'facing up' mean?","Facing up means pulling products to the front of the shelf so the display looks full, neat and tidy.","facing up|front|shelf|full|neat|tidy"],["stock","What will you do when a shelf is empty?","I will replenish it from the storeroom quickly, check expiry dates, and inform my supervisor if we are out of stock.","replenish|storeroom|quickly|expiry dates|inform my supervisor|out of stock"],["stock","How do you receive a delivery?","I check the goods against the delivery note, inspect quality and expiry dates, then sort and store them properly.","check|delivery note|inspect|quality|expiry dates|sort|store properly"],["stock","What will you do if a delivery has damaged or wrong products?","I will not put them on the shelf. I will separate them and inform my supervisor immediately.","not put|shelf|separate|inform my supervisor|immediately"],["stock","Why are correct price labels important?","Correct labels help customers trust the store and prevent complaints at the till.","correct labels|trust|prevent complaints|till"],["stock","What is a promotion display?","A promotion display shows special offers attractively so customers notice and buy the product.","promotion display|special offers|attractively|notice|buy"],["stock","How do you do a stock count?","I count products carefully section by section, record the numbers accurately, and report shortages to my supervisor.","count|carefully|section by section|record|accurately|shortages|supervisor"],["stock","What will you do if a product is in the wrong place?","I will move it to the correct category and shelf, and check the price label is correct.","move|correct category|shelf|price label|correct"],["stock","What is a planogram?","A planogram is a diagram that shows exactly where each product should go on the shelf.","planogram|diagram|where|each product|shelf"],["stock","What will you do before closing the store?","I will face up shelves, replenish fast-selling products, clean my section, and check expiry dates for the next day.","face up|replenish|clean|check expiry dates|next day"],["stock","Why is product availability important?","If products are available, customers are happy and sales increase. Empty shelves lose customers.","available|customers happy|sales|empty shelves|lose customers"],["stock","Follow-up: New stock arrives but the shelf is full. What will you do?","I will store the new stock neatly in the storeroom, keep FIFO order, and replenish the shelf when space opens.","store|storeroom|FIFO|replenish|shelf|space"],["stock","What will you do if you find products hidden behind other products?","I will bring them forward, check expiry dates, rotate stock using FIFO, and tidy the shelf.","bring forward|expiry dates|rotate|FIFO|tidy"],["stock","How fast can you restock a shelf?","I work quickly and carefully. Speed is important, but correct placement, labels and expiry checks come first.","quickly|carefully|correct placement|labels|expiry checks|first"],["stock","How can you help reduce shrinkage and food waste in a supermarket?","I rotate stock with FIFO, check expiry dates daily, handle fragile items carefully, report damage quickly, and keep aisles watched.","shrinkage|waste|FIFO|expiry dates|fragile|report damage"],["team","Tell me about your family.","I want to support my family by working hard. My family supports my decision to work in Israel.","support my family|working hard|family supports|decision|Israel"],["team","Are you married?","I will answer honestly and briefly, and I am fully ready to work and follow company rules.","honestly|briefly|ready to work|company rules","⚠️ Answer with your true situation."],["team","Can you live with other workers in shared accommodation?","Yes. I respect others, keep shared areas clean, and follow accommodation rules.","yes|respect others|keep clean|accommodation rules","⚠️ Say only if true"],["team","Can you work in any city in Israel?","Yes. I am willing to work in any city where the company needs me.","yes|willing|any city|company needs me","⚠️ Say only if true"],["team","How long do you want to stay in Israel?","I want to work for the full contract period and do my best for the company.","full contract period|do my best|company","⚠️ Say only if true"],["team","Are you healthy? Do you have any allergies?","I will answer honestly about my health. I am ready for a medical check if the company requires it.","honestly|health|ready|medical check|company","⚠️ Answer with your true health situation."],["team","Can you learn basic Hebrew?","Yes. I am ready to learn basic Hebrew words for work, and I already practise English every day.","yes|ready to learn|basic Hebrew|work|practise English"],["team","How will you communicate with your supervisor in Israel?","I will speak simple, clear English, listen carefully, and learn Hebrew work words quickly.","simple clear English|listen carefully|learn Hebrew|work words"],["team","What will you do if you do not understand an instruction?","I will politely ask my supervisor to repeat or show me. I will not guess with safety or food.","politely ask|repeat|show me|not guess|safety|food"],["team","How do you handle a difficult coworker?","I stay calm and respectful, focus on my work, and inform my supervisor if the problem continues.","stay calm|respectful|focus on my work|inform my supervisor"],["team","What will you do if your supervisor gives you extra work?","I will accept it positively, organise my tasks, and finish the most important work first.","accept|positively|organise|important work first"],["team","Are you punctual? How do you prove it?","Yes, I am punctual. I arrive before my shift, in uniform, ready to work.","yes|punctual|arrive before|shift|uniform|ready"],["team","What will you do on your first day at work in Israel?","I will arrive early, listen carefully during training, ask questions politely, and follow all safety rules.","arrive early|listen carefully|training|ask questions|safety rules"],["team","What are your future goals?","My goal is to work hard, save money for my family, improve my skills, and become a trusted worker.","work hard|save money|family|improve my skills|trusted worker"],["team","Follow-up: Working abroad is hard. Will you quit early or go home after one month?","No. I have a clear goal to support my family, I am mentally ready, and I will complete my contract with commitment.","no|clear goal|support my family|mentally ready|complete my contract|commitment","⚠️ Say only if true","How do we know you will not quit after one month?"],["team","What will you do if you feel homesick?","I will stay positive, talk to my family, focus on my work, and support my coworkers.","stay positive|talk to my family|focus on my work|support coworkers"],["team","Can you follow strict rules about phones at work?","Yes. I will follow company policy and use my phone only during breaks.","yes|follow company policy|phone|only during breaks"],["situation","It is a busy Friday before Shabbat and your section is messy. What do you do first?","First I make the area safe and clear for customers, then I face up and replenish fast-selling products quickly and calmly.","safe|clear|customers|face up|replenish|fast-selling","","Busy Friday rush — what do you do first?"],["situation","Tell me about a time you helped your team solve a problem.","When the store was busy and shelves got empty quickly, I communicated with my coworkers, restocked the fast items fast, and kept the aisle tidy so customers were happy.","busy|coworkers|restocked|fast|tidy|customers happy"],["situation","Your supervisor asks you to clean the toilets. What will you say?","Yes, I will do it. I came to work, and cleaning is part of keeping the store hygienic. I will wear gloves and follow the cleaning schedule.","yes|I came to work|cleaning|hygienic|wear gloves|cleaning schedule"],["situation","You are asked to work in the bakery or kitchen section. Can you?","Yes, I can help and learn fast. I will wash my hands, wear gloves, apron and hairnet, and follow food hygiene rules.","yes|help|learn fast|wash my hands|gloves|apron|hairnet|food hygiene"],["situation","You see a coworker stealing. What will you do?","I will inform my supervisor privately. Honesty protects the company, and stealing is wrong.","inform my supervisor|privately|honesty|company|stealing is wrong"],["situation","You see a customer stealing. What will you do?","I will not fight the customer. I will inform my supervisor or security immediately and watch safely from a distance.","not fight|inform my supervisor|security|immediately|distance"],["situation","You finish your work early. What will you do?","I will check my section again, face up shelves, and ask my supervisor what else I can help with.","check|face up|ask my supervisor|help"],["situation","Two customers need help at the same time. What will you do?","I will politely help the first customer quickly, ask the second to wait a moment, and call a coworker if needed.","politely|first customer|quickly|wait|coworker"],["situation","You are sick on a work day. What will you do?","I will inform my supervisor early and honestly, and follow company policy. I will not handle food when I am sick.","inform my supervisor|early|honestly|company policy|not handle food|sick"],["situation","The delivery is late and shelves are empty. What will you tell customers?","I will apologise politely, explain the product is coming, and suggest a good alternative.","apologise|politely|explain|coming|suggest|alternative"],["situation","A coworker asks you to skip a safety rule to work faster. What will you do?","I will follow the safety rule. Working safely is more important than working fast, and I will inform my supervisor if needed.","follow the safety rule|safely|more important|fast|inform my supervisor"],["situation","You break a product by accident. What will you do?","I will clean it safely, inform my supervisor honestly, and be more careful. I will never hide damage.","clean safely|inform my supervisor|honestly|careful|never hide"],["situation","Follow-up: What if the work is harder than you expect?","I am ready for hard work. I will stay positive, learn quickly, and ask my supervisor for guidance.","ready for hard work|stay positive|learn quickly|supervisor|guidance"],["situation","Follow-up: What if you must work in a warehouse, cleaning, or laundry instead of a supermarket?","Yes, I accept any commerce and service job. I can pack, move goods safely, clean hygienically, learn fast and do the job well.","yes|accept|any job|move goods|safely|hygiene|learn fast","⚠️ Say only if true","What if warehouse? · What if cleaning or laundry?"],["situation","You notice the same product keeps expiring. What will you suggest?","I will tell my supervisor, rotate stock with FIFO, face it up at the front, and suggest a promotion or markdown.","tell my supervisor|rotate|FIFO|front|promotion|markdown"],["stock","What is the difference between FIFO, FEFO, and LIFO?","FIFO means First In, First Out — older stock goes in front and new stock behind. FEFO means First Expired, First Out — items with the nearest expiry date sell first. LIFO means Last In, First Out, which we normally do not use for food.","FIFO|FEFO|LIFO|first in first out|first expired|nearest expiry|last in first out|not use for food","","Explain FEFO vs FIFO","FIFO = පරණ බඩු ඉස්සරහට | FEFO = කල් ඉකුත් වෙන දිනය ළඟම බඩු ඉස්සරහට | LIFO = අන්තිමට ආපු බඩු මුලින්ම (කෑම වලට නෑ)."],["food","What is the difference between MFG, BBD, and EXP dates?","MFG is the manufacturing date when the item was made. BBD or Best Before Date is the date for best quality and taste. EXP is the expiry date — after EXP, we must never sell the product; I remove it and tell my supervisor.","MFG|manufacturing date|BBD|best before|EXP|expiry date|remove|supervisor|never sell","","Explain Best Before vs Expiry Date","MFG = හදපු දිනය | BBD/BB = හොඳම ගුණාත්මක දිනය | EXP = කල් ඉකුත් වන දිනය (පස්සේ විකුණන්න බෑ)."],["safety","What is PPE and why do you wear it?","PPE means Personal Protective Equipment, such as safety shoes, gloves, hairnet, and protective jacket. I wear PPE to prevent injuries, keep food hygienic, and follow company safety rules.","PPE|personal protective equipment|safety shoes|gloves|hairnet|jacket|injuries|rules","","What is PEP / safety gear?","PPE = Personal Protective Equipment (Safety shoes, gloves, hairnet, jacket). \"PEP\" කියලා කිව්වොත් ඒ PPE ගැනයි."],["safety","What is SOP and why is it important?","SOP means Standard Operating Procedure. It is the step-by-step official rule for doing a task safely and correctly. Following SOP prevents accidents, mistakes, and food safety problems.","SOP|standard operating procedure|step|rules|safely|correctly|prevents|mistakes","","How do you follow workplace procedures?","SOP = වැඩක් කරන නිවැරදි පිළිවෙළ සහ ආරක්ෂක නීති රීති."],["safety","What is an MSDS or SDS sheet?","MSDS or SDS means Safety Data Sheet. It gives safety information for cleaning chemicals like detergents — including hazards, required gloves, safe storage, and first aid if spilled.","MSDS|SDS|safety data sheet|chemicals|detergents|gloves|hazards|first aid","","Where do you check chemical safety?","MSDS/SDS = සබන්/ඩිටර්ජන්ට් වැනි රසායනික ද්‍රව්‍යවල ආරක්ෂක තොරතුරු පත්‍රිකාව."],["safety","What is the rule about fire exits?","Fire exits must be kept completely clear and unblocked at all times. I never stack boxes, trolleys, or pallets in front of a fire exit, so everyone can evacuate safely in an emergency.","fire exit|clear|unblocked|never stack|boxes|pallets|evacuate|emergency","","Can you leave pallets near a fire door?","Fire Exit එක ඉස්සරහා කවදාවත් පෙට්ටි හෝ පැලට් තියන්න එපා — හැමවෙලේම Clear තියන්න."],["stock","What do SKU and OOS mean in a supermarket?","SKU means Stock Keeping Unit — the unique product code used to identify and track every item. OOS means Out of Stock — when an item is finished on the shelf or in storage, so I report it to my supervisor.","SKU|stock keeping unit|product code|track|OOS|out of stock|finished|report|supervisor","","What do you do when an item is out of stock?","SKU = හැම භාණ්ඩයකටම දෙන විශේෂ කේතය | OOS = බඩු ඉවර වෙලා තියෙන එක."],["stock","What are GRN and PO when receiving goods?","PO means Purchase Order — the official list of goods ordered from the supplier. GRN means Goods Received Note — the receipt signed when the delivery truck arrives after checking quantities and damaged boxes.","PO|purchase order|list|ordered|GRN|goods received note|receipt|signed|truck|checking","","How do you check incoming deliveries?","PO = බඩු ඇණවුම් කරපු ලිස්ට් එක | GRN = ලොරියෙන් බඩු ගත්තම අත්සන් කරන රිසිට්පත."],["cashier","What is POS in a supermarket?","POS means Point of Sale. It is the cashier counter and checkout system where we scan barcodes, take payment accurately, and give the customer a receipt with a polite smile.","POS|point of sale|cashier|checkout|scan|barcodes|payment|receipt|smile","","Have you used a POS system?","POS = කැෂියර් බිල් දමන කවුන්ටරය / මැෂිම."],["team","What is KPI or pick rate in packing work?","KPI means Key Performance Indicator, which measures speed, accuracy, and teamwork — for example, pick rate or how many boxes I pack per hour correctly. I work fast while keeping zero mistakes and following safety rules.","KPI|key performance indicator|pick rate|speed|accuracy|boxes per hour|fast|mistakes|safety","","How do you balance speed and accuracy?","KPI / Pick Rate = පැයකට පැක් කරන වේගය සහ වැරදි නැති නිවැරදි බව."],["stock","How do you do shelf filling, stock checks, and handle damaged boxes?","For shelf filling, I restock neatly using FIFO and face labels forward. During stock check or inventory counts, I count items carefully using the barcode scanner. If I see a damaged box or item, I never sell it — I move it aside and tell my supervisor.","shelf filling|restock|FIFO|labels|stock check|count|damaged box|damaged item|supervisor","","What do you do with a damaged box?","රාක්ක පුරවන්න (FIFO) · ගබඩාව ගණන් කරන්න (Stock check) · කැඩුණු පෙට්ටි විකුණන්නේ නැතුව Supervisor ට කියන්න."],["stock","How do you handle order picking, packing, shrink wrapping, and vacuum packing?","I check the order list and scan barcodes to pick the exact items quickly. I pack heavy items at the bottom and fragile items safely on top, label clearly, use shrink wrapping to secure pallets, and vacuum packing to keep fresh food sealed longer.","order picking|packing|barcode|heavy|fragile|label|shrink wrapping|vacuum packing|sealed","","Explain how you pack orders safely","බර බඩු යට, Fragile උඩ · Shrink Wrap = පැලට් ප්ලාස්ටික් එතීම · Vacuum Pack = වාතය අයින් කරලා කෑම සීල් කිරීම."],["food","Why must you separate food and non-food items?","We must always separate food and non-food items like soap, bleach, and detergents to prevent chemical contamination. I pack and store cleaning chemicals in separate bags and shelves away from food and cold items.","separate|food|non-food|chemicals|detergents|soap|contamination|frozen|cold","","Can you pack soap with bread or vegetables?","කෑම වර්ග සහ සබන්/ඩිටර්ජන්ට් එකට තියන්න එපා — Cross-contamination වළක්වන්න වෙනම පැක් කරන්න."],["safety","How do you practice safe manual handling for heavy boxes?","For safe manual handling, I bend my knees, keep my back straight, hold the box close to my body, and avoid twisting. If a box is too heavy, I use a trolley or ask a teammate for help.","manual handling|bend|knees|back straight|close|heavy|trolley|help","","How do you lift heavy cartons safely?","දණහිස් නමන්න · කොන්ද කෙලින් තියන්න · බර නම් ට්‍රොලියක් හෝ යාලුවෙක්ගේ උදව් ගන්න."],["food","What hygiene standards do you follow around food and frozen items?","I wash my hands regularly, wear clean clothes, gloves, and a hairnet, and keep raw meat separate from ready-to-eat food to prevent cross-contamination. I move frozen and cold items into the freezer or chiller quickly.","hygiene standards|wash hands|gloves|hairnet|cross-contamination|raw meat|frozen|cold|chiller","","How do you keep the cold chain safe?","අත් සේදීම, hairnet, gloves, Raw/Ready වෙනම තැබීම, සහ Frozen/Cold බඩු ඉක්මනින් ෆ්‍රීසරයට දැමීම."],["team","How do you work under pressure during busy hours?","When the store is busy, I stay calm, follow my supervisor instructions, prioritize urgent tasks first, and cooperate with my team so we keep both speed and accuracy high without breaking safety rules.","pressure|busy|calm|supervisor|prioritize|team|speed|accuracy|safety","","Can you handle rush hours and tight deadlines?","කාර්යබහුල වෙලාවට කලබල නොවී, Supervisor ගේ උපදෙස් අනුව, Team එකත් එක්ක calm ව වැඩ කරන්න."],["stock","How do you use a barcode scanner and labeling correctly?","I use the barcode scanner to verify the exact SKU, price, and quantity so there are no picking or checkout mistakes. I check that every shelf and packed box has a clear, correct price, item, and expiry label.","barcode scanner|SKU|price|quantity|mistakes|label|labeling|expiry|clear","","Why is proper labeling important?","Barcode scanner එකෙන් SKU/මිල හරියට බලන්න; හැම පෙට්ටියේම/රාක්කයේම පැහැදිලි ලේබල් අලවන්න."]];
+var BANK_RAW=[["stock","What is the difference between FIFO, FEFO, and LIFO?","FIFO means First In, First Out — older stock in front, new stock behind. FEFO means First Expired, First Out — nearest expiry sells first. LIFO means Last In, First Out, which we do not use for food.","FIFO|FEFO|LIFO|older|nearest expiry|not use for food","","Explain FIFO vs FEFO","FIFO = පරණ බඩු ඉස්සරහට · FEFO = Expiry ළඟම බඩු ඉස්සරහට · LIFO = කෑම වලට පාවිච්චි කරන්නේ නෑ."],["stock","What is the difference between MFG, BBD, and EXP dates?","MFG is the manufacturing date. BBD is Best Before Date for best quality. EXP is the expiry date — after EXP, we never sell the item; I remove it and tell my supervisor.","MFG|manufacturing|BBD|best before|EXP|expiry|never sell|remove|supervisor","","Date codes","MFG = හදපු දිනය · BBD = හොඳම ගුණාත්මක දිනය · EXP = කල් ඉකුත් වන දිනය."],["stock","What do you do if you find an expired or damaged item?","I never sell it. I remove it from the shelf immediately, place it aside in the damaged area, and inform my supervisor.","never sell|remove|shelf|damaged|inform|supervisor","","Expired / damaged box","කවදාවත් විකුණන්න එපා — අයින් කරලා Supervisor ට කියන්න."],["stock","How do you do shelf filling and restocking neatly?","I bring stock from storage, check expiry dates, rotate with FIFO, and place labels neatly facing forward so shelves stay full and tidy.","stock|expiry|FIFO|labels|forward|full|tidy","","Restocking shelves","FIFO දාලා ලේබල් ඉස්සරහට පේන්න පිළිවෙළට පුරවන්න."],["stock","What do SKU and OOS mean in a supermarket?","SKU is Stock Keeping Unit — each item's unique product code. OOS means Out of Stock — when an item finishes, so I report it to my supervisor.","SKU|stock keeping unit|product code|OOS|out of stock|report|supervisor","","SKU / Out of Stock","SKU = භාණ්ඩයේ කේතය · OOS = බඩු ඉවර වෙලා තියෙන එක."],["stock","How do you do a stock check or inventory count?","I scan barcodes and count items carefully on the shelf and in storage, then record the exact numbers for my supervisor.","scan|barcodes|count|shelf|storage|exact|supervisor","","Inventory count","Barcode scan කරලා රාක්ක/ගබඩාවේ බඩු නිවැරදිව ගණන් කරන්න."],["food","What is cross-contamination and how do you prevent it?","Cross-contamination is germs moving from raw food to ready food. I prevent it by separating raw meat from ready items, washing hands, and keeping surfaces clean.","cross-contamination|germs|raw|ready|separate|wash hands|clean","","Germs transfer","අමු මස්/මාළු සහ කන කෑම වෙනම තියලා විෂබීජ යන එක වළක්වන්න."],["food","Why must you separate food and non-food items?","We separate food from soap, bleach, and detergents to stop chemical contamination. I pack and store cleaning goods away from all food.","separate|food|non-food|soap|detergents|chemical|contamination","","Food vs chemicals","කෑම වර්ග සහ සබන්/ඩිටර්ජන්ට් හැමවෙලේම වෙනම පැක්/store කරන්න."],["food","When and how do you wash your hands at work?","I wash my hands with soap and clean water for 20 seconds before touching food, after breaks, after handling waste, and after using the toilet.","wash hands|soap|20 seconds|before|food|breaks|waste|toilet","","Hand hygiene","කෑම අල්ලන්න කලින්, break/toilet පස්සේ සබන් දාලා තත්පර 20ක් අත් සෝදන්න."],["food","How do you handle frozen and cold chain items?","I move chilled and frozen goods straight into the fridge or freezer quickly and check temperatures regularly so the cold chain stays safe.","frozen|cold|fridge|freezer|quickly|temperature|cold chain","","Cold chain","Frozen/Cold බඩු ඉක්මනින් ෆ්‍රීසරයට දාලා උෂ්ණත්වය බලන්න."],["food","What food hygiene standards do you follow?","I wear a clean uniform, hairnet, and gloves, keep my hands clean, check kosher separation if required, and sanitize work surfaces.","clean uniform|hairnet|gloves|hands|kosher|sanitize","","Hygiene rules","පිරිසිදු ඇඳුම්, hairnet, gloves සහ kosher නීති අනුගමනය කරන්න."],["safety","What is PPE and why do you wear it?","PPE means Personal Protective Equipment — safety shoes, gloves, hairnet, vest, apron, and mask. I wear PPE to prevent injury and keep food hygienic.","PPE|personal protective equipment|safety shoes|gloves|hairnet|vest|mask|injury|hygienic","","What is PEP / PPE?","PPE = ආරක්ෂක උපකරණ (Safety shoes, gloves, hairnet, vest, mask). 'PEP' කියන්නෙත් මේකට!"],["safety","What do you do for a wet floor, spill, or broken glass?","I place a wet floor warning sign first, keep customers away, wear gloves, clean the spill or broken glass carefully, and tell my supervisor.","wet floor|warning sign|customers away|gloves|clean|broken glass|supervisor","","Spill & glass","මුලින්ම Wet Floor Sign දාලා මිනිස්සු ඈත් කරන්න → gloves දාගෙන පිරිසිදු කරන්න → Supervisor ට කියන්න."],["safety","How do you lift heavy boxes safely (manual handling)?","I bend my knees, keep my back straight, hold the box close, and lift with my legs. If it is too heavy, I use a trolley or ask a teammate for help.","bend knees|back straight|close|lift|legs|trolley|help","","Manual handling","දණහිස් නමන්න · කොන්ද කෙලින් තියන්න · බර නම් ට්‍රොලියක් / උදව් ගන්න."],["safety","What are SOP and MSDS / SDS sheets?","SOP is Standard Operating Procedure — the correct step-by-step rule for work. MSDS or SDS is the Safety Data Sheet explaining chemical hazards, required gloves, and first aid.","SOP|standard operating procedure|MSDS|SDS|safety data sheet|chemical|gloves|first aid","","SOP & MSDS","SOP = වැඩ කරන නිවැරදි නීති · MSDS/SDS = රසායනික ආරක්ෂක තොරතුරු."],["safety","What is the rule for fire exits and emergencies?","I keep fire exits clear and unblocked at all times. In a fire or emergency, I stay calm, alert my supervisor, help customers leave via the exit, and never use the lift.","fire exit|clear|unblocked|calm|supervisor|leave|never use the lift","","Fire safety","Fire exit එක හැමවෙලේම Clear තියන්න — හදිසියකදී lift පාවිච්චි කරන්න එපා."],["cashier","How do you handle order picking, packing, and fragile items?","I follow the order list carefully to pick exact items fast. I pack heavy boxes at the bottom and fragile items like eggs or glass gently on top.","order|picking|exact|heavy|bottom|fragile|top","","Pick & Pack","බර බඩු යට · Fragile (වීදුරු/බිත්තර) උඩ."],["cashier","What are shrink wrapping and vacuum packing?","Shrink wrapping wraps pallets or boxes tightly in plastic film for safe transport. Vacuum packing removes air from food pouches so meat or cheese stays fresh longer.","shrink wrapping|plastic film|pallet|transport|vacuum packing|removes air|fresh","","Wrap types","Shrink wrap = පැලට් ප්ලාස්ටික් එතීම · Vacuum pack = වාතය අයින් කරලා කෑම සීල් කිරීම."],["cashier","How do you use a barcode scanner and labeling correctly?","I scan barcodes to confirm the SKU, price, and quantity with no mistakes. I make sure every shelf and box has a clear price, item, and expiry label.","barcode scanner|SKU|price|quantity|label|expiry|clear","","Scanner & Labels","Barcode scan කරලා SKU/මිල හරියට බලන්න; පැහැදිලි ලේබල් අලවන්න."],["cashier","What are GRN and PO when receiving a delivery truck?","PO is the Purchase Order listing what we ordered. GRN is the Goods Received Note signed after inspecting the delivery quantities and checking for damaged boxes.","PO|purchase order|ordered|GRN|goods received note|signed|inspecting|damaged","","PO & GRN","PO = ඇණවුම් ලිස්ට් එක · GRN = බඩු ලැබුණු රිසිට්පත."],["cashier","What is POS and how do you handle checkout and receipts?","POS is Point of Sale — the cashier checkout system. I scan items accurately, greet with a smile, handle cash or card carefully, and always give the customer their receipt.","POS|point of sale|scan|smile|cash|card|receipt","","Checkout / POS","POS = කැෂියර් මැෂිම; නිවැරදිව scan කරලා රිසිට් එක සිනාවෙන් දෙන්න."],["team","How do you handle an angry or shouting customer?","I stay calm, listen carefully, apologize politely, and try to solve the problem. I never shout back, and I call my supervisor if needed.","calm|listen|apologize|politely|solve|never shout|supervisor","","L.A.S.T. formula","Listen → Apologize → Solve → Thank (කවදාවත් බැනගන්න එපා)."],["team","What do you do if a customer asks for an item you cannot find?","I politely walk with them to check the shelf, check the stock or scanner, and if I still cannot find it, I ask my supervisor for help.","politely|walk|check|shelf|scanner|supervisor|help","","Customer help","හිනාවෙන් ගිහින් රාක්කය/scanner බලන්න; බැරි නම් Supervisor ට කියන්න."],["team","How do you work under pressure and meet KPI / pick rate targets?","During busy hours I stay calm, focus on urgent tasks, follow instructions, and work fast while keeping high accuracy and safety rules.","busy|calm|focus|fast|accuracy|safety|KPI|pick rate","","Speed + Accuracy","කලබල නොවී, වේගයෙන් + වැරදි නැතිව + ආරක්ෂිතව වැඩ කරන්න."],["team","How do you work in a team and help coworkers?","I respect my coworkers, communicate clearly, finish my tasks on time, and gladly help teammates when they are busy.","respect|coworkers|communicate|on time|help|busy","","Teamwork","සගයන්ට ගරු කරලා කාර්යබහුල වෙලාවට එකිනෙකාට උදව් කරන්න."],["team","What would you do if you made a mistake at work?","I accept my mistake honestly, tell my supervisor immediately, and help fix it. I never hide a mistake or money error.","accept|honestly|supervisor|immediately|fix|never hide","","Honesty first","වරදක් උනොත් හංගන්නේ නැතිව වහාම Supervisor ට කියලා හදන්න."],["hebrew","What polite Hebrew words can you use with customers?","I know Shalom for hello, Toda for thank you, Bevakasha for please or welcome, and Slicha for excuse me or sorry.","Shalom|Toda|Bevakasha|Slicha|hello|thank you|please|sorry","","Polite Hebrew","Shalom (හෙලෝ) · Toda (ස්තූතියි) · Bevakasha (කරුණාකර) · Slicha (සමාවෙන්න)."],["hebrew","What Hebrew words help on the shop floor and checkout?","Ken means yes, Lo means no, Efo means where, Kama means how much, and Heshbonit means receipt.","Ken|Lo|Efo|Kama|Heshbonit|yes|no|where|receipt","","Shop Hebrew","Ken (ඔව්) · Lo (නැහැ) · Efo (කොහෙද) · Kama (කීයද) · Heshbonit (රිසිට්)."],["hebrew","What Hebrew words help with food safety and dates?","Kosher refers to dietary food rules, Ta'arich means date or expiry date, Kar means cold, and Chum means hot.","Kosher|Ta'arich|date|Kar|cold|Chum|hot","","Safety & Date Hebrew","Kosher · Ta'arich (දිනය) · Kar (සීතල) · Chum (උණුසුම්)."]];
 
 /* ===== Ultra Pro layer: 2-user login, dashboard, navigation, words, unlimited ===== */
 var USERS={
@@ -2308,11 +2611,11 @@ var USERS={
   dutyKeys:"arranging|displaying products|by category|merchandising standards|replenishing shelves|availability|expiry dates|expired or damaged|FIFO|prices|shelf labels|promotional displays|receiving|inspecting|sorting|cleanliness"}
 };
 var currentUser=null,BASE_Q=Q.slice(),sessLen=20,wordFilter="All",cardFilter="all",lastAttemptsTotal=0;
-CATS.letter={name:"Service Letter Deep",icon:"📄"};CATS.safety={name:"Health & Safety",icon:"🦺"};
-CATS.food={name:"Food Safety & FIFO",icon:"🥗"};CATS.customer={name:"Customer Service",icon:"🤝"};
-CATS.cashier={name:"Cashier & Till",icon:"🧾"};CATS.stock={name:"Stocking & Merchandising",icon:"🛒"};
-CATS.team={name:"Teamwork & Personal",icon:"💪"};CATS.situation={name:"Situational & Follow-ups",icon:"🎬"};
-var CAT_ORDER=["main","letter","safety","food","customer","cashier","stock","team","situation"];
+CATS.letter={name:"Service Letter",icon:"📄"};CATS.stock={name:"Stock & Dates",icon:"🛒"};
+CATS.food={name:"Food Hygiene & Cold",icon:"🥗"};CATS.safety={name:"Safety & PPE",icon:"🦺"};
+CATS.cashier={name:"Picking, Packing & POS",icon:"🧾"};CATS.team={name:"Service & Teamwork",icon:"🤝"};
+CATS.hebrew={name:"Hebrew Bonus",icon:"🇮🇱"};
+var CAT_ORDER=["main","letter","stock","food","safety","cashier","team","hebrew"];
 ALIASES.chamod=["chamod","chamodh","chamod's"];ALIASES.dulshan=["dulshan","dulshaan"];
 ALIASES.merchandiser=["merchandiser","merchandizer","merchandise"];ALIASES.gallage=["gallage","gallagay"];
 ALIASES.september=["september","sept"];ALIASES.november=["november"];
@@ -2320,18 +2623,13 @@ ALIASES.september=["september","sept"];ALIASES.november=["november"];
 function letterQs(u){
  var L="Lanka Super City";
  var raw=[
- ["What is your full name, and where are you from?","My full name is "+u.full+". I am from "+u.where+".",u.full.split(" ").concat(u.where.replace(",","").split(" ")).join("|"),"What is your full name? · Where are you from?"],
- ["Tell me about your job title, workplace, and exact working dates.","I worked as a "+u.title+" at "+L+", a grocery outlet in Hettimulla, Beruwala, from "+u.from+" to "+u.to+" — "+u.period+".",u.title+"|"+L+"|Hettimulla|Beruwala|"+u.from+"|"+u.to+"|"+u.period,"What was your exact job title? · When did you start and finish?"],
- ["Who signed your service letter?","My service letter was signed by "+u.hr+", the HR Manager of "+L+".",u.hr+"|HR Manager|"+L,"Who is your HR Manager?"],
- ["Can you explain your main duties one by one?","Yes. "+u.duties.join(". ")+".",u.dutyKeys,"What were your main duties?"],
- ["Where exactly is Lanka Super City, and what kind of store is it?","It is a grocery outlet — a supermarket selling food and daily household products — at 372 Galle Road, Hettimulla, Beruwala, in the Kalutara District of Sri Lanka.","grocery outlet|supermarket|food|household products|372|Galle Road|Hettimulla|Beruwala|Kalutara District|Sri Lanka","Where exactly is Lanka Super City? · What kind of store is it?"],
- ["What did you learn from that job?","I learned customer service, stock handling, expiry checking, hygiene, safety rules and teamwork.","customer service|stock handling|expiry checking|hygiene|safety rules|teamwork",""],
- ["How did you help customers in that job?","I greeted customers politely, helped them find products, answered questions, and kept shelves full and tidy.","greeted|politely|find products|answered questions|shelves full|tidy",""],
- ["How did you check expiry dates and handle damaged goods there?","I checked expiry dates regularly, removed expired or damaged goods, and rotated stock using FIFO — first in, first out.","checked expiry dates|regularly|removed|expired or damaged|rotated|FIFO","How do you check expiry dates?"],
- ["Did you follow safety and hygiene rules there?","Yes. I followed supermarket policies, safety procedures and hygiene standards, and management instructions.","yes|followed|policies|safety procedures|hygiene standards|management instructions",""],
- ["If we call Lanka Super City, what will they confirm about you?","They will confirm my job title as "+u.title+", my period from "+u.from+" to "+u.to+", and my duties. My HR Manager was "+u.hr+".","confirm|"+u.title+"|"+u.from+"|"+u.to+"|duties|HR Manager|"+u.hr,"Follow-up: Can we verify your service letter?"]
+ ["What is your previous company name and exact address?","I worked at "+L+", 372 Galle Road, Hettimulla, Beruwala, in the Kalutara District of Sri Lanka.",L+"|372|Galle Road|Hettimulla|Beruwala|Kalutara","Company address","Lanka Super City, 372 Galle Road, Hettimulla, Beruwala, Kalutara."],
+ ["What was your exact job title?","My exact job title was "+u.title+".",u.title,"Job title","Service letter එකේ තියෙන job title එක හරියටම කියන්න."],
+ ["What were your exact working dates and total duration?","I worked from "+u.from+" to "+u.to+" — "+u.period+".",u.from+"|"+u.to+"|"+u.period,"Working dates","දින සහ මුළු කාලය හරියටම කියන්න."],
+ ["Who signed your service letter?","My service letter was signed by "+u.hr+", the HR Manager of "+L+".",u.hr+"|HR Manager|"+L,"HR manager","අත්සන් කළ HR Manager ගේ නම හරියටම කියන්න."],
+ ["What kind of store is Lanka Super City?","It is a busy supermarket and grocery outlet selling food and daily household products.",L+"|supermarket|grocery|food|household","Workplace type","ආහාර සහ දෛනික භාණ්ඩ විකුණන supermarket/grocery outlet එකක්."]
  ];
- return raw.map(function(r,i){return{id:200+i,cat:"letter",q:r[0],si:"",model:r[1],keys:r[2].split("|").map(function(k){return k.trim();}).filter(Boolean),confirm:"",duties:(i===3)?u.duties:[],checkTitle:(i===3)?"📋 My duties — quick check":"",also:r[3]||""};});
+ return raw.map(function(r,i){return{id:200+i,cat:"letter",q:r[0],si:"",model:r[1],keys:r[2].split("|").map(function(k){return k.trim();}).filter(Boolean),confirm:"",duties:[],checkTitle:"",also:r[3]||"",siTip:r[4]||""};});
 }
 function transformBase(q,u){
  var c=Object.assign({},q);c.keys=q.keys.slice();c.duties=(q.duties||[]).slice();
@@ -2346,7 +2644,7 @@ function transformBase(q,u){
  c.q=rep(c.q);c.model=rep(c.model);c.keys=c.keys.map(rep);
  if(c.id===1){c.model="My name is Chamod Dulshan. My full name is Pahala Gallage Chamod Dulshan. I am from Sri Lanka. I am hardworking, honest and responsible, and I have experience as a Shelf Stocker and Merchandiser in a supermarket.";
   c.keys=["Chamod Dulshan","Pahala Gallage Chamod Dulshan","Sri Lanka","hardworking","honest","responsible","experience","Shelf Stocker and Merchandiser","supermarket"];}
- if(c.id===19){c.model="According to my certificate, my duties are arranging and displaying products by category, replenishing shelves, checking expiry dates and removing expired or damaged goods, FIFO stock rotation, monitoring prices and shelf labels, receiving and inspecting goods, and keeping shelves clean and tidy.";
+ if(c.id===19){c.model="My main duties were, my duties are arranging and displaying products by category, replenishing shelves, checking expiry dates and removing expired or damaged goods, FIFO stock rotation, monitoring prices and shelf labels, receiving and inspecting goods, and keeping shelves clean and tidy.";
   c.keys=u.dutyKeys.split("|").map(function(k){return k.trim();}).filter(Boolean);c.duties=u.duties;c.checkTitle="📋 My duties — quick check";}
  if(c.id===14){c.model="You should select me because I have real supermarket experience as a Shelf Stocker and Merchandiser, and I am honest, hardworking, punctual and follow safety and hygiene rules. I will stay committed and do my best for the company.";
   c.keys=["select me","supermarket experience","Shelf Stocker and Merchandiser","honest","hardworking","punctual","safety","hygiene","committed","do my best"];}
@@ -2478,12 +2776,11 @@ loadQuestion=function(speakIt){
  $("qMetaLeft").textContent=session.title+" · Q"+(session.idx+1)+(session.endless?" (∞)":"/"+session.ids.length);
  if(session.endless)$("qProgress").style.width=Math.min(100,(session.idx%50)/50*100)+"%";
  /* Attach visual memory illustration (English-only caption in Real Interview Mode!) */
- var vis=getVisualForText(q.q+" "+(q.also||"")+" "+(q.keys||[]).join(" "),q.cat);
- var vr=$("qVisRow"),vi=$("qVisImg"),vc=$("qVisCode"),vl=$("qVisLabel");
- if(vr&&vi&&vc&&vl){
-  vi.src=vis.img;vi.alt=vis.code;
-  vc.textContent=vis.code;
-  vl.textContent=isReal?vis.labelEn:vis.labelSi;
+ var qv=getQuestionVisual(q);
+ var vr=$("qVisRow");
+ if(vr){
+  vr.className="qIllWrap";
+  vr.innerHTML=qv.svg+'<div class="qIllCaption"><b>'+esc(qv.label)+'</b><span>'+(isReal?'Visual cue':esc((q.siTip||'Remember the key words').slice(0,55)))+'</span></div>';
   vr.classList.remove("hidden");
  }
  /* Show Sinhala memory note ONLY outside Real Interview Mode */
@@ -2501,13 +2798,13 @@ function letterNoteHTML(){
 /* ---- views & navigation ---- */
 var ALL_VIEWS=["viewHome","viewRoom","viewCards","viewReport","viewPractice","viewWords","viewProgress","viewSettings"];
 function setNav(view){
- Array.prototype.forEach.call(document.querySelectorAll(".bottomNav button"),function(b){
+ Array.prototype.forEach.call(document.querySelectorAll(".topNav button"),function(b){
   b.classList.toggle("on",b.getAttribute("data-nav")===view);});
 }
 show=function(view){
  ALL_VIEWS.forEach(function(v){var el=$(v);if(el)el.classList.toggle("hidden",v!==view);});
  document.body.classList.toggle("inRoom",view==="viewRoom");
- if(view!=="viewRoom")window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,behavior:"smooth"});
  setNav(view==="viewCards"?"viewPractice":view==="viewReport"?"viewProgress":view);
  if(view==="viewHome"){renderHome();setStage("","Ready");}
  if(view==="viewPractice")renderPractice();
@@ -2515,7 +2812,7 @@ show=function(view){
  if(view==="viewProgress")renderProgress();
  if(view==="viewSettings")renderSettings();
 };
-Array.prototype.forEach.call(document.querySelectorAll(".bottomNav button"),function(b){
+Array.prototype.forEach.call(document.querySelectorAll(".topNav button"),function(b){
  b.onclick=function(){var v=b.getAttribute("data-nav");if(v!=="viewRoom")stopAll();
   if(v==="viewRoom"){startMarathon();return;}show(v);};
 });
@@ -2542,7 +2839,7 @@ renderHome=function(){
  var k=document.querySelector(".kicker");if(k)k.textContent="🎯 Third Interview · Supermarket · "+Q.length+" Questions · Unlimited";
  var h1=document.querySelector(".heroCopy h1");if(h1)h1.innerHTML="Face to face. <em>Hours of practice.</em>";
  var lead=document.querySelector(".heroCopy .lead");
- if(lead)lead.innerHTML="<b>Ms. Shimalie</b> interviews you face-to-face with a photorealistic video presence and a natural human English voice. Read the answer aloud into the mic, words turn <b style='color:#7ee8b8'>green</b>, then hide answers and practise from memory.";
+ if(lead)lead.innerHTML="<b>Nimala</b> interviews you face-to-face with a photorealistic video presence and a natural human English voice. Read the answer aloud into the mic, words turn <b style='color:#7ee8b8'>green</b>, then hide answers and practise from memory.";
  $("statDone").textContent=main.done+"/"+main.total;
  $("statAvg").textContent=all.avg==null?"—":all.avg+"%";
  $("statWeak").textContent=weak.length;
@@ -2607,8 +2904,9 @@ function startDailyMix(){
 function renderVisGuide(){
  var slot=$("visGuideSlot");if(!slot)return;
  slot.innerHTML='<div class="visGuideGrid">'+VISUAL_GUIDE.map(function(v){
+  var svgK=v.key==="stock"?"fifo":v.key==="ppe"?"ppe":v.key==="packing"?"pick_pack":v.key==="spill_lift"?"spill":v.key==="pos"?"grn_po":"separate";
   return '<button class="visGuideCard" type="button" data-vgcat="'+esc(v.cat)+'">'+
-  '<img src="'+ILL_IMAGES[v.key]+'" alt="'+esc(v.title)+'" referrerpolicy="no-referrer">'+
+  '<div class="illSvgBox" style="border:0;border-radius:0">'+renderSvgByKind(svgK,v.title,v.code)+'</div>'+
   '<div class="visGuideBody"><span class="vgCode">'+esc(v.code)+'</span><b>'+esc(v.title)+'</b><span>'+esc(v.si)+'</span></div></button>';
  }).join("")+'</div>';
  Array.prototype.forEach.call(slot.querySelectorAll("[data-vgcat]"),function(b){
@@ -2626,7 +2924,7 @@ $("modeMarathon").onclick=startMarathon;
 $("modeDaily").onclick=startDailyMix;
 $("modeOneShot").onclick=function(){startOneShot(true);};
 $("modeOneShotHidden").onclick=function(){startOneShot(false);};
-$("modeReal").onclick=function(){startSession(shuffle(Q.map(function(q){return q.id;})).slice(0,20),"real","🎬 Real Test");};
+$("modeReal").onclick=function(){startSession(realInterviewIds(),"real","🎬 Nimala Interview · 12");};
 $("modeWeak").onclick=function(){var w=weakIds();if(w.length)startSession(shuffle(w),"practice","🔁 Weak Questions");else show("viewProgress");};
 Array.prototype.forEach.call(document.querySelectorAll("#lenChips .fchip"),function(b){
  b.onclick=function(){sessLen=+b.getAttribute("data-len");
@@ -2645,10 +2943,10 @@ renderCards=function(){
  $("qaList").innerHTML=list.map(function(q){
   var best=store.best[q.id];
   var num=q.cat==="main"?displayId(q):CATS[q.cat].icon;
-  var vis=getVisualForText(q.q+" "+(q.also||"")+" "+(q.keys||[]).join(" "),q.cat);
+  var qv=getQuestionVisual(q);
   return '<article class="glass qa"><div class="qaTop"><span class="qNum">'+num+'</span><div style="min-width:0;flex:1"><h3>'+esc(q.q)+'</h3><div class="si">'+CATS[q.cat].icon+' '+esc(CATS[q.cat].name)+'</div>'+alsoHTML(q)+'</div>'+
   (best!=null?'<span class="best">Best '+best+'%</span>':"")+'</div>'+
-  '<div class="cardVisRow"><img src="'+vis.img+'" alt="'+esc(vis.code)+'" loading="lazy" referrerpolicy="no-referrer"><div style="min-width:0"><b>'+esc(vis.code)+'</b><span>'+esc(vis.labelSi)+'</span></div></div>'+
+  '<div class="cardSvgWrap">'+qv.svg+'<div class="cardSvgCap"><b>'+esc(qv.label)+'</b><span>'+esc(q.siTip||'Visual memory diagram')+'</span></div></div>'+
   (q.siTip?'<div class="cardSiTip">🇱🇰 '+esc(q.siTip)+'</div>':"")+
   '<div class="model hidden" id="model-'+q.id+'">'+modelHTML(q)+'</div>'+
   '<div class="row"><button class="btn btnGhost btnSmall" data-reveal="'+q.id+'" type="button">👁 Show Answer</button>'+
@@ -2709,8 +3007,8 @@ function renderTechniques(){
  hub.innerHTML=
  '<div class="techGrid">'+
   '<article class="glass techCard">'+
-   '<h3>🧍 Real Body Language (ඇඟේ චලන)</h3>'+
-   '<p>Interview එකේදි වචන වගේම ඔබේ <b>ඇඟේ චලන</b> (body language) තීරණාත්මකයි. Ms. Shimalie වගේම සජීවීව ඉන්න:</p>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("body","BODY LANGUAGE","Posture · Eye Contact · Smile")+'</div><h3>🧍 Real Body Language (ඇඟේ චලන)</h3>'+
+   '<p>Interview එකේදි වචන වගේම ඔබේ <b>ඇඟේ චලන</b> (body language) තීරණාත්මකයි. Nimala වගේම සජීවීව ඉන්න:</p>'+
    '<ul>'+
     '<li><b>Eye Contact:</b> කැමරාව / interviewer ගේ ඇස් දිහා බලාගෙන කතා කරන්න — බිම බලන්න එපා.</li>'+
     '<li><b>Posture:</b> කොන්ද කෙලින් තියාගෙන, පොඩ්ඩක් ඉදිරියට නැමී උනන්දුවෙන් අහගෙන ඉන්න.</li>'+
@@ -2720,7 +3018,7 @@ function renderTechniques(){
    '</ul>'+
   '</article>'+
   '<article class="glass techCard">'+
-   '<h3>⭐ STAR Method (Experience ප්‍රශ්නවලට)</h3>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("star","STAR METHOD","Situation · Task · Action · Result")+'</div><h3>⭐ STAR Method (Experience ප්‍රශ්නවලට)</h3>'+
    '<p><b>"Tell me about a time..."</b> වගේ ප්‍රශ්නවලට මේ කෙටි පියවර 4න් උත්තර දෙන්න:</p>'+
    '<div class="formulaRow">'+
     '<div class="formulaStep"><b>S</b><div><strong>Situation</strong> — මොකක්ද සිද්ධිය? (e.g. Store was very busy on Friday)</div></div>'+
@@ -2730,7 +3028,7 @@ function renderTechniques(){
    '</div>'+
   '</article>'+
   '<article class="glass techCard">'+
-   '<h3>🎯 PREP Method (Opinion ප්‍රශ්නවලට)</h3>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("prep","PREP METHOD","Point · Reason · Example · Point")+'</div><h3>🎯 PREP Method (Opinion ප්‍රශ්නවලට)</h3>'+
    '<p><b>"Why should we hire you?"</b> හෝ <b>"Is safety important?"</b> වගේ ප්‍රශ්නවලට:</p>'+
    '<div class="formulaRow">'+
     '<div class="formulaStep"><b>P</b><div><strong>Point</strong> — කෙලින්ම උත්තරය. ("Yes, safety is very important.")</div></div>'+
@@ -2740,7 +3038,7 @@ function renderTechniques(){
    '</div>'+
   '</article>'+
   '<article class="glass techCard">'+
-   '<h3>🦺 4-Step Safety Formula (ඕනෑම අනතුරකට)</h3>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("safety4","4-STEP SAFETY","Protect · PPE · Act Safe · Report")+'</div><h3>🦺 4-Step Safety Formula (ඕනෑම අනතුරකට)</h3>'+
    '<p>Spill, broken glass, fire, hazard — මොන ප්‍රශ්නය ආවත් මේ අනුපිළිවෙල කියන්න:</p>'+
    '<div class="formulaRow">'+
     '<div class="formulaStep"><b>1</b><div><strong>Protect</strong> — පාරිභෝගිකයින් ඈත් කරන්න / warning sign දාන්න.</div></div>'+
@@ -2750,7 +3048,7 @@ function renderTechniques(){
    '</div>'+
   '</article>'+
   '<article class="glass techCard">'+
-   '<h3>😠 L.A.S.T. Complaint Formula (Angry Customer)</h3>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("last","L.A.S.T. FORMULA","Listen · Apologize · Solve · Thank")+'</div><h3>😠 L.A.S.T. Complaint Formula (Angry Customer)</h3>'+
    '<p>තරහ ගිය customer කෙනෙක් ආවොත් කියන්න හොඳම ක්‍රමය:</p>'+
    '<div class="formulaRow">'+
     '<div class="formulaStep"><b>L</b><div><strong>Listen</strong> — බාධා නොකර සන්සුන්ව අහගෙන ඉන්න.</div></div>'+
@@ -2760,7 +3058,7 @@ function renderTechniques(){
    '</div>'+
   '</article>'+
   '<article class="glass techCard">'+
-   '<h3>⏳ Thinking-Time &amp; Repeat Phrases</h3>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("pause","THINKING TIME","Polite repeat phrases")+'</div><h3>⏳ Thinking-Time &amp; Repeat Phrases</h3>'+
    '<p>ප්‍රශ්නය තේරුණේ නැත්නම් හෝ හිතන්න වෙලාව ඕන නම් කලබල නොවී මේවා කියන්න:</p>'+
    '<ul>'+
     '<li>“Sorry, could you please repeat the question slowly?”</li>'+
@@ -2770,7 +3068,7 @@ function renderTechniques(){
    '</ul>'+
   '</article>'+
   '<article class="glass techCard">'+
-   '<h3>🚫 Common Mistakes (නොකරන්න ඕන දේවල්)</h3>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("mistakes_no","DO &amp; DON&rsquo;T","Short · True · Honest · Calm")+'</div><h3>🚫 Common Mistakes (නොකරන්න ඕන දේවල්)</h3>'+
    '<ul>'+
     '<li><b>Don’t say long stories:</b> උත්තරේ වාක්‍ය 1–3 කින් කෙටියෙන්, පැහැදිලිව දෙන්න.</li>'+
     '<li><b>Don’t invent fake dates:</b> service letter එකේ තියෙන company, title, dates හරියටම කියන්න.</li>'+
@@ -2780,7 +3078,7 @@ function renderTechniques(){
    '</ul>'+
   '</article>'+
   '<article class="glass techCard">'+
-   '<h3>🇮🇱 Useful Basic Hebrew Words (හීබ්‍රු වචන)</h3>'+
+   '<div class="techSvgWrap">'+renderSvgByKind("hebrew","HEBREW BONUS","Shalom · Toda · Bevakasha")+'</div><h3>🇮🇱 Useful Basic Hebrew Words (හීබ්‍රු වචන)</h3>'+
    '<p>Interview එකේදි “I am ready to learn Hebrew” කියලා මේ වචන 2–3ක් දන්නවා නම් ලොකු positive impression එකක්!</p>'+
    '<div class="hebrewGrid">'+hebHTML+'</div>'+
   '</article>'+
@@ -2817,9 +3115,8 @@ function renderWords(){
   return w.join(" ").toLowerCase().indexOf(term)>-1;});
  $("wordCount").textContent=list.length+" words · tap 🔊 to hear the English word";
  $("wordGrid").innerHTML=list.map(function(w){
-  var vis=getVisualForText(w[1]+" "+w[4],w[0].toLowerCase().indexOf("safety")>-1?"safety":w[0].toLowerCase().indexOf("food")>-1?"food":w[0].toLowerCase().indexOf("cashier")>-1?"cashier":"stock");
   return '<article class="glass wordCard">'+
-  '<div class="wordThumbWrap"><img src="'+vis.img+'" alt="'+esc(vis.code)+'" loading="lazy" referrerpolicy="no-referrer"><span class="wordThumbBadge">'+esc(vis.code)+'</span></div>'+
+  '<div class="wordSvgWrap">'+getWordVisual(w)+'</div>'+
   '<span class="wcat">'+esc(w[0])+'</span><h3>'+esc(w[1])+'</h3>'+
   '<div class="pron">🗣️ '+esc(w[2])+'</div><div class="siM">🇱🇰 '+esc(w[3])+'</div>'+
   '<div class="enM">'+esc(w[4])+'</div>'+
@@ -2895,7 +3192,7 @@ $("switchUserBtn").onclick=function(){stopAll();showLogin();};
 $("logoutBtn").onclick=function(){stopAll();showLogin();};
 $("userChip").onclick=function(){stopAll();showLogin();};
 Array.prototype.forEach.call(document.querySelectorAll(".testSoundBtn2"),function(b){
- b.onclick=function(){speak("Hello, I am Shimalie. Can you hear me? Tell me about yourself.",0.95);};});
+ b.onclick=function(){speak("Hello, I am Nimala. Can you hear me? Tell me about yourself.",0.95);};});
 $("changePinBtn").onclick=function(){
  var cur=$("pinCurrent").value.trim(),nw=$("pinNew").value.trim(),msg=$("pinChangeMsg");
  if(!/^\d{4}$/.test(nw)){msg.textContent="⚠️ New PIN must be exactly 4 digits.";return;}
