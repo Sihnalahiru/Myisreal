@@ -670,6 +670,10 @@ section{margin-top:22px}
 .answerBox label{font-size:16px;font-weight:900;color:var(--gold2)}
 .roomScroll textarea#answer{min-height:150px;font-size:19px;line-height:1.65;background:rgba(0,0,0,.38);border:1.5px solid rgba(245,184,76,.45)}
 .micBtn{width:76px;height:76px;font-size:34px}
+textarea#answer{display:none!important}
+.liveVoicePanel{margin-top:8px;padding:18px;border-radius:18px;background:linear-gradient(160deg,rgba(20,60,50,.55),rgba(0,0,0,.35));border:1px solid rgba(94,234,169,.35)}
+.liveVoiceHint{color:var(--mut);font-size:15px;line-height:1.55}
+#answerLive{font-size:21px;line-height:1.65;font-weight:650;min-height:34px;margin-top:6px;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -839,8 +843,12 @@ section{margin-top:22px}
 
      <div id="micMsg"></div>
      <div class="answerBox">
-      <label for="answer">🎤 Your answer — speak live, no typing</label>
-      <textarea id="answer" readonly placeholder="Tap the mic below and speak your answer. Your words will appear here live."></textarea>
+      <label>🎤 Your answer — live voice</label>
+      <div class="liveVoicePanel" aria-live="polite">
+       <div class="liveVoiceHint" id="answerLiveHint">Tap the mic below and speak. Your words appear here live — nothing to type.</div>
+       <div id="answerLive"></div>
+      </div>
+      <textarea id="answer" readonly tabindex="-1" aria-hidden="true" style="display:none"></textarea>
      </div>
      <div class="row hidden" id="recRow" style="margin-top:0">
       <button class="btn btnGhost btnSmall" id="recBtn" type="button">⏺ Record voice</button>
@@ -3512,5 +3520,8 @@ $("forgotPin").onclick=function(){
 
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>
+(function(){var a=document.getElementById("answer"),l=document.getElementById("answerLive"),h=document.getElementById("answerLiveHint");if(!a||!l)return;function sync(){var v=(a.value||"").trim();l.textContent=v;if(h)h.style.display=v?"none":"block";}a.addEventListener("input",sync);setInterval(sync,250);sync();})();
+</script>
 </body>
 </html>
