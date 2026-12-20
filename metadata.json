@@ -1,0 +1,8 @@
+{
+  "name": "Israel Third Interview Practice Pro",
+  "description": "Face-to-face supermarket interview practice and SLBFE Israel preliminary interview tracker.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
