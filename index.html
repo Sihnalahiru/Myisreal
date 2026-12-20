@@ -641,10 +641,10 @@ section{margin-top:22px}
 .secHead p{font-size:14px;line-height:1.5}
 .hero{gap:14px}
 .heroCopy .lead{font-size:15.5px;line-height:1.6}
-.modeBannerImg{height:72px}
-.catBannerImg{height:64px}
-.techBannerImg{height:96px}
-.visGuideCard .vgImgWrap{height:84px}
+.modeBannerImg{height:190px}
+.catBannerImg{height:160px}
+.techBannerImg{height:220px}
+.visGuideCard .vgImgWrap{height:170px}
 .modeCard b{font-size:16px}
 .modeCard span{line-height:1.45}
 .catGrid2{gap:10px}
@@ -658,10 +658,18 @@ section{margin-top:22px}
  .wrap{padding-left:14px;padding-right:14px}
  .hero{grid-template-columns:1fr}
  .secHead h2{font-size:19px}
- .modeBannerImg{height:64px}
- .catBannerImg{height:56px}
+ .modeBannerImg{height:170px}
+ .catBannerImg{height:140px}
  body{font-size:15.5px}
 }
+.qIllWrap svg{max-height:280px}
+.qIllWrap .dualIllImg{min-height:200px}
+.qIllWrap img{width:100%;height:auto;display:block}
+.roomScroll .tele{padding:20px 18px}
+.roomScroll .teleWords{font-size:clamp(22px,5.4vw,28px);line-height:1.78}
+.answerBox label{font-size:16px;font-weight:900;color:var(--gold2)}
+.roomScroll textarea#answer{min-height:150px;font-size:19px;line-height:1.65;background:rgba(0,0,0,.38);border:1.5px solid rgba(245,184,76,.45)}
+.micBtn{width:76px;height:76px;font-size:34px}
 </style>
 </head>
 <body>
@@ -831,8 +839,8 @@ section{margin-top:22px}
 
      <div id="micMsg"></div>
      <div class="answerBox">
-      <label for="answer">Your answer (live voice or type)</label>
-      <textarea id="answer" placeholder="Tap the mic and speak… or type your answer here."></textarea>
+      <label for="answer">🎤 Your answer — speak live, no typing</label>
+      <textarea id="answer" readonly placeholder="Tap the mic below and speak your answer. Your words will appear here live."></textarea>
      </div>
      <div class="row hidden" id="recRow" style="margin-top:0">
       <button class="btn btnGhost btnSmall" id="recBtn" type="button">⏺ Record voice</button>
